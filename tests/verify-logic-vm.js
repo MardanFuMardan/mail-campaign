@@ -382,6 +382,103 @@ function runVmLogicVerification() {
     'dubaiMall2026 rejects/normalizes non-UAE country QA strictly to United Arab Emirates (AE)'
   );
 
+  console.log('\n▶️ Checking Cutebee x noon & noon Supermall Campaign (UAE Only & Exclusivity)...');
+  const cb = seeds.find(s => s.id === 'cutebee2026');
+  assert(!!cb, 'cutebee2026 campaign exists in seeds');
+  assert(cb && cb.market === 'UAE', 'cutebee2026 market is UAE');
+  assert(cb && Array.isArray(cb.countries) && cb.countries.length === 1 && cb.countries[0] === 'AE', 'cutebee2026 restricts countries strictly to [AE]');
+  assert(cb && cb.brandProfile === 'cutebee', 'cutebee2026 brandProfile is cutebee');
+  assert(cb && Array.isArray(cb.phases) && cb.phases.length === 4, 'cutebee2026 contains 4 creative tracks');
+  assert(cb && cb.promoCode === 'CUTEBEE30', 'cutebee2026 default promoCode is CUTEBEE30');
+
+  const cbInput = {
+    name: 'Noura Al-Ali',
+    country: 'AE',
+    code: 'CUTEBEE30',
+    phaseIx: 0,
+    platform: 'Instagram Reels',
+    subDay: '24',
+    subMonth: '11',
+    liveDay: '26',
+    liveMonth: '11',
+    fee: '4000',
+    kpi: '250K',
+    sender: 'Mahmoud'
+  };
+  const cbP0 = cb.phases[0];
+  const cbDis0 = (cb.countryDiscounts && cb.countryDiscounts.AE) || {};
+  const cbEmailEn0 = context.buildEmail(cb, cbInput, cbP0, cbDis0, 'en');
+  const cbEmailAr0 = context.buildEmail(cb, cbInput, cbP0, cbDis0, 'ar');
+  const cbBriefEn0 = context.buildBrief(cb, cbInput, cbP0, cbDis0, 'en');
+  const cbBriefAr0 = context.buildBrief(cb, cbInput, cbP0, cbDis0, 'ar');
+  const cbTxtEn0 = context.buildBriefText(cb, cbInput, cbP0, cbDis0, 'en');
+  const cbTxtAr0 = context.buildBriefText(cb, cbInput, cbP0, cbDis0, 'ar');
+
+  const cbServer0 = generateAllOutputs(rawData, {
+    campaignId: 'cutebee2026',
+    name: 'Noura Al-Ali',
+    country: 'AE',
+    code: 'CUTEBEE30',
+    phaseIx: 0,
+    platform: 'Instagram Reels',
+    subDay: '24',
+    subMonth: '11',
+    liveDay: '26',
+    liveMonth: '11',
+    fee: '4000',
+    kpi: '250K',
+    sender: 'Mahmoud'
+  });
+
+  assert(
+    cbServer0 &&
+    cbServer0.emailEn === cbEmailEn0 &&
+    cbServer0.emailAr === cbEmailAr0 &&
+    cbServer0.briefEn === cbBriefEn0 &&
+    cbServer0.briefAr === cbBriefAr0 &&
+    cbServer0.briefTxtEn === cbTxtEn0 &&
+    cbServer0.briefTxtAr === cbTxtAr0,
+    'cutebee2026 Phase 1 matches server generator-core.js 100% byte-for-byte'
+  );
+
+  assert(
+    cbEmailEn0.includes('CUTEBEE30') &&
+    cbEmailEn0.includes('30%') &&
+    cbEmailEn0.includes('60-minute') &&
+    cbBriefEn0.includes('00:03') &&
+    cbBriefEn0.includes('5 seconds') &&
+    cbBriefEn0.includes('@noon') &&
+    cbBriefEn0.includes('@noon_uae') &&
+    cbBriefAr0.includes('30%') &&
+    cbBriefAr0.includes('خصم ثابت') &&
+    cbBriefAr0.includes('60 دقيقة') &&
+    cbTxtAr0.includes('قاعدة لوجو نون (5 ثوانٍ فقط)'),
+    'cutebee2026 renders 30% discount, 60-min delivery, 5s logo rule, @noon handles and lowercase branding'
+  );
+
+  // Disallowed country QA coerced to AE
+  const cbServerCoerced = generateAllOutputs(rawData, {
+    campaignId: 'cutebee2026',
+    name: 'Test QA',
+    country: 'QA',
+    code: '',
+    phaseIx: 0,
+    platform: 'Instagram Reels',
+    subDay: '24',
+    subMonth: '11',
+    liveDay: '26',
+    liveMonth: '11',
+    fee: '3000',
+    kpi: '',
+    sender: ''
+  });
+  assert(
+    cbServerCoerced &&
+    cbServerCoerced.subjects['email-en'].includes('United Arab Emirates') &&
+    !cbServerCoerced.emailEn.includes('@noon_qar'),
+    'cutebee2026 rejects/normalizes non-UAE country QA strictly to United Arab Emirates (AE)'
+  );
+
   const elapsed = Date.now() - startTime;
   console.log('\n===============================================================');
   console.log(`📊 NODE VM RESULTS: ${passed} PASSED, ${failed} FAILED in ${elapsed}ms`);

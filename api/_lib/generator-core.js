@@ -287,6 +287,9 @@ function brandGuidelinesBox(c, I, l) {
       '</div>' +
       '</div>';
   }
+  if (c && c.brandProfile === 'cutebee') {
+    return cutebeeBrandGuidelinesBox(c, I, l);
+  }
   var isNov = (c && c.id === 'nov2026') || (c && c.monthEn && c.monthEn.toLowerCase().indexOf('nov') !== -1);
   if (!isNov) return '';
   var rtl = l === 'ar' ? 'border-right' : 'border-left';
@@ -404,9 +407,176 @@ function dubaiMallCollabBox(c, I, l) {
     '</div>';
 }
 
+function cutebeeDiscountBox(dis, code, l) {
+  var rtl = l === 'ar' ? 'border-right' : 'border-left';
+  var displayCode = String(code || 'CUTEBEE30').trim();
+  var offerText = ((dis && dis[l]) ? dis[l] : (l === 'ar'
+    ? 'خصم ثابت <strong>30%</strong> حصرياً على بيوت ومجسمات كيوت بي المصغرة عبر تطبيق نون ونون سوبر مول مع توصيل خلال 60 دقيقة في الإمارات! واستخدم كود <strong>' + displayCode + '</strong>.'
+    : 'Enjoy a flat <strong>30% OFF</strong> exclusively on Cutebee miniature houses and book nooks on the noon app & noon Supermall with 60-minute quick delivery across the UAE! Use code <strong>' + displayCode + '</strong>.')).replace(/\{CODE\}/g, displayCode);
+
+  return '<div style="background-color: #fff7ed; ' + rtl + ': 3px solid #fb923c; padding: 14px; border-radius: 6px; margin: 16px 0;">' +
+    '<div style="font-size: 13.5px; color: #c2410c; margin-bottom: 6px; font-weight: bold;">' + (l === 'ar' ? 'العرض الحصري وكود الخصم (30% خصم + كود التوفير)' : 'Exclusive Offer & Promo Code (Flat 30% OFF + Code)') + '</div>' +
+    '<div style="font-size: 18px; font-weight: bold; color: #ea580c; letter-spacing: 1px; margin-bottom: 6px; background-color: #ffedd5; display: inline-block; padding: 2px 10px; border-radius: 4px;">' + displayCode + '</div>' +
+    '<div style="margin-top: 4px; color: #9a3412; font-size: 14px;"><strong>' + (l === 'ar' ? 'تفاصيل العرض والتوصيل:' : 'Offer & Delivery Details:') + '</strong><br>' + offerText + '</div>' +
+    '<div style="margin-top: 8px; font-size: 12px; color: #b45309; border-top: 1px solid #fdba74; padding-top: 8px;"><em>' +
+    (l === 'ar'
+      ? 'يُذكر كود الخصم (' + displayCode + ') مع التنويه على خصم 30% الحصري والتوصيل السريع خلال 60 دقيقة في الفيديو وعلى الشاشة وفي الكابشن.'
+      : 'Mention promo code (' + displayCode + '), highlighting the flat 30% discount and 60-minute quick delivery in your video, on-screen text, and caption.') +
+    '</em></div>' +
+    '</div>';
+}
+
+function cutebeeCollabBox(c, I, l) {
+  var rtl = l === 'ar' ? 'border-right' : 'border-left';
+  var hashtags = (c && c.hashtags) || '#Cutebee #noon #noonSupermall #DIYKit #BookNook #MiniatureHouse #HomeDecor #ASMR #نون #نون_سوبر_مول #عروض_نون';
+  var effectiveCode = (I && I.code && I.code.trim() && I.code.trim() !== '{CODE}' && I.code.indexOf('ضع الكود') === -1)
+    ? I.code.trim()
+    : 'CUTEBEE30';
+
+  if (l === 'ar') {
+    return '<div style="background-color: #f0fdf4; ' + rtl + ': 4px solid #16a34a; padding: 14px; border-radius: 8px; margin: 16px 0;">' +
+      '<div style="color: #15803d; font-size: 14px; font-weight: 800; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">' +
+      '<span>👥</span> الحساب الرسمي والهاشتاقات المعتمدة — الإمارات العربية المتحدة 🇦🇪' +
+      '</div>' +
+      '<div style="font-size: 13.5px; color: #166534; line-height: 1.7; margin-bottom: 10px;">' +
+      '<strong>النطاق الجغرافي للحملة:</strong> دولة الإمارات العربية المتحدة فقط 🇦🇪<br>' +
+      '• <strong>حساب نون الرسمي للتاج والكولاب:</strong> <a href="https://www.instagram.com/noon/" target="_blank" style="text-decoration:none;"><strong style="background: #dcfce7; color: #14532d; padding: 2px 8px; border-radius: 4px; font-size: 14px; border: 1px solid #86efac;">@noon</strong></a> و <a href="https://www.instagram.com/noon_uae/" target="_blank" style="text-decoration:none;"><strong style="background: #dcfce7; color: #14532d; padding: 2px 8px; border-radius: 4px; font-size: 14px; border: 1px solid #86efac;">@noon_uae</strong></a> (دعوة تعاون كولاب إلزامية)<br>' +
+      '• <strong>روابط ملفات الهوية المعتمدة:</strong><br>' +
+      '&nbsp;&nbsp;📁 <a href="https://drive.google.com/drive/folders/17Mp6al1btsHeSDRo19z6J0DLT4177JAS" target="_blank" style="color: #0284c7; text-decoration: underline; font-weight: 600;">تحميل شعارات نون الرسمية (Logo Assets)</a><br>' +
+      '&nbsp;&nbsp;📄 <a href="https://drive.google.com/file/d/1P90keB5KUI1Why8l2_FqvuzxPBJ5mAK9/view" target="_blank" style="color: #0284c7; text-decoration: underline; font-weight: 600;">الدليل الإرشادي لهوية نون (Brand Guidelines)</a>' +
+      '</div>' +
+      '<div style="background: #ffffff; padding: 10px 12px; border-radius: 6px; border: 1px solid #bbf7d0; font-size: 13px; color: #14532d; line-height: 1.6;">' +
+      '<strong>📌 الهاشتاقات المعتمدة (Hashtags):</strong><br>' +
+      '<div style="margin: 4px 0; font-weight: 800; font-size: 13.5px; color: #047857; direction: ltr; text-align: right;">' + hashtags + '</div>' +
+      '<div style="font-size: 12px; color: #15803d; margin-top: 4px;">• <strong>متطلبات الوصف (Caption):</strong> الإشارة إلى <strong>@noon</strong>، وتوضيح خصم 30% الحصري، والتوصيل خلال 60 دقيقة من نون سوبر مول، مع كود الخصم (<strong>' + effectiveCode + '</strong>).</div>' +
+      '</div>' +
+      '</div>';
+  }
+
+  return '<div style="background-color: #f0fdf4; ' + rtl + ': 4px solid #16a34a; padding: 14px; border-radius: 8px; margin: 16px 0;">' +
+    '<div style="color: #15803d; font-size: 14px; font-weight: 800; text-transform: uppercase; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">' +
+    '<span>👥</span> Official Accounts &amp; Campaign Hashtags — UAE Only 🇦🇪' +
+    '</div>' +
+    '<div style="font-size: 13.5px; color: #166534; line-height: 1.7; margin-bottom: 10px;">' +
+    '<strong>Target Territory:</strong> United Arab Emirates 🇦🇪<br>' +
+    '• <strong>Official noon Accounts:</strong> <a href="https://www.instagram.com/noon/" target="_blank" style="text-decoration:none;"><strong style="background: #dcfce7; color: #14532d; padding: 2px 8px; border-radius: 4px; font-size: 14px; border: 1px solid #86efac;">@noon</strong></a> &amp; <a href="https://www.instagram.com/noon_uae/" target="_blank" style="text-decoration:none;"><strong style="background: #dcfce7; color: #14532d; padding: 2px 8px; border-radius: 4px; font-size: 14px; border: 1px solid #86efac;">@noon_uae</strong></a> (Mandatory Collab invite)<br>' +
+    '• <strong>Official Brand Asset Links:</strong><br>' +
+    '&nbsp;&nbsp;📁 <a href="https://drive.google.com/drive/folders/17Mp6al1btsHeSDRo19z6J0DLT4177JAS" target="_blank" style="color: #0284c7; text-decoration: underline; font-weight: 600;">Download Official noon Logos (Drive Folder)</a><br>' +
+    '&nbsp;&nbsp;📄 <a href="https://drive.google.com/file/d/1P90keB5KUI1Why8l2_FqvuzxPBJ5mAK9/view" target="_blank" style="color: #0284c7; text-decoration: underline; font-weight: 600;">Official noon Brand Guidelines PDF</a>' +
+    '</div>' +
+    '<div style="background: #ffffff; padding: 10px 12px; border-radius: 6px; border: 1px solid #bbf7d0; font-size: 13px; color: #14532d; line-height: 1.6;">' +
+    '<strong>📌 Recommended Campaign Hashtags:</strong><br>' +
+    '<div style="margin: 4px 0; font-weight: 800; font-size: 13.5px; color: #047857; direction: ltr; text-align: left;">' + hashtags + '</div>' +
+    '<div style="font-size: 12px; color: #15803d; margin-top: 4px;">• <strong>Caption Requirement:</strong> Tag <strong>@noon</strong>, highlight the flat 30% discount, 60-minute quick delivery via noon Supermall, and promo code (<strong>' + effectiveCode + '</strong>).</div>' +
+    '</div>' +
+    '</div>';
+}
+
+function cutebeeBrandGuidelinesBox(c, I, l) {
+  var rtl = l === 'ar' ? 'border-right' : 'border-left';
+  var effectiveCode = (I && I.code && I.code.trim() && I.code.trim() !== '{CODE}' && I.code.indexOf('ضع الكود') === -1)
+    ? I.code.trim()
+    : 'CUTEBEE30';
+
+  if (l === 'ar') {
+    return '<div style="background-color: #fffdf0; ' + rtl + ': 4px solid #d97706; padding: 16px; border-radius: 8px; margin: 18px 0;">' +
+      '<div style="color: #b45309; font-size: 14.5px; font-weight: 800; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">' +
+      '<span>🎬</span> القواعد الإرشادية للعلامة التجارية والإنتاج (Cutebee x noon & noon Supermall)' +
+      '</div>' +
+      '<div style="font-size: 13.5px; color: #78350f; line-height: 1.7; margin-bottom: 12px;">' +
+      '<strong>🚨 شروط وقواعد إنتاجية إلزامية لاعتماد الفيديو:</strong><br>' +
+      '1. <strong>توقيت ومدة ظهور اللوجو (5 ثوانٍ فقط):</strong> يجب أن يظهر لوجو نون الرسمي في الثانية 3 أو 4 (00:03 - 00:05) ولمدة <strong>5 ثوانٍ فقط ثم يختفي</strong>. ممنوع تماماً ظهور اللوجو في أول ثانيتين (00:00 - 00:02) للحفاظ على الخطّاف العفوي الطبيعي (Hook)، وممنوع إبقاؤه ظاهراً طوال مدة الفيديو.<br>' +
+      '2. <strong>كتابة اسم البراند:</strong> تُكتب كلمة <strong>noon</strong> دائماً بحروف صغيرة بالإنجليزية (noon وليس NOON أو Noon في النصوص والكابشن).<br>' +
+      '3. <strong>حصرية نون وسوبر مول والتوصيل السريع:</strong> منتجات كيوت بي (Cutebee) متوفرة <strong>حصرياً عبر تطبيق نون ونون سوبر مول (Supermall)</strong> مع ميزة <strong>التوصيل فائق السرعة خلال 60 دقيقة</strong> فقط داخل الإمارات.<br>' +
+      '4. <strong>الخصم الحصري (30%):</strong> إبراز خصم 30% الثابت (Flat 30% OFF) المتاح حصرياً على نون مع كود الخصم (<strong>' + effectiveCode + '</strong>).<br>' +
+      '5. <strong>هيكل الفيديو المقترح (Suggested Video Structure):</strong><br>' +
+      '&nbsp;&nbsp;• <strong>Frame 1 — الخطّاف (0-5 ثوانٍ):</strong> البدء بالمجسم المكتمل بإضاءته الدافئة وتفاصيله الدقيقة بين الكتب أو ركن القراءة (مع إمكانية وضع مجسم صغير مثل Smiski).<br>' +
+      '&nbsp;&nbsp;• <strong>Frame 2 — فتح الصندوق (اختياري):</strong> إظهار تغليف المنتج الأنيق والمكونات والقطع الخشبية المصغرة.<br>' +
+      '&nbsp;&nbsp;• <strong>Frame 3 — مراحل التركيب والتجميع:</strong> تصوير لقطات مقربة (Close-up) ومريحة لمراحل البناء والتزيين مع أصوات ASMR طبيعية وانتقالات سلسة.<br>' +
+      '&nbsp;&nbsp;• <strong>Frame 4 — الكشف النهائي والدعوة للشراء:</strong> استعراض التحفة المكتملة بإضاءتها ضمن ديكور المنزل مع دعوة واضحة للطلب من نون ونون سوبر مول.<br>' +
+      '6. <strong>المواصفات الفنية للمحتوى:</strong> فيديو رأسي (9:16) لريلز إنستغرام أو تيك توك، المدة أقل من 45 ثانية (أو أطول إن لزم لاستعراض تفاصيل المنتج بشكل وافٍ). استخدام موسيقى تريندي، الكلام اختياري (تُشجع المشاهد الجمالية والانتقالات وأصوات ASMR).' +
+      '</div>' +
+      '<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px;">' +
+      '<div style="background: #f0fdf4; padding: 12px; border-radius: 6px; border: 1px solid #bbf7d0; font-size: 13px; color: #166534; line-height: 1.6;">' +
+      '<strong style="color: #15803d; font-size: 13.5px;">✓ إرشادات إلزامية (Do\'s):</strong><br>' +
+      '• ابدأ بالمنتج النهائي المكتمل ومضاءً في أول 3–5 ثوانٍ لجذب الانتباه.<br>' +
+      '• استخدم موسيقى تريند، لقطات جذابة، وأصوات ASMR مريحة وطبيعية.<br>' +
+      '• أبرز التفاصيل الدقيقة، الإضاءة الدافئة، والتصميم المبتكر للمجسم.<br>' +
+      '• صوّر مراحل البناء بلقطات مقربة (Close-ups) وانتقالات ممتعة.<br>' +
+      '• اعرض المجسم النهائي في ركن قراءة دافئ، أو رف كتب، أو ديكور منزلي مميز.<br>' +
+      '• أظهر لوجو نون في الثانية 3 أو 4 (لمدة 5 ثوانٍ فقط ثم يختفي).<br>' +
+      '• اذكر كود الخصم (<strong>' + effectiveCode + '</strong>) بوضوح في الفيديو وعلى الشاشة.<br>' +
+      '• أشر إلى <strong>@noon</strong> ودعوة كولاب مع <strong>@noon</strong> و <strong>@noon_uae</strong>.<br>' +
+      '• وضّح حصرية نون، التوصيل في 60 دقيقة، وخصم 30%.<br>' +
+      '• أرسل المسودة للموافقة الخطية قبل النشر.' +
+      '</div>' +
+      '<div style="background: #fef2f2; padding: 12px; border-radius: 6px; border: 1px solid #fecaca; font-size: 13px; color: #991b1b; line-height: 1.6;">' +
+      '<strong style="color: #b91c1c; font-size: 13.5px;">✗ محظورات تؤدي للرفض (Don\'ts):</strong><br>' +
+      '• لا تستخدم إضاءة ضعيفة أو خلفيات مشوشة وفوضوية.<br>' +
+      '• لا تتعجل لقطات التجميع دون إبراز تفاصيل القطع وجمالها.<br>' +
+      '• <strong>يُمنع منعاً باتاً ذكر أو ظهور أي منصات أو متاجر منافسة (حصري لنون وسوبر مول).</strong><br>' +
+      '• لا تقدم أي ادعاءات غير دقيقة أو مضللة عن المنتج.<br>' +
+      '• لا تستخدم موسيقى عليها حقوق ملكية أو غير لائقة.<br>' +
+      '• لا تجعل الفيديو يبدو إعلانياً متكلفاً؛ حافظ على طابع ممتع وعفوي.<br>' +
+      '• لا تُظهر اللوجو في أول ثانيتين، ولا تبقه على الشاشة طوال الفيديو (5 ثوانٍ فقط).<br>' +
+      '• لا تنشر إطلاقاً قبل استلام الموافقة الخطية المسبقة.' +
+      '</div>' +
+      '</div>' +
+      '</div>';
+  }
+
+  return '<div style="background-color: #fffdf0; ' + rtl + ': 4px solid #d97706; padding: 16px; border-radius: 8px; margin: 18px 0;">' +
+    '<div style="color: #b45309; font-size: 14.5px; font-weight: 800; text-transform: uppercase; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">' +
+    '<span>🎬</span> Brand Guidelines &amp; Video Production Rules (Cutebee x noon &amp; noon Supermall)' +
+    '</div>' +
+    '<div style="font-size: 13.5px; color: #78350f; line-height: 1.7; margin-bottom: 12px;">' +
+    '<strong>🚨 Mandatory Production &amp; Approval Guidelines:</strong><br>' +
+    '1. <strong>Logo Timing &amp; Duration (5 Seconds Only):</strong> Introduce the official noon logo specifically at second 3 or 4 (00:03 - 00:05) and keep it visible for <strong>ONLY 5 seconds then disappear</strong>. Strictly NO logo in seconds 00:00 - 00:02 to maintain an organic, relatable hook, and strictly do NOT keep the logo visible throughout the entire video.<br>' +
+    '2. <strong>Brand Name Typography:</strong> Always type <strong>\"noon\"</strong> strictly in lowercase letters everywhere (never \"NOON\" or \"Noon\" in video text or captions).<br>' +
+    '3. <strong>Exclusivity &amp; 60-Minute Fast Delivery:</strong> Cutebee products are <strong>exclusively available through noon and noon Supermall</strong>, backed by a <strong>60-minute quick-commerce delivery guarantee</strong> in the UAE.<br>' +
+    '4. <strong>Exclusive Flat 30% OFF Discount:</strong> Clearly highlight the flat 30% discount available exclusively on noon, along with promo code (<strong>' + effectiveCode + '</strong>).<br>' +
+    '5. <strong>Suggested Video Structure:</strong><br>' +
+    '&nbsp;&nbsp;• <strong>Frame 1 — The Hook (0–5 seconds):</strong> Start by showcasing the fully assembled, illuminated miniature placed between books or in a cozy reading corner (optional small cute figurine like Smiski).<br>' +
+    '&nbsp;&nbsp;• <strong>Frame 2 — Unboxing (Optional):</strong> Show the product packaging and the delicate miniature components and materials.<br>' +
+    '&nbsp;&nbsp;• <strong>Frame 3 — The Making Process:</strong> Film the assembly through satisfying close-up shots, highlighting miniature details, decorating stages, and natural ASMR crafting sounds.<br>' +
+    '&nbsp;&nbsp;• <strong>Frame 4 — Final Reveal &amp; CTA:</strong> Reveal the completed miniature with its warm internal lighting, styled in home décor, concluding with a clear call-to-action to order on noon &amp; Supermall.<br>' +
+    '6. <strong>Format &amp; Technical Specs:</strong> 1 vertical video 9:16 (Instagram Reel or TikTok), duration under 45 seconds (or longer if needed to showcase assembly). Trendy background music, speaking is optional (aesthetic visuals, transitions, and ASMR-style sounds are encouraged).' +
+    '</div>' +
+    '<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px;">' +
+    '<div style="background: #f0fdf4; padding: 12px; border-radius: 6px; border: 1px solid #bbf7d0; font-size: 13px; color: #166534; line-height: 1.6;">' +
+    '<strong style="color: #15803d; font-size: 13.5px; text-transform: uppercase;">✓ The Do\'s:</strong><br>' +
+    '• Showcase the final assembled product within the first 3–5 seconds to grab attention.<br>' +
+    '• Use trendy music, aesthetic transitions, and satisfying ASMR-style crafting sounds.<br>' +
+    '• Highlight miniature details, warm lighting, and delicate craftsmanship.<br>' +
+    '• Capture the assembly process through close-ups and engaging shots.<br>' +
+    '• Show final product styled in a cozy reading corner, bookshelf, or home décor setup.<br>' +
+    '• Introduce noon logo at 00:03–00:04 for ONLY 5 seconds then hide it.<br>' +
+    '• Clearly mention promo code (<strong>' + effectiveCode + '</strong>) aloud and on screen.<br>' +
+    '• Tag <strong>@noon</strong> and invite <strong>@noon</strong> &amp; <strong>@noon_uae</strong> as Collaborator.<br>' +
+    '• Clearly communicate the flat 30% discount, noon exclusivity, and 60-min delivery.<br>' +
+    '• Submit draft video for approval before publishing.' +
+    '</div>' +
+    '<div style="background: #fef2f2; padding: 12px; border-radius: 6px; border: 1px solid #fecaca; font-size: 13px; color: #991b1b; line-height: 1.6;">' +
+    '<strong style="color: #b91c1c; font-size: 13.5px; text-transform: uppercase;">✗ Strict Don\'ts (Rejection Triggers):</strong><br>' +
+    '• Don\'t use poor lighting or cluttered backgrounds.<br>' +
+    '• Don\'t rush through the assembly shots without showing the product details.<br>' +
+    '• <strong>Don\'t feature competing platforms or retailers (Strictly exclusive to noon &amp; Supermall).</strong><br>' +
+    '• Don\'t make unverified claims about the product.<br>' +
+    '• Don\'t use copyrighted or inappropriate music.<br>' +
+    '• Don\'t make the video overly promotional; keep it natural, cozy, and entertaining.<br>' +
+    '• Don\'t flash logo in seconds 00:00–00:02 or leave logo on screen throughout whole video (5s only).<br>' +
+    '• Never post without prior written approval on your draft.' +
+    '</div>' +
+    '</div>' +
+    '</div>';
+}
+
 function collabAndHashtagsBox(c, I, l) {
   if (c && c.brandProfile === 'dubai_mall') {
     return dubaiMallCollabBox(c, I, l);
+  }
+  if (c && c.brandProfile === 'cutebee') {
+    return cutebeeCollabBox(c, I, l);
   }
   var rtl = l === 'ar' ? 'border-right' : 'border-left';
   var countryTagMap = { QA: '@noon_qar', KW: '@noon_kuwt', BH: '@noon.bahr', OM: '@noon_omn', AE: '@noon_uae', SA: '@noon_ksa' };
@@ -602,9 +772,119 @@ function buildDubaiMallEmail(c, I, phase, dis, l) {
     'Best regards,<br><strong>' + I.sender + '</strong><br>Influencer Marketing Team';
 }
 
+function buildCutebeeEmail(c, I, phase, dis, l, STATIC) {
+  var inf = I.name || (l === 'ar' ? '[الاسم]' : '[Name]');
+  var sub = dateStr(I.subDay, I.subMonth, l);
+  var live = dateStr(I.liveDay, I.liveMonth, l);
+  var fee = I.fee ? I.fee + ' AED' : (l === 'ar' ? '[المبلغ] AED' : '[Fee] AED');
+  var rtl = l === 'ar' ? 'border-right' : 'border-left';
+  var p = (phase && phase[l]) || {};
+  var effectiveCode = (I && I.code && I.code.trim() && I.code.trim() !== '{CODE}' && I.code.indexOf('ضع الكود') === -1 && I.code.indexOf('put the code') === -1)
+    ? I.code.trim()
+    : ((phase && phase.promoCode) || c.promoCode || 'CUTEBEE30');
+  var actionHtml = String(p.action || '').replace(/\s+•\s+/g, '<br>• ');
+  var portalLink = (c.portalUrl || 'https://noon-invoice.vercel.app/') + '?camp=cutebee';
+  var discountHtml = cutebeeDiscountBox(dis, effectiveCode, l);
+
+  if (l === 'ar') {
+    var objectivesAr = [
+      'نشر الوعي وتحقيق تحويلات ومبيعات فورية لمجموعات بيوت ومجسمات كيوت بي المصغرة (DIY Miniature Houses & Book Nooks) المتوفرة <strong>حصرياً عبر تطبيق نون ونون سوبر مول</strong> في الإمارات.',
+      'إبراز ميزة التوصيل فائق السرعة خلال <strong>60 دقيقة (60-Minute Delivery)</strong> والخصم الحصري الثابت <strong>30%</strong> على نون.',
+      'تقديم تجربة كيوت بي كهواية يدوية مريحة بعيداً عن الشاشات، ووقت ممتع ومريح (Me-Time)، وديكور منزلي دافئ وأنيق لرفوف الكتب.',
+      'الترويج لكود الخصم (<strong>' + effectiveCode + '</strong>) بوضوح عبر جميع تنسيقات الفيديو والستوري.'
+    ];
+    var kpiBlockAr = '• <strong>الهدف (KPI):</strong> ' + kpiText(I.kpi, l) + '<br>' +
+      '• في حال عدم تحقيق الهدف، قد يحتاج الفيديو إلى التمويل (Boost) أو إعادة النشر.<br>' +
+      '• يجب أن يظل المحتوى متاحاً لمدة عام واحد على الأقل.<br>' +
+      '• تحتفظ نون والعلامة التجارية بحق استخدام المحتوى عبر منصاتها التسويقية والإعلانية.';
+
+    return 'مرحباً <strong>' + inf + '</strong>،<br><br>' +
+      'نأمل أن تكون بخير ✨<br><br>' +
+      'يسعدنا التعاون معك في <strong>' + c.nameAr + '</strong> داخل <strong>دولة الإمارات العربية المتحدة</strong>.<br><br>' +
+      'تتميز علامة <strong>Cutebee</strong> بتصميم بيوت مصغرة ورفوف كتب مبتكرة (Book Nooks) تجمع بين الإبداع والحرفية والديكور المنزلي الأنيق. وتأتي هذه الحملة بالشراكة الحصرية مع <strong>نون ونون سوبر مول (Supermall)</strong> لتقديم تجربة تسوق سريعة ومميزة للمتابعين في الإمارات مع ضمان التوصيل خلال 60 دقيقة وخصم 30% حصري.<br><br>' +
+      '<strong>أهداف الحملة</strong><br>' + objectivesAr.map(function (b) { return '• ' + b; }).join('<br>') + '<br><br>' +
+      '<strong>المسار والاتجاه الإبداعي المخصص لك</strong><br>' + phaseBox(phase, l) +
+      '<div style="background-color: #f0f9ff; padding: 12px 14px; ' + rtl + ': 3px solid #38bdf8; border-radius: 6px; margin: 10px 0 16px 0; font-size: 13.5px; color: #0f172a; line-height: 1.65;">' +
+      '<strong style="color: #0369a1;">🎬 فكرة وتفاصيل التصوير المقترحة لهذا المسار:</strong><br>• ' + actionHtml +
+      '</div>' +
+      discountHtml + '<br>' +
+      cutebeeCollabBox(c, I, l) +
+      cutebeeBrandGuidelinesBox(c, I, l) +
+      '<strong>الخطوط الرئيسية للمحتوى والعناصر الإلزامية</strong><br>' +
+      '• <strong>هيكل الفيديو:</strong> البدء بالمجسم المكتمل بإضاءته الدافئة في أول 3-5 ثوانٍ، لقطات تركيب وتجميع مقربة بأصوات ASMR طبيعية، ثم كشف نهائي جذاب ودعوة للشراء (CTA).<br>' +
+      '• <strong>الأسلوب والمؤثرات الصوتية:</strong> موسيقى تريندي، الكلام اختياري (تُشجع المشاهد الجمالية والانتقالات وأصوات ASMR الطبيعية للتركيب والتغليف).<br>' +
+      '• <strong>قواعد لوجو نون:</strong> يظهر لوجو نون في الثانية 3 أو 4 ولمدة <strong>5 ثوانٍ فقط ثم يختفي</strong>، وممنوع ظهوره في أول ثانيتين أو طوال الفيديو.<br>' +
+      '• <strong>اسم البراند:</strong> تُكتب كلمة <strong>noon</strong> دائماً بحروف صغيرة في كل مكان.<br>' +
+      '• <strong>الحصرية والسرعة:</strong> التأكيد على حصرية نون ونون سوبر مول، والتوصيل خلال 60 دقيقة، وخصم 30%.<br><br>' +
+      '<strong>المخرجات المطلوبة (Deliverables)</strong><br>' +
+      '• <strong>1 فيديو رأسي 9:16</strong> (إنستغرام ريلز أو تيك توك، المنصة المتفق عليها: <strong>' + esc(I.platform || 'Instagram Reels / TikTok') + '</strong>)<br>' +
+      '• المدة: أقل من 45 ثانية (أو أطول إن لزم لاستعراض تفاصيل المنتج والتركيب)<br>' +
+      '• ستوري داعمة لكل فيديو<br>' +
+      '• تسليم <strong>ملفين للفيديو:</strong> (1) الفيديو المعدل بالكامل + (2) النسخة الخام (RAW) بدون نصوص أو فلاتر<br><br>' +
+      '<strong>التسليم والجدول الزمني</strong><br>' +
+      'نحتاج إلى استلام مسودة الفيديو للمراجعة بحلول <strong>' + sub + '</strong> كحد أقصى، حيث سيتم النشر المباشر في <strong>' + live + '</strong>.<br>' +
+      '<strong>الموافقة الخطية المسبقة مطلوبة قبل النشر نهائياً.</strong><br><br>' +
+      '<strong>تفاصيل الدفع</strong><br>قيمة الحملة: <strong>' + fee + '</strong><br><br>' +
+      'سيتم تحويل المبلغ إلى حسابك البنكي خلال 30 يوماً من انتهاء الحملة (Net 30).<br><br>' +
+      '<div style="background-color: #f0fdf4; padding: 12px; ' + rtl + ': 3px solid #22c55e; border-radius: 6px; margin: 16px 0;"><strong>🧾 الفاتورة المطلوبة:</strong><br>يُرجى إصدار فاتورتك عبر بورتال الفواتير أدناه — سيتم توليد ملف الـ PDF وتسليمه لفريقنا تلقائياً، ويمكنك الاحتفاظ بنسخة من الفاتورة:<br>🔗 <a href="' + portalLink + '" style="color: #166534; text-decoration: none; font-weight: bold; border-bottom: 1px solid #86efac;">بورتال إصدار الفواتير (Invoice Portal)</a></div><br>' +
+      '<strong>ملاحظات هامة ومؤشرات الأداء (KPIs)</strong><br>' + kpiBlockAr + '<br><br>' +
+      '<strong>الخطوات التالية</strong><br>يُرجى تأكيد مدى توفرك وموافقتك على المشاركة في هذه الحملة واختيار المينيتشر المفضل لديك.<br><br>' +
+      'إذا كان لديك أي استفسار، لا تتردد في التواصل معنا، متحمسون لرؤية إبداعك الحرفي!<br><br>' +
+      'مع خالص التحيات،<br><strong>' + I.sender + '</strong><br>فريق تسويق نون';
+  }
+
+  var objectivesEn = [
+    'Drive awareness and rapid conversions for Cutebee DIY miniature houses and book nooks exclusively available on the noon app & noon Supermall in the UAE.',
+    'Highlight the convenience of 60-minute quick-commerce delivery and the exclusive flat 30% discount on noon.',
+    'Showcase Cutebee as an aesthetic, screen-free creative hobby, a mindful me-time experience, and a stunning home décor piece.',
+    'Promote your exclusive campaign promo code (<strong>' + effectiveCode + '</strong>) across video and story formats.'
+  ];
+  var kpiBlockEn = '• <strong>KPI:</strong> ' + kpiText(I.kpi, l) + '<br>' +
+    '• If the target is not met, the video may need boosting or reposting.<br>' +
+    '• The content must remain live for at least one year.<br>' +
+    '• noon and the brand reserve the right to use the content across marketing/advertising platforms.';
+
+  return 'Hi <strong>' + inf + '</strong>,<br><br>' +
+    'We hope you’re doing well ✨<br><br>' +
+    'We’re excited to collaborate with you on the <strong>Cutebee x noon & noon Supermall Campaign 2026</strong> across the <strong>United Arab Emirates</strong>.<br><br>' +
+    'Cutebee specializes in beautifully designed DIY miniature houses and book nooks that combine creativity, craftsmanship, and aesthetic home décor. This exclusive campaign in partnership with <strong>noon & noon Supermall</strong> brings these magical kits to audiences across the UAE with <strong>60-minute quick delivery</strong> and a flat <strong>30% discount</strong>.<br><br>' +
+    '<strong>Campaign Objectives</strong><br>' + objectivesEn.map(function (b) { return '• ' + b; }).join('<br>') + '<br><br>' +
+    '<strong>Assigned Creative Direction Track</strong><br>' + phaseBox(phase, l) +
+    '<div style="background-color: #f0f9ff; padding: 12px 14px; ' + rtl + ': 3px solid #38bdf8; border-radius: 6px; margin: 10px 0 16px 0; font-size: 13.5px; color: #0f172a; line-height: 1.65;">' +
+    '<strong style="color: #0369a1;">🎬 Storyboard &amp; Video Creative Focus:</strong><br>• ' + actionHtml +
+    '</div>' +
+    discountHtml + '<br>' +
+    cutebeeCollabBox(c, I, l) +
+    cutebeeBrandGuidelinesBox(c, I, l) +
+    '<strong>Content Guidelines &amp; Mandatory Elements</strong><br>' +
+    '• <strong>Video Structure:</strong> Showcase the fully assembled glowing miniature in the first 3–5 seconds, capture detailed assembly clips with satisfying ASMR sounds, and finish with a warm reveal &amp; clear CTA.<br>' +
+    '• <strong>Vibe &amp; Audio:</strong> Trendy background music; speaking is optional (aesthetic visuals, smooth transitions, and natural ASMR sounds are strongly encouraged).<br>' +
+    '• <strong>noon Logo Rules:</strong> Introduce official noon logo at second 3 or 4 for <strong>5 seconds only then hide it</strong>. Strictly NO logo in seconds 00:00–00:02 or all video.<br>' +
+    '• <strong>Brand Name Typography:</strong> Always spell <strong>\"noon\"</strong> in lowercase letters everywhere.<br>' +
+    '• <strong>Exclusivity &amp; Delivery:</strong> Explicitly mention noon &amp; Supermall exclusivity, 60-minute delivery guarantee, and the flat 30% discount.<br><br>' +
+    '<strong>Deliverables</strong><br>' +
+    '• <strong>1 vertical video 9:16</strong> (Instagram Reel or TikTok, agreed platform: <strong>' + esc(I.platform || 'Instagram Reels / TikTok') + '</strong>)<br>' +
+    '• Duration: Under 45 seconds (or longer if needed to properly showcase product assembly)<br>' +
+    '• Stories supporting the video<br>' +
+    '• Submit <strong>2 files for the video:</strong> (1) Fully Edited Video + (2) RAW unedited footage (no text, no filters)<br><br>' +
+    '<strong>Submission &amp; Timeline</strong><br>' +
+    'We need your draft video for review by <strong>' + sub + '</strong> at the latest, as the post will go live on <strong>' + live + '</strong>.<br>' +
+    '<strong>Explicit written approval is strictly required before posting.</strong><br><br>' +
+    '<strong>Payment Details</strong><br>Campaign fee: <strong>' + fee + '</strong><br><br>' +
+    'The payment will be transferred to your bank account within 30 days after the campaign ends (Net 30).<br><br>' +
+    '<div style="background-color: #f0fdf4; padding: 12px; ' + rtl + ': 3px solid #22c55e; border-radius: 6px; margin: 16px 0;"><strong>🧾 Invoice Submission:</strong><br>Please generate your invoice through our portal below — your PDF is created and delivered to our team automatically, and you keep a copy:<br>🔗 <a href="' + portalLink + '" style="color: #166534; text-decoration: none; font-weight: bold; border-bottom: 1px solid #86efac;">noon Invoice Portal</a></div><br>' +
+    '<strong>Notes &amp; KPIs</strong><br>' + kpiBlockEn + '<br><br>' +
+    '<strong>Next Steps</strong><br>Please confirm your availability and interest in participating in this campaign and your selected Cutebee miniature model.<br><br>' +
+    'If you have any questions, feel free to reach out — we’d love to see your aesthetic crafting take!<br><br>' +
+    'Best regards,<br><strong>' + I.sender + '</strong><br>noon Marketing Team';
+}
+
 function buildEmail(c, I, phase, dis, l, STATIC) {
   if (c && c.brandProfile === 'dubai_mall') {
     return buildDubaiMallEmail(c, I, phase, dis, l, STATIC);
+  }
+  if (c && c.brandProfile === 'cutebee') {
+    return buildCutebeeEmail(c, I, phase, dis, l, STATIC);
   }
   var inf = I.name || (l === 'ar' ? '[الاسم]' : '[Name]');
   var sub = dateStr(I.subDay, I.subMonth, l);
@@ -843,9 +1123,129 @@ function buildDubaiMallBrief(c, I, phase, dis, l, STATIC) {
     '</div>';
 }
 
+function buildCutebeeBrief(c, I, phase, dis, l, STATIC) {
+  var p = (phase && phase[l]) || {};
+  var effectiveCode = (I && I.code && I.code.trim() && I.code.trim() !== '{CODE}' && I.code.indexOf('ضع الكود') === -1)
+    ? I.code.trim()
+    : ((phase && phase.promoCode) || c.promoCode || 'CUTEBEE30');
+  var actionText = p.action || '';
+  var angles = p.msg || '';
+  var bullets = function (s) { return String(s || '').replace(/\s+•\s+/g, '<br>• '); };
+  var rule = l === 'ar' ? 'border-right' : 'border-left';
+  var portalLink = (c.portalUrl || 'https://noon-invoice.vercel.app/') + '?camp=cutebee';
+  var feeDisplay = I.fee ? (I.fee + ' AED') : (l === 'ar' ? '[المبلغ] AED' : '[Fee] AED');
+  var sub = dateStr(I.subDay, I.subMonth, l);
+  var live = dateStr(I.liveDay, I.liveMonth, l);
+
+  var typoAr = 'نص جريء متعدد الطبقات للريلز ثنائية اللغة (عربي/إنجليزي) بألوان دافئة وتباين قوي.<br><br><strong style="color:#000">الخطوط الموصى بها:</strong><br>• <strong>إنجليزي:</strong> Cairo, Elegant, Rubik.<br>• <strong>عربي:</strong> BLK القاهرة, BLK الإسكندرية, BLK تجول.';
+  var typoEn = 'A bold, layered text style for bilingual reels (English and Arabic) with warm tones and strong typographic contrast is required.<br><br><strong style="color:#000">Recommended Font Pairings:</strong><br>• <strong>English:</strong> Cairo, Elegant, or Rubik.<br>• <strong>Arabic:</strong> BLK القاهرة, BLK الإسكندرية, or BLK تجول.';
+
+  var approvalListAr = [
+    '<strong>لا تنشر</strong> قبل اعتماد مسودتك خطياً.',
+    'كل المحتوى (فيديو + كابشن) لازم يتشارك للمراجعة قبل النشر.',
+    'النشر مسموح فقط بعد <strong>موافقة صريحة</strong> من مسؤول التواصل.'
+  ];
+  var approvalListEn = [
+    '<strong>Do NOT post</strong> until your draft is approved.',
+    'All content (video + caption) must be shared before posting.',
+    'Posting allowed ONLY after <strong>explicit written approval</strong> from your contact.'
+  ];
+
+  if (l === 'ar') {
+    return '<div style="font-size:15px; font-weight:800; color:#000; margin-bottom:2px;">' + c.nameAr + '</div>' +
+      '<div style="font-size:12px; font-weight:600; color:#71717a; margin-bottom:16px;">بريف المؤثر المعتمد — حملة الإمارات (UAE Only) 🇦🇪</div>' +
+      '<strong style="color:#0284c7; font-size:13px;">🎯 نظرة عامة على الحملة والمسار الإبداعي</strong><br><br>' +
+      '<div style="background-color:#f0f9ff; padding:12px; ' + rule + ':3px solid #38bdf8; border-radius:6px; margin-bottom:12px;"><strong style="color:#0c4a6e; font-size:14px;">المسار الإبداعي: ' + p.title + ' (' + p.date + ')</strong><br><br><strong style="color:#0369a1;">التركيز الأساسي:</strong> <span style="color:#000">' + p.categories + '</span><br><br><strong style="color:#0369a1;">أفكار القصة المقترحة (Storyboards):</strong><div style="color:#000; margin-top:4px; line-height:1.65;">• ' + bullets(actionText) + '</div></div>' +
+      cutebeeDiscountBox(dis, effectiveCode, l) +
+      cutebeeBrandGuidelinesBox(c, I, l) +
+      '<div style="border-top:1px solid #e4e4e7; margin:14px 0"></div>' +
+      '<strong style="color:#0284c7; font-size:13px;">🎨 التوجيه الإبداعي وأسلوب المحتوى</strong><br><br>' +
+      '<ul style="margin:0; padding-right:20px; color:#3f3f46; font-size:13px;">' +
+      '<li style="margin-bottom:4px;"><strong>الهدف الرئيسي:</strong> تحقيق مبيعات ووعي فوري لمجسمات كيوت بي المصغرة الحصرية على نون ونون سوبر مول في الإمارات.</li>' +
+      '<li style="margin-bottom:4px;"><strong>الأسلوب والنبرة:</strong> هادئ، جمالي، عفوي، ومريح للأعصاب مع التركيز على أصوات ASMR الطبيعية أثناء التركيب.</li>' +
+      '<li style="margin-bottom:4px;"><strong>هواية بعيداً عن الشاشات:</strong> إبراز التجربة كوقت مستقطع ممتع (Me-Time) وهواية يدوية راقية.</li>' +
+      '<li style="margin-bottom:4px;"><strong>زوايا مقترحة:</strong> ' + angles + '</li>' +
+      '<li style="margin-bottom:4px;"><strong>حصرية نون وسرعة التوصيل:</strong> التأكيد على حصرية نون وضمان التوصيل خلال 60 دقيقة في الإمارات.</li>' +
+      '</ul>' +
+      '<div style="border-top:1px solid #e4e4e7; margin:14px 0"></div>' +
+      '<strong style="color:#0284c7; font-size:13px;">🔤 الخطوط وتنسيق النصوص</strong><br><br>' +
+      '<div style="color:#3f3f46; font-size:13px;">' + typoAr + '</div>' +
+      cutebeeCollabBox(c, I, l) +
+      '<div style="border-top:1px solid #e4e4e7; margin:14px 0"></div>' +
+      '<strong style="color:#0284c7; font-size:13px;">⏳ عملية المراجعة والموافقة</strong><br><br>' +
+      '<ul style="margin:0; padding-right:20px; color:#3f3f46; font-size:13px;">' + approvalListAr.map(function(b){ return '<li style="margin-bottom:4px;">' + b + '</li>'; }).join('') + '</ul>' +
+      '<div style="border-top:1px solid #e4e4e7; margin:14px 0"></div>' +
+      '<strong style="color:#0284c7; font-size:13px;">📦 المخرجات الإلزامية (Deliverables)</strong><br><br>' +
+      '<div style="color:#3f3f46; font-size:13px;">• <strong>1 فيديو إنستغرام ريلز أو تيك توك</strong> (أقل من 45 ثانية أو أطول إن لزم لاستعراض التركيب)<br>• ستوري داعمة لكل فيديو<br><br><strong style="color:#000; font-size:13px;">يُسلم ملفان للفيديو:</strong><br><ol style="margin-top:4px; padding-right:20px; color:#3f3f46; font-size:13px;"><li style="margin-bottom:4px;"><strong>فيديو معدل بالكامل</strong> (موسيقى، نصوص، مؤثرات، أصوات ASMR)</li><li style="margin-bottom:4px;"><strong>فيديو خام (RAW)</strong> (بدون فلاتر، بدون نصوص)</li></ol></div>' +
+      '<div style="border-top:1px solid #e4e4e7; margin:14px 0"></div>' +
+      '<strong style="color:#0284c7; font-size:13px;">📱 المنصة وتفاصيل النشر</strong><br><br>' +
+      '<ul style="margin:0; padding-right:20px; color:#3f3f46; font-size:13px;">' +
+      '<li style="margin-bottom:4px;"><strong>المنصة المتفق عليها:</strong> ' + esc(I.platform || 'Instagram Reels / TikTok') + '</li>' +
+      '<li style="margin-bottom:4px;"><strong>قاعدة لوجو نون (5 ثوانٍ فقط):</strong> يظهر لوجو نون في الثانية 3 أو 4 ولمدة <strong>5 ثوانٍ فقط ثم يختفي</strong> (ممنوع في أول ثانيتين أو طوال الفيديو).</li>' +
+      '<li style="margin-bottom:4px;"><strong>اسم نون:</strong> كتابة كلمة <strong>noon</strong> بحروف صغيرة دائماً.</li>' +
+      '<li><strong>التاج والكابشن:</strong> الإشارة لـ @noon، دعوة كولاب مع @noon و @noon_uae، مع ذكر كود الخصم وخصم 30% والتوصيل بـ 60 دقيقة.</li>' +
+      '</ul>' +
+      '<div style="border-top:1px solid #e4e4e7; margin:14px 0"></div>' +
+      '<strong style="color:#0284c7; font-size:13px;">📈 مؤشرات الأداء والجدول والدفع (KPIs &amp; Payment)</strong><br><br>' +
+      '<div style="color:#3f3f46; font-size:13px; line-height:1.65;">' +
+      '• <strong>موعد تسليم المسودة:</strong> ' + sub + ' | <strong>موعد النشر المباشر:</strong> ' + live + '<br>' +
+      '• <strong>قيمة الحملة وشروط الدفع:</strong> ' + feeDisplay + ' — يُحوّل خلال 30 يوماً من انتهاء الحملة (Net 30) عبر <a href="' + portalLink + '" target="_blank" style="color:#0284c7; font-weight:bold;">بورتال الفواتير</a>.<br>' +
+      '• <strong>الهدف (KPI):</strong> ' + kpiText(I.kpi, l) + '<br>' +
+      '• في حال عدم تحقيق الهدف، قد يحتاج الفيديو إلى التمويل (Boost) أو إعادة النشر.<br>' +
+      '• يجب أن يظل المحتوى متاحاً لمدة عام واحد على الأقل، مع حق نون والعلامة التجارية في إعادة استخدامه عبر منصاتها التسويقية والإعلانية.' +
+      '</div>';
+  }
+
+  return '<div style="font-size:15px; font-weight:800; color:#000; margin-bottom:2px;">' + c.nameEn + '</div>' +
+    '<div style="font-size:12px; font-weight:600; color:#71717a; margin-bottom:16px; text-transform:uppercase; letter-spacing:1px;">Influencer Campaign Brief — UAE Only 🇦🇪</div>' +
+    '<strong style="color:#0284c7; font-size:13px; text-transform:uppercase;">🎯 CAMPAIGN OVERVIEW &amp; CREATIVE TRACK</strong><br><br>' +
+    '<div style="background-color:#f0f9ff; padding:12px; ' + rule + ':3px solid #38bdf8; border-radius:6px; margin-bottom:12px;"><strong style="color:#0c4a6e; font-size:14px;">Creative Track: ' + p.title + ' (' + p.date + ')</strong><br><br><strong style="color:#0369a1;">Creative Scope:</strong> <span style="color:#000">' + p.categories + '</span><br><br><strong style="color:#0369a1;">Storyboard Execution:</strong><div style="color:#000; margin-top:4px; line-height:1.65;">• ' + bullets(actionText) + '</div></div>' +
+    cutebeeDiscountBox(dis, effectiveCode, l) +
+    cutebeeBrandGuidelinesBox(c, I, l) +
+    '<div style="border-top:1px solid #e4e4e7; margin:14px 0"></div>' +
+    '<strong style="color:#0284c7; font-size:13px; text-transform:uppercase;">🎨 CREATIVE DIRECTION &amp; CONTENT VIBE</strong><br><br>' +
+    '<ul style="margin:0; padding-left:20px; color:#3f3f46; font-size:13px;">' +
+    '<li style="margin-bottom:4px;"><strong>Core Objective:</strong> Drive awareness and rapid sales for Cutebee DIY miniature houses &amp; book nooks on noon &amp; noon Supermall in the UAE.</li>' +
+    '<li style="margin-bottom:4px;"><strong>Vibe &amp; Tone:</strong> Aesthetic, calming, hands-on, and authentic — emphasizing natural ASMR crafting sounds and intricate craftsmanship.</li>' +
+    '<li style="margin-bottom:4px;"><strong>Screen-Free Me-Time:</strong> Position the kit as a relaxing, therapeutic hobby and beautiful home décor addition.</li>' +
+    '<li style="margin-bottom:4px;"><strong>Suggested Angles:</strong> ' + angles + '</li>' +
+    '<li style="margin-bottom:4px;"><strong>noon Exclusivity:</strong> Clearly state 60-minute quick delivery on noon Supermall and flat 30% discount on noon.</li>' +
+    '</ul>' +
+    '<div style="border-top:1px solid #e4e4e7; margin:14px 0"></div>' +
+    '<strong style="color:#0284c7; font-size:13px; text-transform:uppercase;">🔤 TYPOGRAPHY &amp; SUBTITLES</strong><br><br>' +
+    '<div style="color:#3f3f46; font-size:13px;">' + typoEn + '</div>' +
+    cutebeeCollabBox(c, I, l) +
+    '<div style="border-top:1px solid #e4e4e7; margin:14px 0"></div>' +
+    '<strong style="color:#0284c7; font-size:13px; text-transform:uppercase;">⏳ REVIEW &amp; APPROVAL PROCESS</strong><br><br>' +
+    '<ul style="margin:0; padding-left:20px; color:#3f3f46; font-size:13px;">' + approvalListEn.map(function(b){ return '<li style="margin-bottom:4px;">' + b + '</li>'; }).join('') + '</ul>' +
+    '<div style="border-top:1px solid #e4e4e7; margin:14px 0"></div>' +
+    '<strong style="color:#0284c7; font-size:13px; text-transform:uppercase;">📦 MANDATORY DELIVERABLES</strong><br><br>' +
+    '<div style="color:#3f3f46; font-size:13px;">• <strong>1 Instagram Reel or TikTok Video</strong> (Under 45s or longer if needed to showcase assembly)<br>• Supporting Stories<br><br><strong style="color:#000; font-size:13px;">Submit 2 files for the video:</strong><br><ol style="margin-top:4px; padding-left:20px; color:#3f3f46; font-size:13px;"><li style="margin-bottom:4px;"><strong>Fully Edited Video</strong> (with music, text, ASMR effects)</li><li style="margin-bottom:4px;"><strong>RAW Footage</strong> (no filters, no text, unedited)</li></ol></div>' +
+    '<div style="border-top:1px solid #e4e4e7; margin:14px 0"></div>' +
+    '<strong style="color:#0284c7; font-size:13px; text-transform:uppercase;">📱 PLATFORM &amp; POSTING DETAILS</strong><br><br>' +
+    '<ul style="margin:0; padding-left:20px; color:#3f3f46; font-size:13px;">' +
+    '<li style="margin-bottom:4px;"><strong>Agreed Platform(s):</strong> ' + esc(I.platform || 'Instagram Reels / TikTok') + '</li>' +
+    '<li style="margin-bottom:4px;"><strong>noon Logo Rule (5s Only):</strong> Introduce official noon logo at 00:03–00:04 for <strong>5 seconds only then hide it</strong> (zero logo in 00:00–00:02 or entire video).</li>' +
+    '<li style="margin-bottom:4px;"><strong>Brand Typography:</strong> Always spell <strong>\"noon\"</strong> in lowercase letters.</li>' +
+    '<li><strong>Tagging &amp; Captions:</strong> Tag @noon, invite @noon &amp; @noon_uae as Collaborator, mention promo code, 30% discount, and 60-min delivery.</li>' +
+    '</ul>' +
+    '<div style="border-top:1px solid #e4e4e7; margin:14px 0"></div>' +
+    '<strong style="color:#0284c7; font-size:13px; text-transform:uppercase;">📈 KPIs, TIMELINE &amp; PAYMENT</strong><br><br>' +
+    '<div style="color:#3f3f46; font-size:13px; line-height:1.65;">' +
+    '• <strong>Draft Submission:</strong> ' + sub + ' | <strong>Go Live:</strong> ' + live + '<br>' +
+    '• <strong>Campaign Fee &amp; Payment Terms:</strong> ' + feeDisplay + ' — Net 30 bank transfer after campaign completion &amp; invoice submission via <a href="' + portalLink + '" target="_blank" style="color:#0284c7; font-weight:bold;">Invoice Portal</a>.<br>' +
+    '• <strong>Target KPI:</strong> ' + kpiText(I.kpi, l) + '<br>' +
+    '• If target is not met, boosting or reposting may be required.<br>' +
+    '• Content must stay live for at least 1 year, with brand rights to repurpose across marketing/advertising channels.' +
+    '</div>';
+}
+
 function buildBrief(c, I, phase, dis, l, STATIC) {
   if (c && c.brandProfile === 'dubai_mall') {
     return buildDubaiMallBrief(c, I, phase, dis, l, STATIC);
+  }
+  if (c && c.brandProfile === 'cutebee') {
+    return buildCutebeeBrief(c, I, phase, dis, l, STATIC);
   }
   var p = phase[l];
   var phaseDefCode = (phase && phase.promoCode) ? phase.promoCode : defaultCodeFor(I.country, c, I.phaseIx);
@@ -1180,9 +1580,110 @@ function buildDubaiMallBriefText(c, I, phase, dis, l) {
     '================================================================================';
 }
 
+function buildCutebeeBriefText(c, I, phase, dis, l) {
+  var p = (phase && phase[l]) || {};
+  var effectiveCode = (I && I.code && I.code.trim() && I.code.trim() !== '{CODE}' && I.code.indexOf('ضع الكود') === -1)
+    ? I.code.trim()
+    : ((phase && phase.promoCode) || c.promoCode || 'CUTEBEE30');
+  var actionText = stripHtml(p.action || '');
+  var angles = p.msg || '';
+  var portalLink = (c.portalUrl || 'https://noon-invoice.vercel.app/') + '?camp=cutebee';
+  var fee = I.fee ? (I.fee + ' AED') : (l === 'ar' ? '[المبلغ] AED' : '[Fee] AED');
+  var sub = dateStr(I.subDay, I.subMonth, l);
+  var live = dateStr(I.liveDay, I.liveMonth, l);
+  var hashtags = (c && c.hashtags) || '#Cutebee #noon #noonSupermall #DIYKit #BookNook #MiniatureHouse #HomeDecor #ASMR #نون #نون_سوبر_مول #عروض_نون';
+
+  if (l === 'ar') {
+    return '================================================================================\n' +
+      '📋 بريف حملة كيوت بي x نون ونون سوبر مول 2026 (الإمارات 🇦🇪)\n' +
+      '================================================================================\n\n' +
+      '👤 المؤثر: ' + (I.name || '[الاسم]') + ' | الدولة: دولة الإمارات العربية المتحدة 🇦🇪\n' +
+      '📅 تواريخ النشر المباشر المعتمدة: 26 و 30 نوفمبر\n' +
+      '📦 المنتج: مجسمات وبيوت كيوت بي المصغرة (Cutebee Miniature House / Book Nook)\n' +
+      '⚡ التوفر: حصرياً عبر تطبيق نون ونون سوبر مول مع توصيل خلال 60 دقيقة فقط!\n\n' +
+      '--------------------------------------------------------------------------------\n' +
+      '🎯 1. المسار الإبداعي المخصص لك:\n' +
+      '• العنوان: ' + (p.title || '') + ' (' + (p.date || '') + ')\n' +
+      '• الفئة والتركيز: ' + (p.categories || '') + '\n' +
+      '• تفاصيل وأفكار التصوير:\n' + actionText + '\n\n' +
+      '--------------------------------------------------------------------------------\n' +
+      '🏆 2. العرض الحصري وكود الخصم:\n' +
+      '• كود الخصم: ' + effectiveCode + '\n' +
+      '• تفاصيل العرض: خصم ثابت 30% حصرياً على بيوت ومجسمات كيوت بي عبر تطبيق نون ونون سوبر مول مع توصيل فائق السرعة خلال 60 دقيقة في الإمارات!\n' +
+      '• التنفيذ: يُذكر الكود صراحة مع التنويه على خصم 30% والتوصيل بـ 60 دقيقة في الفيديو وعلى الشاشة وفي الكابشن.\n\n' +
+      '--------------------------------------------------------------------------------\n' +
+      '🎬 3. القواعد الإرشادية للعلامة التجارية ولوجو نون:\n' +
+      '• قاعدة لوجو نون (5 ثوانٍ فقط): يظهر لوجو نون الرسمي في الثانية 3 أو 4 (00:03 - 00:05) ولمدة 5 ثوانٍ فقط ثم يختفي. ممنوع تماماً ظهور اللوجو في أول ثانيتين أو طوال الفيديو.\n' +
+      '• اسم البراند: تُكتب كلمة noon بحروف صغيرة دائماً (noon وليس NOON أو Noon).\n' +
+      '• هيكل الفيديو: الخطّاف (0-5 ثوانٍ) بالمجسم المكتمل ومضاءً، ثم فتح الصندوق والتركيب بلقطات مقربة وأصوات ASMR مريحة، ثم كشف نهائي جذاب ودعوة للشراء.\n' +
+      '• الحصرية: ممنوع منعاً باتاً ذكر أو ظهور أي منصات أو متاجر منافسة (حصري لنون وسوبر مول).\n' +
+      '• أسلوب المحتوى: عفوي، مريح، وتصوير عالي الجودة مع موسيقى تريند وأصوات طبيعية.\n' +
+      '• روابط الهوية: شعارات نون: https://drive.google.com/drive/folders/17Mp6al1btsHeSDRo19z6J0DLT4177JAS\n\n' +
+      '--------------------------------------------------------------------------------\n' +
+      '👥 4. الحساب الرسمي، التاج والهاشتاقات — الإمارات 🇦🇪:\n' +
+      '• حساب نون الرسمي: @noon و @noon_uae (دعوة تعاون كولاب إلزامية)\n' +
+      '• الهاشتاقات المعتمدة:\n' + hashtags + '\n\n' +
+      '--------------------------------------------------------------------------------\n' +
+      '📦 5. المخرجات، الجدول الزمني، الدفع و KPIs:\n' +
+      '• المنصة المتفق عليها: ' + (I.platform || 'Instagram Reels / TikTok') + '\n' +
+      '• المخرجات: 1 فيديو إنستغرام ريلز أو تيك توك (<45 ثانية أو أطول إن لزم) + ستوري داعمة.\n' +
+      '• ملفات التسليم (ملفان): (1) الفيديو المعدل بالكامل + (2) الفيديو الخام (RAW) بدون نصوص أو فلاتر.\n' +
+      '• موعد تسليم المسودة للمراجعة: ' + sub + ' (الموافقة الخطية مطلوبة قبل النشر).\n' +
+      '• موعد النشر (Go Live): ' + live + '\n' +
+      '• المقابل المالي: ' + fee + ' (Net 30 عبر بورتال الفواتير: ' + portalLink + ')\n' +
+      '• مؤشر الأداء (KPI): ' + kpiText(I.kpi, l).replace(/<[^>]+>/g, '') + ' (التزام بالتمويل Boost عند عدم التحقيق، وبقاء المحتوى عاماً كاملاً وحقوق الاستخدام التسويقي).\n\n' +
+      'مرسل البريف: ' + I.sender + ' — فريق تسويق نون\n' +
+      '================================================================================';
+  }
+
+  return '================================================================================\n' +
+    '📋 CUTEBEE x NOON & NOON SUPERMALL CAMPAIGN BRIEF (UAE 🇦🇪)\n' +
+    '================================================================================\n\n' +
+    '👤 Influencer: ' + (I.name || '[Name]') + ' | Territory: United Arab Emirates 🇦🇪\n' +
+    '📅 Scheduled Live Dates: November 26 & 30\n' +
+    '📦 Product: Cutebee DIY Miniature House or Book Nook\n' +
+    '⚡ Availability: Exclusively available on noon & noon Supermall with 60-minute quick delivery!\n\n' +
+    '--------------------------------------------------------------------------------\n' +
+    '🎯 1. ASSIGNED CREATIVE TRACK:\n' +
+    '• Track: ' + (p.title || '') + ' (' + (p.date || '') + ')\n' +
+    '• Focus & Scope: ' + (p.categories || '') + '\n' +
+    '• Storyboard Concepts & Execution:\n' + actionText + '\n\n' +
+    '--------------------------------------------------------------------------------\n' +
+    '🏆 2. EXCLUSIVE OFFER & PROMO CODE:\n' +
+    '• Promo Code: ' + effectiveCode + '\n' +
+    '• Offer Details: Flat 30% OFF exclusively on Cutebee miniature houses & book nooks on the noon app & Supermall with 60-minute quick delivery across the UAE!\n' +
+    '• Execution: Mention code clearly aloud and on-screen, highlighting the 30% discount and 60-min delivery in your video, text, and caption.\n\n' +
+    '--------------------------------------------------------------------------------\n' +
+    '🎬 3. BRAND GUIDELINES & NOON LOGO RULES:\n' +
+    '• noon Logo (5s Only): Introduce official noon logo at 00:03–00:04 for ONLY 5 seconds then hide it. Strictly NO logo in seconds 00:00–00:02 or entire video.\n' +
+    '• Brand Typography: Always spell "noon" strictly in lowercase letters.\n' +
+    '• Video Structure: Frame 1 Hook (0–5s) with glowing assembled miniature, Frame 2 Unboxing, Frame 3 Making process with satisfying ASMR close-ups, Frame 4 Final reveal & CTA.\n' +
+    '• Strict Exclusivity: Strictly NO mentions or visuals of competing platforms or retailers.\n' +
+    '• Content Vibe: Aesthetic, calming, hands-on, high quality lighting & sound, trendy background music.\n' +
+    '• Brand Asset Link: Official noon Logos: https://drive.google.com/drive/folders/17Mp6al1btsHeSDRo19z6J0DLT4177JAS\n\n' +
+    '--------------------------------------------------------------------------------\n' +
+    '👥 4. OFFICIAL ACCOUNTS, COLLAB & HASHTAGS — UAE 🇦🇪:\n' +
+    '• Official Accounts: @noon & @noon_uae (Mandatory Collab invite)\n' +
+    '• Approved Hashtags:\n' + hashtags + '\n\n' +
+    '--------------------------------------------------------------------------------\n' +
+    '📦 5. DELIVERABLES, TIMELINE, PAYMENT & KPIS:\n' +
+    '• Agreed Platform: ' + (I.platform || 'Instagram Reels / TikTok') + '\n' +
+    '• Deliverables: 1 vertical video (<45s or longer if needed) + supporting Stories.\n' +
+    '• Submission Files (2 files): (1) Fully Edited Video + (2) RAW unedited footage (no text/filters).\n' +
+    '• Draft Submission Deadline: ' + sub + ' (Explicit written approval required before posting).\n' +
+    '• Go Live Date: ' + live + '\n' +
+    '• Campaign Fee: ' + fee + ' (Net 30 bank transfer via Invoice Portal: ' + portalLink + ')\n' +
+    '• Target KPI: ' + kpiText(I.kpi, l).replace(/<[^>]+>/g, '') + ' (Boosting obligation if unmet, 1-year live, and brand marketing usage rights).\n\n' +
+    'Sender: ' + I.sender + ' — noon Marketing Team\n' +
+    '================================================================================';
+}
+
 function buildBriefText(c, I, phase, dis, l) {
   if (c && c.brandProfile === 'dubai_mall') {
     return buildDubaiMallBriefText(c, I, phase, dis, l);
+  }
+  if (c && c.brandProfile === 'cutebee') {
+    return buildCutebeeBriefText(c, I, phase, dis, l);
   }
   var p = phase[l];
   var isYfsHype = phase && phase.secondaryCode === 'YFS2026';

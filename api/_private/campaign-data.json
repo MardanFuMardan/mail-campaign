@@ -426,6 +426,108 @@
       ]
     },
     {
+      "id": "cutebee2026",
+      "market": "UAE",
+      "countries": [
+        "AE"
+      ],
+      "brandProfile": "cutebee",
+      "nameEn": "Cutebee x noon & noon Supermall Campaign 2026",
+      "nameAr": "حملة كيوت بي x نون ونون سوبر مول 2026 (Cutebee x noon & noon Supermall)",
+      "monthEn": "November",
+      "monthAr": "نوفمبر",
+      "promoCode": "CUTEBEE30",
+      "sender": "Mahmoud",
+      "briefUrl": "",
+      "briefUrlEn": "",
+      "briefUrlAr": "",
+      "guideUrl": "https://drive.google.com/file/d/1P90keB5KUI1Why8l2_FqvuzxPBJ5mAK9/view",
+      "portalUrl": "https://noon-invoice.vercel.app/",
+      "logoUrl": "https://drive.google.com/drive/folders/17Mp6al1btsHeSDRo19z6J0DLT4177JAS",
+      "hashtags": "#Cutebee #noon #noonSupermall #DIYKit #BookNook #MiniatureHouse #HomeDecor #ASMR #نون #نون_سوبر_مول #عروض_نون",
+      "countryDiscounts": {
+        "AE": {
+          "en": "Enjoy a flat <strong>30% OFF</strong> exclusively on Cutebee miniature houses and book nooks on the noon app & noon Supermall! Plus fast 60-minute quick-commerce delivery guarantee across the UAE! Use code <strong>{CODE}</strong> for extra savings.",
+          "ar": "خصم ثابت <strong>30%</strong> حصرياً على بيوت ومجسمات كيوت بي المصغرة (Cutebee Book Nooks) عبر تطبيق نون ونون سوبر مول! مع ميزة التوصيل السريع خلال 60 دقيقة في الإمارات! واستخدم كود <strong>{CODE}</strong> للتوفير الإضافي.",
+          "tag": "@noon (Mandatory Collab invite with @noon & @noon_uae)"
+        }
+      },
+      "phases": [
+        {
+          "en": {
+            "title": "Angle 1: Product Demo & ASMR (Unboxing & Assembly)",
+            "date": "November 26 & 30 (UAE Only)",
+            "categories": "Cutebee DIY Miniature House & Book Nook — Product Demo, Assembly & ASMR Sounds",
+            "action": "Showcase the unboxing, miniature details, and assembly process through satisfying close-up shots and natural sounds • Start with a strong 3–5 sec hook showing the fully assembled glowing miniature on a bookshelf • Introduce noon logo at 00:03–00:04 for 5 seconds only then hide it • Film close-up assembly clips, intricate parts, and satisfying ASMR crafting sounds • Reveal the final completed piece with cozy lighting • Highlight 60-minute delivery guarantee on noon & Supermall + flat 30% discount on noon • Tag @noon and collaborate with @noon & @noon_uae • Duration: Under 45 seconds (or longer if needed)",
+            "msg": "Product Demo & ASMR, Satisfying assembly sounds, Close-up crafting details, 60-minute noon delivery, 30% exclusive discount"
+          },
+          "ar": {
+            "title": "المسار 1: استعراض المنتج وتجميع المينيتشر مع أصوات ASMR المريحة",
+            "date": "26 و 30 نوفمبر (الإمارات فقط)",
+            "categories": "مجسمات كيوت بي المصغرة ورف الكتب — استعراض وتجميع يدوي مع أصوات ASMR طبيعية",
+            "action": "استعراض فتح الصندوق وتفاصيل القطع المصغرة ومراحل التجميع من خلال لقطات مقربة وأصوات طبيعية مريحة (ASMR) • البدء بخطّاف قوي في أول 3-5 ثوانٍ يظهر المجسم المكتمل ومضاءً بروعة بين الكتب • إظهار لوجو نون في الثانية 3 أو 4 لمدة 5 ثوانٍ فقط ثم إخفاؤه • تصوير مراحل التركيب الدقيقة عن قرب وبأصوات ASMR مريحة • الكشف النهائي عن التحفة المكتملة بإضاءتها الدافئة • التأكيد على ميزة التوصيل خلال 60 دقيقة عبر نون ونون سوبر مول وخصم 30% الحصري على نون • الإشارة إلى @noon ودعوة كولاب مع @noon و @noon_uae • المدة: أقل من 45 ثانية (أو أطول إن لزم)",
+            "msg": "استعراض المنتج وتجربة ASMR، أصوات تركيب مريحة، تفاصيل مقربة، توصيل 60 دقيقة عبر نون، خصم 30% حصري"
+          },
+          "promoCode": "CUTEBEE30",
+          "secondaryCode": null
+        },
+        {
+          "en": {
+            "title": "Angle 2: Aesthetic Bookshelf Styling & Cozy Reading Corner",
+            "date": "November 26 & 30 (UAE Only)",
+            "categories": "Cutebee Book Nook — Home Décor, Aesthetic Bookshelf Styling & Reading Corner",
+            "action": "Position the finished Cutebee book nook between books or on a beautifully styled shelf, creating a warm, cozy reading corner • Hook viewers in first 3–5 seconds with the illuminated aesthetic nook glowing between novels (you can add a Smiski or small cute figurine) • Show brief unboxing or building clips • Noon logo at second 3 or 4 for 5 seconds only • Emphasize how it transforms personal spaces into magical cozy spots • Highlight noon exclusivity, 60-min delivery, and 30% off discount • Tag @noon",
+            "msg": "Aesthetic bookshelf styling, Cozy reading corner vibes, Warm illuminated home decor, Transform personal space"
+          },
+          "ar": {
+            "title": "المسار 2: تنسيق رف الكتب الجمالي وركن القراءة الدافئ (Aesthetic Bookshelf)",
+            "date": "26 و 30 نوفمبر (الإمارات فقط)",
+            "categories": "كيوت بي بوك نوك — ديكور منزلي دافئ، تنسيق أرفف الكتب وركن القراءة الهادئ",
+            "action": "وضع مجسم البوك نوك (Book Nook) بين الكتب أو على رف منسق بجمالية لخلق ركن قراءة دافئ وأنيق • جذب المتابعين في أول 3-5 ثوانٍ بمشهد المجسم المضيء بين الروايات (يمكن إضافة مجسم صغير مثل Smiski) • استعراض لقطات سريعة للبناء أو فتح الصندوق • ظهور لوجو نون في الثانية 3 أو 4 لمدة 5 ثوانٍ فقط • إبراز كيف تحول هذه القطعة الديكور لزاوية ساحرة ومريحة • التأكيد على حصرية نون وسوبر مول والتوصيل في 60 دقيقة مع خصم 30% • الإشارة لـ @noon",
+            "msg": "تنسيق رف الكتب الأنيق، أجواء ركن القراءة الدافئة، ديكور منزلي مضيء، لمسة جمالية للغرفة"
+          },
+          "promoCode": "CUTEBEE30",
+          "secondaryCode": null
+        },
+        {
+          "en": {
+            "title": "Angle 3: Creative Hobby & Screen-Free Me-Time",
+            "date": "November 26 & 30 (UAE Only)",
+            "categories": "Cutebee Miniature Kit — Screen-Free Relaxation, Creative Crafting & Mindful Me-Time",
+            "action": "Present the building process as a relaxing, hands-on activity and a delightful way to spend time away from digital screens • Show an evening routine or cozy weekend moment unwinding with Cutebee DIY miniature kit • Hook in 3–5 sec with finished glowing piece • Noon logo at second 3 or 4 for 5 seconds only • Satisfying clips of putting together delicate wooden furniture, miniature wallpaper, and tiny lamps • Highlight ordering it on noon with 60-minute delivery and 30% off",
+            "msg": "Relaxing screen-free hobby, Mindful hands-on crafting, De-stress & unwind, Fun miniature build"
+          },
+          "ar": {
+            "title": "المسار 3: هواية إبداعية ووقت مستقطع مريح بعيداً عن الشاشات (Me-Time Hobby)",
+            "date": "26 و 30 نوفمبر (الإمارات فقط)",
+            "categories": "مجموعات كيوت بي — استرخاء وتفريغ طاقة بعيداً عن الشاشات، هواية يدوية ممتعة",
+            "action": "تقديم تجربة التركيب كهواية يدوية مريحة وطريقة ممتعة لقضاء وقت مريح وممتع بعيداً عن الشاشات والمشتتات الرقمية • استعراض روتين مسائي أو وقت ويكند هادئ مع تركيب مجسمات كيوت بي المصغرة • خطّاف في أول 3-5 ثوانٍ بالمجسم المكتمل بإضاءته • لوجو نون في الثانية 3 أو 4 لمدة 5 ثوانٍ فقط • لقطات ممتعة لتركيب قطع الأثاث الخشبية الدقيقة، ورق الحائط والمصابيح الصغيرة • التوصيل السريع خلال 60 دقيقة من نون ونون سوبر مول وخصم 30%",
+            "msg": "هواية مريحة بعيداً عن الشاشات، إبداع يدوي وتفريغ للتوتر، وقت روقان، متعة تركيب المينيتشر"
+          },
+          "promoCode": "CUTEBEE30",
+          "secondaryCode": null
+        },
+        {
+          "en": {
+            "title": "Angle 4: Gifting Inspiration for Book Lovers & Creatives",
+            "date": "November 26 & 30 (UAE Only)",
+            "categories": "Cutebee Gift Idea — Thoughtful Gift for Book Lovers, Hobbyists & Decor Enthusiasts",
+            "action": "Position the Cutebee miniature kit or book nook as the ultimate thoughtful, unique gift for book lovers, creative minds, and aesthetic décor enthusiasts • Showcase the beautiful unboxing and the joy of gifting an immersive crafting experience • Hook in 3–5s with glowing assembled piece • Noon logo at sec 3 or 4 for 5s only • Remind followers that with noon Supermall 60-minute delivery, it's the perfect fast emergency or festive gift with a flat 30% discount on noon • Tag @noon",
+            "msg": "Thoughtful gift idea, For book lovers & creatives, Fast 60-minute gift delivery, Unique aesthetic kit"
+          },
+          "ar": {
+            "title": "المسار 4: فكرة هدية استثنائية لعشاق الكتب والإبداع (Gifting Inspiration)",
+            "date": "26 و 30 نوفمبر (الإمارات فقط)",
+            "categories": "فكرة هدية كيوت بي — هدية مميزة وملهمة لمحبي الكتب، أصحاب الهوايات ومحبي الديكور",
+            "action": "تقديم مجموعات كيوت بي المصغرة كأفضل فكرة هدية استثنائية ومبتكرة لعشاق القراءة والكتب، ومحبي الفنون والديكور الراقي • استعراض تجربة فتح الصندوق الأنيقة وتقديم متعة تجربة إبداعية كهدية • خطّاف في أول 3-5 ثوانٍ بالقطعة المكتملة • لوجو نون في الثانية 3 أو 4 لمدة 5 ثوانٍ فقط • تذكير المتابعين بأن ميزة التوصيل خلال 60 دقيقة من نون سوبر مول تجعلها الحل المثالي للهدايا السريعة والفاخرة بخصم 30% • الإشارة لـ @noon",
+            "msg": "فكرة هدية راقية ومميزة، لعشاق الكتب ومحبي الفن، توصيل فوري خلال 60 دقيقة للهدايا، بوكس تجميع فاخر"
+          },
+          "promoCode": "CUTEBEE30",
+          "secondaryCode": null
+        }
+      ]
+    },
+    {
       "id": "oct2026",
       "market": "GCC",
       "countries": [
