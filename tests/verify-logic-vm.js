@@ -593,7 +593,15 @@ function runVmLogicVerification() {
         combined.includes('RAW') &&
         combined.includes('50%+') &&
         combined.includes('1 year') &&
-        combined.includes('written approval')
+        combined.includes('written approval') &&
+        cEmailEn.includes('1BmwtEzWDN0R7iQZxrS6zMdHzpvDrKI1i') &&
+        cEmailEn.includes('14H5-kbYklcqPAcJ3Flu4eq3r2fAme9Zm') &&
+        cEmailAr.includes('1BmwtEzWDN0R7iQZxrS6zMdHzpvDrKI1i') &&
+        cEmailAr.includes('14H5-kbYklcqPAcJ3Flu4eq3r2fAme9Zm') &&
+        cBriefEn.includes('1BmwtEzWDN0R7iQZxrS6zMdHzpvDrKI1i') &&
+        cBriefAr.includes('14H5-kbYklcqPAcJ3Flu4eq3r2fAme9Zm') &&
+        cTxtEn.includes('1BmwtEzWDN0R7iQZxrS6zMdHzpvDrKI1i') &&
+        cTxtAr.includes('14H5-kbYklcqPAcJ3Flu4eq3r2fAme9Zm')
       );
       if (hasForbidden || !hasMandatory) {
         decEmptyCleanAll = false;

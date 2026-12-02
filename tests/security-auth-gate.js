@@ -637,12 +637,17 @@ async function runSecurityAuthSuite() {
         jDecEmpty.subjects['email-en'].includes('Qatar') &&
         jDecEmpty.emailEn.includes('@noon_Qar') &&
         jDecEmpty.emailEn.includes('?month=December') &&
+        jDecEmpty.emailEn.includes('1BmwtEzWDN0R7iQZxrS6zMdHzpvDrKI1i') &&
+        jDecEmpty.emailEn.includes('14H5-kbYklcqPAcJ3Flu4eq3r2fAme9Zm') &&
+        jDecEmpty.emailAr.includes('14H5-kbYklcqPAcJ3Flu4eq3r2fAme9Zm') &&
+        jDecEmpty.briefTxtEn.includes('1BmwtEzWDN0R7iQZxrS6zMdHzpvDrKI1i') &&
+        jDecEmpty.briefTxtAr.includes('14H5-kbYklcqPAcJ3Flu4eq3r2fAme9Zm') &&
         jDecEmpty.briefEn.includes('#noonYFS') &&
         !jDecEmpty.emailEn.includes('{CODE}') &&
         !jDecEmpty.emailEn.includes('PROMO15') &&
         !jDecEmpty.briefTxtEn.includes('1NPPoABim03gPoQCldtpanwKG--TRtTOV') &&
         !jDecEmpty.briefEn.includes('Campaign Promo Code'),
-        '/api/generate coerces non-ROGCC country AE on dec2026 to QA (@noon_Qar), enforces ?month=December, & omits empty promo cleanly');
+        '/api/generate coerces non-ROGCC country AE on dec2026 to QA (@noon_Qar), enforces ?month=December, includes Dec Drive PDFs, & omits empty promo cleanly');
 
       const rDecPromo = await fetch(`${srv.baseUrl}/api/generate`, {
         method: 'POST',
