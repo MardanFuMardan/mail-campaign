@@ -643,11 +643,18 @@ async function runSecurityAuthSuite() {
         jDecEmpty.briefTxtEn.includes('1BmwtEzWDN0R7iQZxrS6zMdHzpvDrKI1i') &&
         jDecEmpty.briefTxtAr.includes('14H5-kbYklcqPAcJ3Flu4eq3r2fAme9Zm') &&
         jDecEmpty.briefEn.includes('#noonYFS') &&
+        jDecEmpty.emailEn.includes('1 to 1.5 months maximum') &&
+        jDecEmpty.emailAr.includes('شهر إلى شهر ونصف بحد أقصى') &&
+        jDecEmpty.briefEn.includes('from the 1st to the end of the month') &&
+        jDecEmpty.briefEn.includes('2 weeks') &&
+        jDecEmpty.briefEn.includes('free video') &&
+        jDecEmpty.briefTxtAr.includes('فيديو مجاني') &&
+        !jDecEmpty.emailEn.includes('Net 30') &&
         !jDecEmpty.emailEn.includes('{CODE}') &&
         !jDecEmpty.emailEn.includes('PROMO15') &&
         !jDecEmpty.briefTxtEn.includes('1NPPoABim03gPoQCldtpanwKG--TRtTOV') &&
         !jDecEmpty.briefEn.includes('Campaign Promo Code'),
-        '/api/generate coerces non-ROGCC country AE on dec2026 to QA (@noon_Qar), enforces ?month=December, includes Dec Drive PDFs, & omits empty promo cleanly');
+        '/api/generate coerces non-ROGCC country AE on dec2026 to QA (@noon_Qar), enforces ?month=December, includes Dec Drive PDFs, updated 1-1.5m/2w/1->2->3 terms, & omits empty promo cleanly');
 
       const rDecPromo = await fetch(`${srv.baseUrl}/api/generate`, {
         method: 'POST',

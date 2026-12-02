@@ -582,7 +582,8 @@ function runVmLogicVerification() {
         combined.includes('كود الخصم الترويجي') ||
         combined.includes('()') ||
         combined.includes('[object') ||
-        combined.includes('undefined')
+        combined.includes('undefined') ||
+        combined.includes('Net 30')
       );
       const hasMandatory = (
         combined.includes(expectedTags[cCode]) &&
@@ -686,6 +687,109 @@ function runVmLogicVerification() {
     decCoerced.subjects['email-en'].includes('Qatar') &&
     decCoerced.emailEn.includes('@noon_Qar'),
     'dec2026 coerces disallowed non-ROGCC country AE to QA (@noon_Qar)'
+  );
+
+  // Active & future campaigns payment (1-1.5 months max), duration (1st-end), 2-week window, and 1->2->3 escalation
+  console.log('\n▶️ Checking Updated Payment (1–1.5 Months), Monthly Window (1st–End + 2w) & 1→2→3 KPI Escalation...');
+  const futureGenericCamp = {
+    ...decCamp,
+    id: 'jan2027',
+    nameEn: 'January 2027 Super Campaign',
+    nameAr: 'حملة يناير 2027 الكبرى',
+    monthEn: 'January',
+    brandProfile: undefined,
+    optionalPromo: false,
+    promoCode: 'JAN27'
+  };
+  const dataWithFuture = {
+    ...rawData,
+    campaigns: [...rawData.campaigns, futureGenericCamp]
+  };
+  const fPhase0 = futureGenericCamp.phases[0];
+  const fDis0 = (fPhase0.countryDiscounts && fPhase0.countryDiscounts.QA) || (futureGenericCamp.countryDiscounts && futureGenericCamp.countryDiscounts.QA) || {};
+  const fInput = {
+    name: 'Salma Future',
+    country: 'QA',
+    code: 'JAN27',
+    phaseIx: 0,
+    platform: 'Instagram Reels',
+    subDay: '5',
+    subMonth: '01',
+    liveDay: '8',
+    liveMonth: '01',
+    fee: '2500',
+    kpi: '200K',
+    sender: 'Mahmoud'
+  };
+  const fcEmailEn = context.buildEmail(futureGenericCamp, fInput, fPhase0, fDis0, 'en', rawData.static);
+  const fcEmailAr = context.buildEmail(futureGenericCamp, fInput, fPhase0, fDis0, 'ar', rawData.static);
+  const fcBriefEn = context.buildBrief(futureGenericCamp, fInput, fPhase0, fDis0, 'en', rawData.static);
+  const fcBriefAr = context.buildBrief(futureGenericCamp, fInput, fPhase0, fDis0, 'ar', rawData.static);
+  const fcTxtEn = context.buildBriefText(futureGenericCamp, fInput, fPhase0, fDis0, 'en', rawData.static);
+  const fcTxtAr = context.buildBriefText(futureGenericCamp, fInput, fPhase0, fDis0, 'ar', rawData.static);
+  const fsOut = generateAllOutputs(dataWithFuture, { campaignId: 'jan2027', ...fInput });
+
+  assert(
+    fsOut &&
+    fsOut.emailEn === fcEmailEn && fsOut.emailAr === fcEmailAr &&
+    fsOut.briefEn === fcBriefEn && fsOut.briefAr === fcBriefAr &&
+    fsOut.briefTxtEn === fcTxtEn && fsOut.briefTxtAr === fcTxtAr,
+    'Future generic campaign (jan2027) matches client-server 100% byte-for-byte across all 6 panes'
+  );
+
+  function verifyUpdatedTermsAllPanes(out, label) {
+    const enPanes = [out.emailEn, out.briefEn, out.briefTxtEn];
+    const arPanes = [out.emailAr, out.briefAr, out.briefTxtAr];
+    let ok = true;
+    for (const p of enPanes) {
+      const low = p.toLowerCase();
+      const winIx = low.indexOf('from the 1st to the end of the month');
+      const bIx = winIx >= 0 ? low.indexOf('boost', winIx) : -1;
+      const rIx = bIx >= 0 ? low.indexOf('repost', bIx) : -1;
+      const fIx = rIx >= 0 ? low.indexOf('free video', rIx) : -1;
+      if (!low.includes('1 to 1.5 months maximum') ||
+          !low.includes('30–45 days') ||
+          winIx < 0 ||
+          !low.includes('2 weeks') ||
+          !(winIx < bIx && bIx < rIx && rIx < fIx) ||
+          p.includes('Net 30') ||
+          low.includes('within 30 days')) {
+        ok = false;
+      }
+    }
+    for (const p of arPanes) {
+      const winIx = p.indexOf('من يوم 1 في الشهر وحتى نهاية الشهر');
+      const bIx = winIx >= 0 ? p.indexOf('ترويج', winIx) : -1;
+      const rIx = bIx >= 0 ? p.indexOf('إعادة نشر', bIx) : -1;
+      const fIx = rIx >= 0 ? p.indexOf('فيديو مجاني', rIx) : -1;
+      if (!p.includes('شهر إلى شهر ونصف بحد أقصى') ||
+          !p.includes('30 – 45 يوماً') ||
+          winIx < 0 ||
+          !p.includes('أسبوعين من نهاية الحملة') ||
+          !(winIx < bIx && bIx < rIx && rIx < fIx) ||
+          p.includes('Net 30') ||
+          p.includes('خلال 30 يوماً')) {
+        ok = false;
+      }
+    }
+    assert(ok, `${label}: enforces 1–1.5 months payment, 1st–end window, 2-week deadline, strict 1→2→3 escalation, and zero Net 30 across all 6 panes`);
+  }
+
+  verifyUpdatedTermsAllPanes(generateAllOutputs(rawData, { campaignId: 'dec2026', country: 'QA', phaseIx: 0, code: '', kpi: '50%+', fee: '2000', name: 'Dec Test' }), 'dec2026');
+  verifyUpdatedTermsAllPanes(generateAllOutputs(rawData, { campaignId: 'dubaiMall2026', country: 'AE', phaseIx: 0, code: '', kpi: '50%+', fee: '2000', name: 'DM Test' }), 'dubaiMall2026');
+  verifyUpdatedTermsAllPanes(generateAllOutputs(rawData, { campaignId: 'cutebee2026', country: 'AE', phaseIx: 0, code: 'CUTEBEE30', kpi: '50%+', fee: '2000', name: 'CB Test' }), 'cutebee2026');
+  verifyUpdatedTermsAllPanes(fsOut, 'jan2027 (future generic)');
+
+  // Legacy archived campaign (nov2026) remains unchanged
+  const novKeep = generateAllOutputs(rawData, { campaignId: 'nov2026', country: 'QA', phaseIx: 0, code: 'QAT2', kpi: '50%+', fee: '2000', name: 'Nov Keep' });
+  assert(
+    novKeep &&
+    novKeep.emailEn.includes('within 30 days') &&
+    novKeep.briefTxtEn.includes('within 30 days') &&
+    novKeep.briefTxtAr.includes('30 يوماً') &&
+    !novKeep.emailEn.includes('free video') &&
+    !novKeep.briefEn.includes('1 to 1.5 months maximum'),
+    'Archived campaign nov2026 retains legacy 30-day payment & golden baseline KPI untouched'
   );
 
   const elapsed = Date.now() - startTime;

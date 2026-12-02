@@ -46,6 +46,80 @@ function kpiText(kpi, l) {
   return l === 'ar' ? 'تحقيق مشاهدات تعادل 50% من إجمالي عدد متابعيك.' : 'Achieve views equivalent to 50% of your total followers.';
 }
 
+function isLegacyArchivedCampaign(c) {
+  return !!(c && /^(nov2026|oct2026|sep2026|aug2026|apr2026)$/.test(c.id));
+}
+
+function activePaymentHtml(l, isDec) {
+  if (l === 'ar') {
+    return isDec
+      ? 'سيتم تحويل المبلغ إلى حسابك البنكي خلال مدة تتراوح بين <strong>شهر إلى شهر ونصف بحد أقصى</strong> (30 – 45 يوماً) من انتهاء الحملة (بعد 31 ديسمبر).<br><br>'
+      : 'سيتم تحويل المبلغ إلى حسابك البنكي خلال مدة تتراوح بين <strong>شهر إلى شهر ونصف بحد أقصى</strong> (30 – 45 يوماً) من انتهاء الحملة.<br><br>';
+  }
+  return isDec
+    ? 'The payment will be transferred to your bank account within <strong>1 to 1.5 months maximum</strong> (30–45 days max) after the campaign ends (post December 31).<br><br>'
+    : 'The payment will be transferred to your bank account within <strong>1 to 1.5 months maximum</strong> (30–45 days max) after the campaign ends.<br><br>';
+}
+
+function activePaymentBriefInline(feeDisplay, portalLink, portalLabel, l, isDec) {
+  if (l === 'ar') {
+    var postAr = isDec ? 'من انتهاء الحملة (بعد 31 ديسمبر)' : 'من انتهاء الحملة';
+    return '• <strong>قيمة الحملة وشروط الدفع:</strong> ' + feeDisplay + ' — يُحوّل خلال مدة تتراوح بين <strong>شهر إلى شهر ونصف بحد أقصى</strong> (30 – 45 يوماً) ' + postAr + ' عبر <a href="' + portalLink + '" target="_blank" style="color:#0284c7; font-weight:bold;">' + portalLabel + '</a>.<br>';
+  }
+  var postEn = isDec ? 'after the campaign ends (post Dec 31)' : 'after campaign completion';
+  return '• <strong>Campaign Fee &amp; Payment Terms:</strong> ' + feeDisplay + ' — Bank transfer within <strong>1 to 1.5 months maximum</strong> (30–45 days max) ' + postEn + ' via <a href="' + portalLink + '" target="_blank" style="color:#0284c7; font-weight:bold;">' + portalLabel + '</a>.<br>';
+}
+
+function activePaymentPlainText(l, isDec, fee, portalLink) {
+  if (l === 'ar') {
+    var postAr = isDec ? 'من انتهاء الحملة (بعد 31 ديسمبر)' : 'من انتهاء الحملة';
+    var baseAr = 'تحويل بنكي خلال شهر إلى شهر ونصف بحد أقصى (30 – 45 يوماً) ' + postAr + ' عبر بورتال الفواتير';
+    if (fee) return '• المقابل المالي: ' + fee + ' (' + baseAr + (portalLink ? ': ' + portalLink : '') + ').\n';
+    return '• شروط الدفع: ' + baseAr + '.\n';
+  }
+  var postEn = isDec ? 'after campaign ends (post Dec 31)' : 'after campaign completion';
+  var baseEn = 'Bank transfer within 1 to 1.5 months maximum (30–45 days max) ' + postEn + ' via Invoice Portal';
+  if (fee) return '• Campaign Fee: ' + fee + ' (' + baseEn + (portalLink ? ': ' + portalLink : '') + ').\n';
+  return '• Payment Terms: ' + baseEn + '.\n';
+}
+
+function activeKpiTermsBlock(kpiRaw, l, ownerEn, ownerAr, isPlainText) {
+  var kpiVal = kpiText(kpiRaw, l);
+  if (isPlainText) {
+    kpiVal = kpiVal.replace(/<[^>]+>/g, '');
+    if (l === 'ar') {
+      return '• مؤشر الأداء المستهدف (KPI) ومدة الحملة: ' + kpiVal + ' — مدة الحملة من يوم 1 في الشهر وحتى نهاية الشهر، ويجب تحقيق عدد المشاهدات المتفق عليه خلال أسبوعين من نهاية الحملة بحد أقصى.\n' +
+        '• عند عدم تحقيق عدد المشاهدات المتفق عليه، يجب الالتزام بالخطوات التالية بالترتيب:\n' +
+        '  1. عمل ترويج (Boost) للفيديو لحين الوصول لعدد المشاهدات المتفق عليه.\n' +
+        '  2. إعادة نشر الفيديو بشكل آخر يتيح الوصول لعدد المشاهدات المتفق عليه.\n' +
+        '  3. لو لم يصل الفيديو لعدد المشاهدات المتفق عليه خلال أسبوعين من نهاية الحملة، يتم عمل فيديو مجاني بالكامل في الحملة التالية.\n' +
+        '• مدة البقاء والحقوق: بقاء المحتوى منشوراً لمدة عام واحد على الأقل، مع احتفاظ ' + ownerAr + ' بحقوق الاستخدام التسويقي والإعلاني.\n\n';
+    }
+    return '• Target KPI & Campaign Window: ' + kpiVal + ' — Campaign runs from the 1st to the end of the month, and agreed views must be achieved within 2 weeks after the campaign ends.\n' +
+      '• Mandatory Steps in Strict Order if Target Views Are Unmet:\n' +
+      '  1. Boost/promote the video until the agreed number of views is reached.\n' +
+      '  2. Repost the video in an alternative format/angle to reach the agreed target views.\n' +
+      '  3. If agreed target views are still not reached within 2 weeks from the end of the campaign, provide one free video in the following campaign.\n' +
+      '• Retention & Usage Rights: Content must remain live 1+ year, and ' + ownerEn + ' retains full marketing & advertising usage rights.\n\n';
+  }
+  if (l === 'ar') {
+    return '• <strong>الهدف (KPI) ومدة الحملة:</strong> ' + kpiVal + ' — تستمر مدة الحملة <strong>من يوم 1 في الشهر وحتى نهاية الشهر</strong>، ويجب تحقيق عدد المشاهدات المتفق عليه خلال <strong>أسبوعين من نهاية الحملة بحد أقصى</strong>.<br>' +
+      '• <strong>في حال عدم تحقيق عدد المشاهدات المتفق عليه، يجب الالتزام بالإجراءات التالية بالترتيب:</strong><br>' +
+      '&nbsp;&nbsp;1. عمل ترويج (Boost) للفيديو لحين الوصول لعدد المشاهدات المتفق عليه.<br>' +
+      '&nbsp;&nbsp;2. إعادة نشر الفيديو بشكل آخر يحقق عدد المشاهدات المتفق عليه.<br>' +
+      '&nbsp;&nbsp;3. لو لم يصل الفيديو لعدد المشاهدات المتفق عليه <strong>خلال أسبوعين من نهاية الحملة</strong>، يلتزم صانع المحتوى بعمل <strong>فيديو مجاني في الحملة التالية</strong>.<br>' +
+      '• يجب أن يظل المحتوى متاحاً على الحساب لمدة عام واحد على الأقل.<br>' +
+      '• يحتفظ ' + ownerAr + ' بالحق في استخدام وإعادة توظيف المحتوى عبر المنصات التسويقية والإعلانية.';
+  }
+  return '• <strong>Target KPI &amp; Campaign Window:</strong> ' + kpiVal + ' — The campaign runs <strong>from the 1st to the end of the month</strong>, and agreed views must be achieved within <strong>2 weeks after the campaign ends</strong>.<br>' +
+    '• <strong>If the agreed views target is not met, the following steps apply in strict order:</strong><br>' +
+    '&nbsp;&nbsp;1. Promote/boost the video until the agreed number of views is reached.<br>' +
+    '&nbsp;&nbsp;2. Repost the video in an alternative format/cut to reach the agreed target views.<br>' +
+    '&nbsp;&nbsp;3. If the agreed views target is still not reached within <strong>2 weeks from the end of the campaign</strong>, a <strong>free video must be delivered in the following campaign</strong>.<br>' +
+    '• The content must remain live for at least 1 year.<br>' +
+    '• ' + ownerEn + ' reserves the right to use and repurpose the content across marketing and advertising platforms.';
+}
+
 function phaseBox(phase, l) {
   var p = phase[l];
   if (l === 'ar') {
@@ -815,10 +889,7 @@ function buildDubaiMallEmail(c, I, phase, dis, l) {
     if (hasCustomCode) {
       objectivesAr.push('الترويج لكود الخصم الاختياري (<strong>' + String(I.code).trim() + '</strong>) بسلاسة داخل المحتوى.');
     }
-    var kpiBlockAr = '• <strong>الهدف (KPI):</strong> ' + kpiText(I.kpi, l) + '<br>' +
-      '• في حال عدم تحقيق الهدف، قد يحتاج الفيديو إلى التمويل (Boost) أو إعادة النشر.<br>' +
-      '• يجب أن يظل المحتوى متاحاً لمدة عام واحد على الأقل.<br>' +
-      '• يحتفظ فريق الحملة والعلامة التجارية بحق استخدام المحتوى عبر منصاتها التسويقية والإعلانية.';
+    var kpiBlockAr = activeKpiTermsBlock(I.kpi, l, 'The brand / campaign team', 'فريق الحملة والعلامة التجارية', false);
 
     return 'مرحباً <strong>' + inf + '</strong>،<br><br>' +
       'نأمل أن تكون بخير ✨<br><br>' +
@@ -846,7 +917,7 @@ function buildDubaiMallEmail(c, I, phase, dis, l) {
       '<strong>الموافقة الخطية المسبقة مطلوبة قبل النشر نهائياً.</strong><br><br>' +
       briefBlock +
       '<strong>تفاصيل الدفع</strong><br>قيمة الحملة: <strong>' + fee + '</strong><br><br>' +
-      'سيتم تحويل المبلغ إلى حسابك البنكي خلال 30 يوماً من انتهاء الحملة (Net 30).<br><br>' +
+      activePaymentHtml(l, false) +
       '<div style="background-color: #f0fdf4; padding: 12px; ' + rtl + ': 3px solid #22c55e; border-radius: 6px; margin: 16px 0;"><strong>🧾 الفاتورة المطلوبة:</strong><br>يُرجى إصدار فاتورتك عبر بورتال الفواتير أدناه — سيتم توليد ملف الـ PDF وتسليمه لفريقنا تلقائياً، ويمكنك الاحتفاظ بنسخة من الفاتورة:<br>🔗 <a href="' + portalLink + '" style="color: #166534; text-decoration: none; font-weight: bold; border-bottom: 1px solid #86efac;">بورتال إصدار الفواتير (Invoice Portal)</a></div><br>' +
       '<strong>ملاحظات هامة ومؤشرات الأداء (KPIs)</strong><br>' + kpiBlockAr + '<br><br>' +
       '<strong>الخطوات التالية</strong><br>يُرجى تأكيد مدى توفرك وموافقتك على المشاركة في هذه الحملة.<br><br>' +
@@ -862,10 +933,7 @@ function buildDubaiMallEmail(c, I, phase, dis, l) {
   if (hasCustomCode) {
     objectivesEn.push('Promote optional campaign promo code (<strong>' + String(I.code).trim() + '</strong>) naturally within your content.');
   }
-  var kpiBlockEn = '• <strong>KPI:</strong> ' + kpiText(I.kpi, l) + '<br>' +
-    '• If the target is not met, the video may need boosting or reposting.<br>' +
-    '• The content must remain live for at least one year.<br>' +
-    '• The brand / campaign team reserves the right to use the content across its marketing/advertising platforms.';
+  var kpiBlockEn = activeKpiTermsBlock(I.kpi, l, 'The brand / campaign team', 'فريق الحملة والعلامة التجارية', false);
 
   return 'Hi <strong>' + inf + '</strong>,<br><br>' +
     'We hope you’re doing well ✨<br><br>' +
@@ -893,7 +961,7 @@ function buildDubaiMallEmail(c, I, phase, dis, l) {
     '<strong>Explicit written approval is required before publishing.</strong><br><br>' +
     briefBlock +
     '<strong>Payment Details</strong><br>Campaign fee: <strong>' + fee + '</strong><br><br>' +
-    'The payment will be transferred to your bank account within 30 days after the campaign ends (Net 30).<br><br>' +
+    activePaymentHtml(l, false) +
     '<div style="background-color: #f0fdf4; padding: 12px; ' + rtl + ': 3px solid #22c55e; border-radius: 6px; margin: 16px 0;"><strong>🧾 Invoice Submission:</strong><br>Please generate your invoice through our portal below — your PDF is created and delivered to our team automatically, and you keep a copy:<br>🔗 <a href="' + portalLink + '" style="color: #166534; text-decoration: none; font-weight: bold; border-bottom: 1px solid #86efac;">Creator Invoice Submission Portal</a></div><br>' +
     '<strong>Notes &amp; KPIs</strong><br>' + kpiBlockEn + '<br><br>' +
     '<strong>Next Steps</strong><br>Please confirm your availability and interest in participating in this campaign.<br><br>' +
@@ -922,10 +990,7 @@ function buildCutebeeEmail(c, I, phase, dis, l, STATIC) {
       'تقديم تجربة كيوت بي كهواية يدوية مريحة بعيداً عن الشاشات، ووقت ممتع ومريح (Me-Time)، وديكور منزلي دافئ وأنيق لرفوف الكتب.',
       'الترويج لكود الخصم (<strong>' + effectiveCode + '</strong>) بوضوح عبر جميع تنسيقات الفيديو والستوري.'
     ];
-    var kpiBlockAr = '• <strong>الهدف (KPI):</strong> ' + kpiText(I.kpi, l) + '<br>' +
-      '• في حال عدم تحقيق الهدف، قد يحتاج الفيديو إلى التمويل (Boost) أو إعادة النشر.<br>' +
-      '• يجب أن يظل المحتوى متاحاً لمدة عام واحد على الأقل.<br>' +
-      '• تحتفظ نون والعلامة التجارية بحق استخدام المحتوى عبر منصاتها التسويقية والإعلانية.';
+    var kpiBlockAr = activeKpiTermsBlock(I.kpi, l, 'noon & Cutebee management', 'فريق نون والعلامة التجارية', false);
 
     return 'مرحباً <strong>' + inf + '</strong>،<br><br>' +
       'نأمل أن تكون بخير ✨<br><br>' +
@@ -954,7 +1019,7 @@ function buildCutebeeEmail(c, I, phase, dis, l, STATIC) {
       'نحتاج إلى استلام مسودة الفيديو للمراجعة بحلول <strong>' + sub + '</strong> كحد أقصى، حيث سيتم النشر المباشر في <strong>' + live + '</strong>.<br>' +
       '<strong>الموافقة الخطية المسبقة مطلوبة قبل النشر نهائياً.</strong><br><br>' +
       '<strong>تفاصيل الدفع</strong><br>قيمة الحملة: <strong>' + fee + '</strong><br><br>' +
-      'سيتم تحويل المبلغ إلى حسابك البنكي خلال 30 يوماً من انتهاء الحملة (Net 30).<br><br>' +
+      activePaymentHtml(l, false) +
       '<div style="background-color: #f0fdf4; padding: 12px; ' + rtl + ': 3px solid #22c55e; border-radius: 6px; margin: 16px 0;"><strong>🧾 الفاتورة المطلوبة:</strong><br>يُرجى إصدار فاتورتك عبر بورتال الفواتير أدناه — سيتم توليد ملف الـ PDF وتسليمه لفريقنا تلقائياً، ويمكنك الاحتفاظ بنسخة من الفاتورة:<br>🔗 <a href="' + portalLink + '" style="color: #166534; text-decoration: none; font-weight: bold; border-bottom: 1px solid #86efac;">بورتال إصدار الفواتير (Invoice Portal)</a></div><br>' +
       '<strong>ملاحظات هامة ومؤشرات الأداء (KPIs)</strong><br>' + kpiBlockAr + '<br><br>' +
       '<strong>الخطوات التالية</strong><br>يُرجى تأكيد مدى توفرك وموافقتك على المشاركة في هذه الحملة واختيار المينيتشر المفضل لديك.<br><br>' +
@@ -968,10 +1033,7 @@ function buildCutebeeEmail(c, I, phase, dis, l, STATIC) {
     'Showcase Cutebee as an aesthetic, screen-free creative hobby, a mindful me-time experience, and a stunning home décor piece.',
     'Promote your exclusive campaign promo code (<strong>' + effectiveCode + '</strong>) across video and story formats.'
   ];
-  var kpiBlockEn = '• <strong>KPI:</strong> ' + kpiText(I.kpi, l) + '<br>' +
-    '• If the target is not met, the video may need boosting or reposting.<br>' +
-    '• The content must remain live for at least one year.<br>' +
-    '• noon and the brand reserve the right to use the content across marketing/advertising platforms.';
+  var kpiBlockEn = activeKpiTermsBlock(I.kpi, l, 'noon & Cutebee management', 'فريق نون والعلامة التجارية', false);
 
   return 'Hi <strong>' + inf + '</strong>,<br><br>' +
     'We hope you’re doing well ✨<br><br>' +
@@ -1000,7 +1062,7 @@ function buildCutebeeEmail(c, I, phase, dis, l, STATIC) {
     'We need your draft video for review by <strong>' + sub + '</strong> at the latest, as the post will go live on <strong>' + live + '</strong>.<br>' +
     '<strong>Explicit written approval is strictly required before posting.</strong><br><br>' +
     '<strong>Payment Details</strong><br>Campaign fee: <strong>' + fee + '</strong><br><br>' +
-    'The payment will be transferred to your bank account within 30 days after the campaign ends (Net 30).<br><br>' +
+    activePaymentHtml(l, false) +
     '<div style="background-color: #f0fdf4; padding: 12px; ' + rtl + ': 3px solid #22c55e; border-radius: 6px; margin: 16px 0;"><strong>🧾 Invoice Submission:</strong><br>Please generate your invoice through our portal below — your PDF is created and delivered to our team automatically, and you keep a copy:<br>🔗 <a href="' + portalLink + '" style="color: #166534; text-decoration: none; font-weight: bold; border-bottom: 1px solid #86efac;">noon Invoice Portal</a></div><br>' +
     '<strong>Notes &amp; KPIs</strong><br>' + kpiBlockEn + '<br><br>' +
     '<strong>Next Steps</strong><br>Please confirm your availability and interest in participating in this campaign and your selected Cutebee miniature model.<br><br>' +
@@ -1070,10 +1132,7 @@ function buildDecEmail(c, I, phase, dis, l, STATIC) {
       '<strong>الأسلوب والتنفيذ:</strong> فيديوهات قصيرة / ريلز سريعة الإيقاع مع خطّاف (Hook) قوي في أول 3 ثوانٍ ودمج طبيعي لنمط الحياة.',
       '<strong>يجب إظهار/ذكر التالي بوضوح:</strong><br>&nbsp;&nbsp;1. تسجيل شاشة واضح لتطبيق نون يظهر بنر المرحلة المخصصة<br>&nbsp;&nbsp;2. وضوح وتجربة المنتجات المحددة (SKUs) داخل الفيديو<br>&nbsp;&nbsp;3. دعوة واضحة للمشاهدين (تحميل التطبيق، الضغط على البانر، استكشاف الفئة' + (hasCode ? '، استخدام كود ' + displayCode : '') + ')<br>&nbsp;&nbsp;4. كتابة كلمة <strong>noon</strong> بحروف صغيرة دائماً (noon وليس NOON أو Noon)'
     ];
-    var kpiBlockAr = '• <strong>الهدف (KPI):</strong> ' + kpiText(I.kpi, l) + '<br>' +
-      '• في حال عدم تحقيق الهدف، يلتزم صانع المحتوى بعمل تمويل إعلاني (Boost) أو إعادة النشر حتى تحقيق العدد المتفق عليه.<br>' +
-      '• يجب أن يظل المحتوى متاحاً على الحساب لمدة عام واحد على الأقل.<br>' +
-      '• تحتفظ نون بالحق في استخدام وإعادة توظيف المحتوى عبر منصاتها التسويقية والإعلانية.';
+    var kpiBlockAr = activeKpiTermsBlock(I.kpi, l, 'noon', 'فريق نون', false);
 
     return 'مرحباً <strong>' + inf + '</strong>،<br><br>' +
       'نأمل أن تكون بخير ✨<br><br>' +
@@ -1099,7 +1158,7 @@ function buildDecEmail(c, I, phase, dis, l, STATIC) {
       '<div style="background-color: #f8fafc; padding: 12px; ' + rtl + ': 3px solid #64748b; border-radius: 6px; margin: 12px 0;"><strong>🎬 الدليل الإبداعي المرجعي (افعل ولا تفعل):</strong><br>👉 <a href="' + guideUrl + '" target="_blank" style="color: #0284c7; text-decoration: none; font-weight: 600; border-bottom: 1px solid #7dd3fc;">اضغط هنا لمشاهدة دليل التصوير الإبداعي</a></div>' +
       briefBlock +
       '<strong>تفاصيل الدفع</strong><br>قيمة الحملة: <strong>' + fee + '</strong><br><br>' +
-      'سيتم تحويل المبلغ إلى حسابك البنكي خلال 30 يوماً من انتهاء الحملة (Net 30 بعد 31 ديسمبر).<br><br>' +
+      activePaymentHtml(l, true) +
       '<div style="background-color: #f0fdf4; padding: 12px; ' + rtl + ': 3px solid #22c55e; border-radius: 6px; margin: 16px 0;"><strong>🧾 الفاتورة المطلوبة:</strong><br>يُرجى إصدار فاتورتك عبر البورتال أدناه — سيتم توليد ملف الـ PDF وتسليمه لفريقنا تلقائياً، ويمكنك الاحتفاظ بنسخة من الفاتورة:<br>🔗 <a href="' + portalLink + '" target="_blank" style="color: #166534; text-decoration: none; font-weight: bold; border-bottom: 1px solid #86efac;">بورتال فواتير نون (شهر ديسمبر)</a></div><br>' +
       '<strong>ملاحظات هامة ومؤشرات الأداء (KPIs)</strong><br>' + kpiBlockAr + '<br><br>' +
       '<strong>الخطوات التالية</strong><br>يُرجى تأكيد مدى توفرك وموافقتك على المشاركة في هذه الحملة.<br><br>إذا كان لديك أي استفسار، لا تتردد في التواصل معنا، متحمسون لرؤية إبداعك في حملة ديسمبر!<br><br>' +
@@ -1119,10 +1178,7 @@ function buildDecEmail(c, I, phase, dis, l, STATIC) {
     '<strong>Style &amp; Format:</strong> Short Videos / Reels — fast-paced, trend-driven, strong 3-second hook with authentic lifestyle integration over hard selling.',
     '<strong>Must clearly show/mention:</strong><br>&nbsp;&nbsp;1. Native screen recording of the noon app &amp; the dedicated phase banner<br>&nbsp;&nbsp;2. Clear visibility and demonstration of assigned SKUs<br>&nbsp;&nbsp;3. Clear CTA (Download the noon app, click the banner, explore the category' + (hasCode ? ', use code ' + displayCode : '') + ')<br>&nbsp;&nbsp;4. Always spell <strong>"noon"</strong> strictly in lowercase everywhere'
   ];
-  var kpiBlockEn = '• <strong>KPI:</strong> ' + kpiText(I.kpi, l) + '<br>' +
-    '• If the target is not met, boosting or reposting is required until the agreed views KPI is achieved.<br>' +
-    '• The content must remain live for at least one year.<br>' +
-    '• noon reserves the right to use and repurpose the content across its marketing and advertising platforms.';
+  var kpiBlockEn = activeKpiTermsBlock(I.kpi, l, 'noon', 'فريق نون', false);
 
   return 'Hi <strong>' + inf + '</strong>,<br><br>' +
     'We hope you’re doing well ✨<br><br>' +
@@ -1148,7 +1204,7 @@ function buildDecEmail(c, I, phase, dis, l, STATIC) {
     '<div style="background-color: #f8fafc; padding: 12px; ' + rtl + ': 3px solid #64748b; border-radius: 6px; margin: 12px 0;"><strong>🎬 Creative Reference Guide (Do\'s &amp; Don\'ts):</strong><br>👉 <a href="' + guideUrl + '" target="_blank" style="color: #0284c7; text-decoration: none; font-weight: 600; border-bottom: 1px solid #7dd3fc;">Click Here to Watch the Creative Guide</a></div>' +
     briefBlock +
     '<strong>Payment Details</strong><br>Campaign fee: <strong>' + fee + '</strong><br><br>' +
-    'The payment will be transferred to your bank account within 30 days after the campaign ends (Net 30 post December 31).<br><br>' +
+    activePaymentHtml(l, true) +
     '<div style="background-color: #f0fdf4; padding: 12px; ' + rtl + ': 3px solid #22c55e; border-radius: 6px; margin: 16px 0;"><strong>🧾 Invoice Submission:</strong><br>Please generate your invoice through our portal below — your PDF is created and delivered to our team automatically, and you keep a copy:<br>🔗 <a href="' + portalLink + '" target="_blank" style="color: #166534; text-decoration: none; font-weight: bold; border-bottom: 1px solid #86efac;">noon Invoice Portal (December)</a></div><br>' +
     '<strong>Notes &amp; KPIs</strong><br>' + kpiBlockEn + '<br><br>' +
     '<strong>Next Steps</strong><br>Please confirm your availability and interest in participating in this campaign.<br><br>If you have any questions, feel free to reach out — we\'d love to see your creative take on the December campaign!<br><br>Best regards,<br><strong>' + I.sender + '</strong><br>noon Marketing Team';
@@ -1195,6 +1251,16 @@ function buildEmail(c, I, phase, dis, l, STATIC) {
   var briefHtml = briefBlock ? (briefBlock + '<br>') : '';
   var portalLink = (c.portalUrl || 'https://noon-invoice.vercel.app/') + (c.monthEn ? ((c.portalUrl || '').indexOf('?') === -1 ? '?' : '&') + 'month=' + encodeURIComponent(c.monthEn) : '');
 
+  var isArch = isLegacyArchivedCampaign(c);
+  var genPayAr = isArch ? 'سيتم تحويل المبلغ إلى حسابك البنكي خلال 30 يومًا من انتهاء الحملة.<br><br>' : activePaymentHtml('ar', false);
+  var genPayEn = isArch ? 'The payment will be transferred to your bank account within 30 days after the campaign ends.<br><br>' : activePaymentHtml('en', false);
+  var genKpiAr = isArch
+    ? '• <strong>الهدف (KPI):</strong> {KPI}<br>• في حال عدم تحقيق الهدف، قد يحتاج الفيديو إلى التمويل (Boost) أو إعادة النشر.<br>• يجب أن يظل المحتوى متاحاً لمدة عام واحد على الأقل.<br>• تحتفظ نون بالحق في استخدام المحتوى عبر منصاتها التسويقية / الإعلانية.'
+    : STATIC.kpiAr;
+  var genKpiEn = isArch
+    ? '• <strong>KPI:</strong> {KPI}<br>• If the target is not met, the video may need boosting or reposting.<br>• The content must remain live for at least one year.<br>• noon reserves the right to use the content across its marketing/ advertising platforms.'
+    : STATIC.kpiEn;
+
   var o;
   if (l === 'ar') {
     o = '<strong>أهداف الحملة</strong><br>' + STATIC.objectivesAr.map(function (b) { return '• ' + b; }).join('<br>') + '<br><br>' +
@@ -1207,9 +1273,9 @@ function buildEmail(c, I, phase, dis, l, STATIC) {
       '<strong>المخرجات المطلوبة (Deliverables)</strong><br>• ريلز / فيديوهات قصيرة (التنسيق الأساسي)<br>• ستوري داعمة لكل فيديو<br><br>' +
       '<strong>التسليم والجدول الزمني</strong><br>نحتاج إلى استلام الفيديو بحلول <strong>' + sub + '</strong> كحد أقصى، حيث سيتم النشر في <strong>' + live + '</strong>.<br>الموافقة النهائية مطلوبة قبل النشر.<br><br>' +
       briefHtml +
-      '<strong>تفاصيل الدفع</strong><br>قيمة الحملة: <strong>' + fee + '</strong><br><br>سيتم تحويل المبلغ إلى حسابك البنكي خلال 30 يومًا من انتهاء الحملة.<br><br>' +
+      '<strong>تفاصيل الدفع</strong><br>قيمة الحملة: <strong>' + fee + '</strong><br><br>' + genPayAr +
       '<div style="background-color: #f0fdf4; padding: 12px; ' + rtl + ': 3px solid #22c55e; border-radius: 6px; margin: 16px 0;"><strong>🧾 الفاتورة المطلوبة:</strong><br>يُرجى إصدار فاتورتك عبر البورتال أدناه — سيتم توليد ملف الـ PDF وتسليمه لفريقنا تلقائياً، ويمكنك الاحتفاظ بنسخة من الفاتورة:<br>🔗 <a href="' + portalLink + '" style="color: #166534; text-decoration: none; font-weight: bold; border-bottom: 1px solid #86efac;">بورتال فواتير نون</a></div><br>' +
-      '<strong>ملاحظات هامة ومؤشرات الأداء (KPIs)</strong><br>' + STATIC.kpiAr.replace('{KPI}', kpiText(I.kpi, l)) + '<br><br>' +
+      '<strong>ملاحظات هامة ومؤشرات الأداء (KPIs)</strong><br>' + genKpiAr.replace('{KPI}', kpiText(I.kpi, l)) + '<br><br>' +
       '<strong>الخطوات التالية</strong><br>يُرجى تأكيد مدى توفرك واهتمامك بالمشاركة في هذه الحملة.<br><br>إذا كان لديك أي أسئلة، لا تتردد في التواصل معنا، نحن متحمسون لرؤية إبداعك في هذه الحملة.<br><br>مع خالص التحيات،<br><strong>' + I.sender + '</strong><br>فريق تسويق نون';
   } else {
     o = '<strong>Campaign Objectives</strong><br>' + STATIC.objectivesEn.map(function (b) { return '• ' + b; }).join('<br>') + '<br><br>' +
@@ -1222,9 +1288,9 @@ function buildEmail(c, I, phase, dis, l, STATIC) {
       '<strong>Deliverables</strong><br>• Reels / Short Videos (Primary Format)<br>• Stories supporting each video<br><br>' +
       '<strong>Submission & Timeline</strong><br>We need the video by <strong>' + sub + '</strong> at the latest, as the post will go live on <strong>' + live + '</strong>.<br>Final approval is required before posting.<br><br>' +
       briefHtml +
-      '<strong>Payment Details</strong><br>Campaign fee: <strong>' + fee + '</strong><br><br>The payment will be transferred to your bank account within 30 days after the campaign ends.<br><br>' +
+      '<strong>Payment Details</strong><br>Campaign fee: <strong>' + fee + '</strong><br><br>' + genPayEn +
       '<div style="background-color: #f0fdf4; padding: 12px; ' + rtl + ': 3px solid #22c55e; border-radius: 6px; margin: 16px 0;"><strong>🧾 Invoice Submission:</strong><br>Please generate your invoice through our portal below — your PDF is created and delivered to our team automatically, and you keep a copy:<br>🔗 <a href="' + portalLink + '" style="color: #166534; text-decoration: none; font-weight: bold; border-bottom: 1px solid #86efac;">noon Invoice Portal</a></div><br>' +
-      '<strong>Notes & KPIs</strong><br>' + STATIC.kpiEn.replace('{KPI}', kpiText(I.kpi, l)) + '<br><br>' +
+      '<strong>Notes & KPIs</strong><br>' + genKpiEn.replace('{KPI}', kpiText(I.kpi, l)) + '<br><br>' +
       '<strong>Next Steps</strong><br>Please confirm your availability and interest in participating in this campaign.<br><br>If you have any questions, feel free to reach out, we\'d love to see your creative take on this campaign.<br><br>Best regards,<br><strong>' + I.sender + '</strong><br>noon Marketing Team';
   }
 
@@ -1348,10 +1414,8 @@ function buildDubaiMallBrief(c, I, phase, dis, l, STATIC) {
       '<strong style="color:#0284c7; font-size:13px;">📈 مؤشرات الأداء والجدول والدفع (KPIs &amp; Payment)</strong><br><br>' +
       '<div style="color:#3f3f46; font-size:13px; line-height:1.65;">' +
       '• <strong>موعد تسليم المسودة:</strong> ' + sub + ' | <strong>موعد النشر:</strong> ' + live + '<br>' +
-      '• <strong>قيمة الحملة وشروط الدفع:</strong> ' + feeDisplay + ' — يُحوّل خلال 30 يوماً من انتهاء الحملة (Net 30) عبر <a href="' + portalLink + '" target="_blank" style="color:#0284c7; font-weight:bold;">بورتال الفواتير</a>.<br>' +
-      '• <strong>الهدف (KPI):</strong> ' + kpiText(I.kpi, l) + '<br>' +
-      '• في حال عدم تحقيق الهدف، قد يحتاج الفيديو إلى التمويل (Boost) أو إعادة النشر.<br>' +
-      '• يجب أن يظل المحتوى متاحاً لمدة عام واحد على الأقل، مع حق العلامة التجارية في إعادة استخدامه عبر منصاتها التسويقية والإعلانية.' +
+      activePaymentBriefInline(feeDisplay, portalLink, 'بورتال الفواتير', l, false) +
+      activeKpiTermsBlock(I.kpi, l, 'The brand / campaign team', 'فريق الحملة والعلامة التجارية', false) +
       '</div>';
   }
 
@@ -1398,10 +1462,8 @@ function buildDubaiMallBrief(c, I, phase, dis, l, STATIC) {
     '<strong style="color:#0284c7; font-size:13px; text-transform:uppercase;">📈 KPIs, TIMELINE &amp; PAYMENT</strong><br><br>' +
     '<div style="color:#3f3f46; font-size:13px; line-height:1.65;">' +
     '• <strong>Draft Submission:</strong> ' + sub + ' | <strong>Go Live:</strong> ' + live + '<br>' +
-    '• <strong>Campaign Fee &amp; Payment Terms:</strong> ' + feeDisplay + ' — Net 30 bank transfer after campaign completion &amp; invoice submission via <a href="' + portalLink + '" target="_blank" style="color:#0284c7; font-weight:bold;">Invoice Portal</a>.<br>' +
-    '• <strong>Target KPI:</strong> ' + kpiText(I.kpi, l) + '<br>' +
-    '• If target is not met, boosting or reposting may be required.<br>' +
-    '• Content must stay live for at least 1 year, with brand rights to repurpose across marketing/advertising channels.' +
+    activePaymentBriefInline(feeDisplay, portalLink, 'Invoice Portal', l, false) +
+    activeKpiTermsBlock(I.kpi, l, 'The brand / campaign team', 'فريق الحملة والعلامة التجارية', false) +
     '</div>';
 }
 
@@ -1471,10 +1533,8 @@ function buildCutebeeBrief(c, I, phase, dis, l, STATIC) {
       '<strong style="color:#0284c7; font-size:13px;">📈 مؤشرات الأداء والجدول والدفع (KPIs &amp; Payment)</strong><br><br>' +
       '<div style="color:#3f3f46; font-size:13px; line-height:1.65;">' +
       '• <strong>موعد تسليم المسودة:</strong> ' + sub + ' | <strong>موعد النشر المباشر:</strong> ' + live + '<br>' +
-      '• <strong>قيمة الحملة وشروط الدفع:</strong> ' + feeDisplay + ' — يُحوّل خلال 30 يوماً من انتهاء الحملة (Net 30) عبر <a href="' + portalLink + '" target="_blank" style="color:#0284c7; font-weight:bold;">بورتال الفواتير</a>.<br>' +
-      '• <strong>الهدف (KPI):</strong> ' + kpiText(I.kpi, l) + '<br>' +
-      '• في حال عدم تحقيق الهدف، قد يحتاج الفيديو إلى التمويل (Boost) أو إعادة النشر.<br>' +
-      '• يجب أن يظل المحتوى متاحاً لمدة عام واحد على الأقل، مع حق نون والعلامة التجارية في إعادة استخدامه عبر منصاتها التسويقية والإعلانية.' +
+      activePaymentBriefInline(feeDisplay, portalLink, 'بورتال الفواتير', l, false) +
+      activeKpiTermsBlock(I.kpi, l, 'noon & Cutebee management', 'فريق نون والعلامة التجارية', false) +
       '</div>';
   }
 
@@ -1515,10 +1575,8 @@ function buildCutebeeBrief(c, I, phase, dis, l, STATIC) {
     '<strong style="color:#0284c7; font-size:13px; text-transform:uppercase;">📈 KPIs, TIMELINE &amp; PAYMENT</strong><br><br>' +
     '<div style="color:#3f3f46; font-size:13px; line-height:1.65;">' +
     '• <strong>Draft Submission:</strong> ' + sub + ' | <strong>Go Live:</strong> ' + live + '<br>' +
-    '• <strong>Campaign Fee &amp; Payment Terms:</strong> ' + feeDisplay + ' — Net 30 bank transfer after campaign completion &amp; invoice submission via <a href="' + portalLink + '" target="_blank" style="color:#0284c7; font-weight:bold;">Invoice Portal</a>.<br>' +
-    '• <strong>Target KPI:</strong> ' + kpiText(I.kpi, l) + '<br>' +
-    '• If target is not met, boosting or reposting may be required.<br>' +
-    '• Content must stay live for at least 1 year, with brand rights to repurpose across marketing/advertising channels.' +
+    activePaymentBriefInline(feeDisplay, portalLink, 'Invoice Portal', l, false) +
+    activeKpiTermsBlock(I.kpi, l, 'noon & Cutebee management', 'فريق نون والعلامة التجارية', false) +
     '</div>';
 }
 
@@ -1622,10 +1680,8 @@ function buildDecBrief(c, I, phase, dis, l, STATIC) {
       '<strong style="color:#0284c7; font-size:13px;">📈 مؤشرات الأداء والجدول والدفع (KPIs &amp; Payment)</strong><br><br>' +
       '<div style="color:#3f3f46; font-size:13px; line-height:1.65;">' +
       '• <strong>موعد تسليم المسودة:</strong> ' + sub + ' | <strong>موعد النشر المباشر:</strong> ' + live + '<br>' +
-      '• <strong>قيمة الحملة وشروط الدفع:</strong> ' + feeDisplay + ' — يُحوّل خلال 30 يوماً من انتهاء الحملة (Net 30 بعد 31 ديسمبر) عبر <a href="' + portalLink + '" target="_blank" style="color:#0284c7; font-weight:bold;">بورتال فواتير نون</a>.<br>' +
-      '• <strong>الهدف (KPI):</strong> ' + kpiText(I.kpi, l) + '<br>' +
-      '• في حال عدم تحقيق الهدف، قد يحتاج الفيديو إلى التمويل (Boost) أو إعادة النشر.<br>' +
-      '• يجب أن يظل المحتوى متاحاً لمدة عام واحد على الأقل، وتحتفظ نون بالحق في استخدامه عبر منصاتها التسويقية والإعلانية.' +
+      activePaymentBriefInline(feeDisplay, portalLink, 'بورتال فواتير نون', l, true) +
+      activeKpiTermsBlock(I.kpi, l, 'noon', 'فريق نون', false) +
       '</div>';
   }
 
@@ -1683,10 +1739,8 @@ function buildDecBrief(c, I, phase, dis, l, STATIC) {
     '<strong style="color:#0284c7; font-size:13px; text-transform:uppercase;">📈 KPIs, TIMELINE &amp; PAYMENT</strong><br><br>' +
     '<div style="color:#3f3f46; font-size:13px; line-height:1.65;">' +
     '• <strong>Draft Submission:</strong> ' + sub + ' | <strong>Go Live:</strong> ' + live + '<br>' +
-    '• <strong>Campaign Fee &amp; Payment Terms:</strong> ' + feeDisplay + ' — Net 30 bank transfer within 30 days after campaign ends (post Dec 31) via <a href="' + portalLink + '" target="_blank" style="color:#0284c7; font-weight:bold;">noon Invoice Portal</a>.<br>' +
-    '• <strong>Target KPI:</strong> ' + kpiText(I.kpi, l) + '<br>' +
-    '• If the target is not met, boosting or reposting is required.<br>' +
-    '• Content must stay live for at least 1 year, and noon reserves the right to use the content across its marketing/advertising platforms.' +
+    activePaymentBriefInline(feeDisplay, portalLink, 'noon Invoice Portal', l, true) +
+    activeKpiTermsBlock(I.kpi, l, 'noon', 'فريق نون', false) +
     '</div>';
 }
 
@@ -1743,6 +1797,32 @@ function buildBrief(c, I, phase, dis, l, STATIC) {
       : '<div style="font-size:16px; font-weight:bold; color:#dc2626; letter-spacing:1px; margin-bottom:8px; display:inline-block; background-color:#fee2e2; border:1.5px dashed #ef4444; padding:4px 12px; border-radius:4px;">' + displayCode + '</div>';
   }
 
+  var isArch = isLegacyArchivedCampaign(c);
+  var kpiPayHtml = '';
+  if (!isArch) {
+    var genPortal = (c.portalUrl || 'https://noon-invoice.vercel.app/') + (c.monthEn ? ((c.portalUrl || '').indexOf('?') === -1 ? '?' : '&') + 'month=' + encodeURIComponent(c.monthEn) : '');
+    var genFee = I.fee ? (I.fee + ' AED') : (l === 'ar' ? '[المبلغ] AED' : '[Fee] AED');
+    var genSub = dateStr(I.subDay, I.subMonth, l);
+    var genLive = dateStr(I.liveDay, I.liveMonth, l);
+    if (l === 'ar') {
+      kpiPayHtml = '<div style="border-top:1px solid #e4e4e7; margin:14px 0"></div>' +
+        '<strong style="color:#0284c7; font-size:13px;">📈 مؤشرات الأداء والجدول والدفع (KPIs &amp; Payment)</strong><br><br>' +
+        '<div style="color:#3f3f46; font-size:13px; line-height:1.65;">' +
+        '• <strong>موعد تسليم المسودة:</strong> ' + genSub + ' | <strong>موعد النشر المباشر:</strong> ' + genLive + '<br>' +
+        activePaymentBriefInline(genFee, genPortal, 'بورتال فواتير نون', l, false) +
+        activeKpiTermsBlock(I.kpi, l, 'noon', 'فريق نون', false) +
+        '</div>';
+    } else {
+      kpiPayHtml = '<div style="border-top:1px solid #e4e4e7; margin:14px 0"></div>' +
+        '<strong style="color:#0284c7; font-size:13px; text-transform:uppercase;">📈 KPIs, TIMELINE &amp; PAYMENT</strong><br><br>' +
+        '<div style="color:#3f3f46; font-size:13px; line-height:1.65;">' +
+        '• <strong>Draft Submission:</strong> ' + genSub + ' | <strong>Go Live:</strong> ' + genLive + '<br>' +
+        activePaymentBriefInline(genFee, genPortal, 'noon Invoice Portal', l, false) +
+        activeKpiTermsBlock(I.kpi, l, 'noon', 'فريق نون', false) +
+        '</div>';
+    }
+  }
+
   var showPromo = !(c && c.optionalPromo && !hasCode);
   var singleBriefUrl = l === 'ar' ? (c.briefUrl || c.briefUrlAr || c.briefUrlEn) : (c.briefUrl || c.briefUrlEn || c.briefUrlAr);
 
@@ -1790,7 +1870,7 @@ function buildBrief(c, I, phase, dis, l, STATIC) {
       '<div style="color:#3f3f46; font-size:13px;">' + STATIC.deliverablesAr + '</div>' +
       '<div style="border-top:1px solid #e4e4e7; margin:14px 0"></div>' +
       '<strong style="color:#0284c7; font-size:13px;">📱 المنصة وتفاصيل النشر</strong><br><br>' +
-      '<ul style="margin:0; padding-right:20px; color:#3f3f46; font-size:13px;"><li style="margin-bottom:4px;"><strong>المنصة المتفق عليها:</strong> ' + esc(I.platform || '[المنصة]') + '</li><li style="margin-bottom:4px;"><strong>TikTok:</strong> إن كانت من منصاتك، أرسل الـ Spark Code فوراً بعد النشر.</li><li style="margin-bottom:4px;"><strong>اللوجو:</strong> استخدم الشعار الرسمي فقط. <strong style="background-color: #fef08a; padding: 2px 4px; border-radius: 4px; color: #854d0e;">يجب أن يظهر اللوجو لمدة 5 ثوانٍ فقط ثم يختفي</strong>. التحميل: <a href="' + (c.logoUrl || 'https://drive.google.com/drive/folders/17Mp6al1btsHeSDRo19z6J0DLT4177JAS') + '" style="color:#0284c7; text-decoration:none; border-bottom:1px solid #7dd3fc;">لينك Google Drive</a></li><li><strong>الكابشن والهاشتاق:</strong> يُرسلان لك بعد الموافقة — لا تكتبهما بنفسك.</li></ul>';
+      '<ul style="margin:0; padding-right:20px; color:#3f3f46; font-size:13px;"><li style="margin-bottom:4px;"><strong>المنصة المتفق عليها:</strong> ' + esc(I.platform || '[المنصة]') + '</li><li style="margin-bottom:4px;"><strong>TikTok:</strong> إن كانت من منصاتك، أرسل الـ Spark Code فوراً بعد النشر.</li><li style="margin-bottom:4px;"><strong>اللوجو:</strong> استخدم الشعار الرسمي فقط. <strong style="background-color: #fef08a; padding: 2px 4px; border-radius: 4px; color: #854d0e;">يجب أن يظهر اللوجو لمدة 5 ثوانٍ فقط ثم يختفي</strong>. التحميل: <a href="' + (c.logoUrl || 'https://drive.google.com/drive/folders/17Mp6al1btsHeSDRo19z6J0DLT4177JAS') + '" style="color:#0284c7; text-decoration:none; border-bottom:1px solid #7dd3fc;">لينك Google Drive</a></li><li><strong>الكابشن والهاشتاق:</strong> يُرسلان لك بعد الموافقة — لا تكتبهما بنفسك.</li></ul>' + kpiPayHtml;
   }
 
   return '<div style="font-size:15px; font-weight:800; color:#000; margin-bottom:2px;">' + c.nameEn + '</div>' +
@@ -1836,7 +1916,7 @@ function buildBrief(c, I, phase, dis, l, STATIC) {
     '<div style="color:#3f3f46; font-size:13px;">' + STATIC.deliverablesEn + '</div>' +
     '<div style="border-top:1px solid #e4e4e7; margin:14px 0"></div>' +
     '<strong style="color:#0284c7; font-size:13px; text-transform:uppercase;">📱 PLATFORM & POSTING DETAILS</strong><br><br>' +
-    '<ul style="margin:0; padding-left:20px; color:#3f3f46; font-size:13px;"><li style="margin-bottom:4px;"><strong>Agreed Platform(s):</strong> ' + esc(I.platform || '[Platform]') + '</li><li style="margin-bottom:4px;"><strong>TikTok:</strong> If applicable, provide the Spark Code immediately after posting.</li><li style="margin-bottom:4px;"><strong>Logo:</strong> Use ONLY the official logo. <strong style="background-color: #fef08a; padding: 2px 4px; border-radius: 4px; color: #854d0e;">The logo must appear for ONLY 5 seconds and then disappear</strong>. Download: <a href="' + (c.logoUrl || 'https://drive.google.com/drive/folders/17Mp6al1btsHeSDRo19z6J0DLT4177JAS') + '" style="color:#0284c7; text-decoration:none; border-bottom:1px solid #7dd3fc;">Google Drive Link</a></li><li><strong>Captions & Tags:</strong> Will be provided AFTER approval. Do NOT write your own.</li></ul>';
+    '<ul style="margin:0; padding-left:20px; color:#3f3f46; font-size:13px;"><li style="margin-bottom:4px;"><strong>Agreed Platform(s):</strong> ' + esc(I.platform || '[Platform]') + '</li><li style="margin-bottom:4px;"><strong>TikTok:</strong> If applicable, provide the Spark Code immediately after posting.</li><li style="margin-bottom:4px;"><strong>Logo:</strong> Use ONLY the official logo. <strong style="background-color: #fef08a; padding: 2px 4px; border-radius: 4px; color: #854d0e;">The logo must appear for ONLY 5 seconds and then disappear</strong>. Download: <a href="' + (c.logoUrl || 'https://drive.google.com/drive/folders/17Mp6al1btsHeSDRo19z6J0DLT4177JAS') + '" style="color:#0284c7; text-decoration:none; border-bottom:1px solid #7dd3fc;">Google Drive Link</a></li><li><strong>Captions & Tags:</strong> Will be provided AFTER approval. Do NOT write your own.</li></ul>' + kpiPayHtml;
 }
 
 function stripHtml(s) {
@@ -1950,8 +2030,8 @@ function buildDubaiMallBriefText(c, I, phase, dis, l) {
       '• ملفات التسليم المطلوبة (ملفان): (1) الفيديو المعدل بالكامل + (2) الفيديو الخام (RAW) بدون نصوص أو فلاتر.\n' +
       '• موعد تسليم المسودة للمراجعة: ' + sub + ' (الموافقة الخطية مطلوبة قبل النشر).\n' +
       '• موعد النشر (Go Live): ' + live + '\n' +
-      '• المقابل المالي: ' + fee + ' (يُحوّل خلال 30 يوماً من انتهاء الحملة - Net 30 عبر بورتال الفواتير).\n' +
-      '• مؤشر الأداء (KPI): ' + kpiText(I.kpi, l).replace(/<[^>]+>/g, '') + ' (مع إمكانية التمويل أو إعادة النشر عند عدم التحقيق، وبقاء المحتوى لمدة عام على الأقل وحقوق الاستخدام التسويقي للعلامة التجارية).\n\n' +
+      activePaymentPlainText(l, false, fee, null) +
+      activeKpiTermsBlock(I.kpi, l, 'The brand & campaign team', 'فريق الحملة والعلامة التجارية', true) +
       'مرسل البريف: ' + I.sender + ' — فريق إدارة حملات المؤثرين\n' +
       '================================================================================';
   }
@@ -2038,8 +2118,8 @@ function buildDubaiMallBriefText(c, I, phase, dis, l) {
     '• Submit 2 Files: (1) Fully Edited Video (music/text/effects) + (2) RAW Footage (unedited, no filters/text).\n' +
     '• Draft Submission Deadline: ' + sub + ' (Explicit written approval required before posting).\n' +
     '• Scheduled Go Live Date: ' + live + '\n' +
-    '• Campaign Fee: ' + fee + ' (Net 30 transfer via Invoice Portal after campaign completion).\n' +
-    '• Target KPI: ' + kpiText(I.kpi, l).replace(/<[^>]+>/g, '') + ' (Boost/repost may apply if unmet; content must stay live 1+ year with brand marketing usage rights).\n\n' +
+    activePaymentPlainText(l, false, fee, null) +
+    activeKpiTermsBlock(I.kpi, l, 'The brand & campaign team', 'فريق الحملة والعلامة التجارية', true) +
     'Sender: ' + I.sender + ' — Influencer Marketing Team\n' +
     '================================================================================';
 }
@@ -2094,8 +2174,8 @@ function buildCutebeeBriefText(c, I, phase, dis, l) {
       '• ملفات التسليم (ملفان): (1) الفيديو المعدل بالكامل + (2) الفيديو الخام (RAW) بدون نصوص أو فلاتر.\n' +
       '• موعد تسليم المسودة للمراجعة: ' + sub + ' (الموافقة الخطية مطلوبة قبل النشر).\n' +
       '• موعد النشر (Go Live): ' + live + '\n' +
-      '• المقابل المالي: ' + fee + ' (Net 30 عبر بورتال الفواتير: ' + portalLink + ')\n' +
-      '• مؤشر الأداء (KPI): ' + kpiText(I.kpi, l).replace(/<[^>]+>/g, '') + ' (التزام بالتمويل Boost عند عدم التحقيق، وبقاء المحتوى عاماً كاملاً وحقوق الاستخدام التسويقي).\n\n' +
+      activePaymentPlainText(l, false, fee, portalLink) +
+      activeKpiTermsBlock(I.kpi, l, 'noon & Cutebee management', 'فريق نون والعلامة التجارية', true) +
       'مرسل البريف: ' + I.sender + ' — فريق تسويق نون\n' +
       '================================================================================';
   }
@@ -2136,8 +2216,8 @@ function buildCutebeeBriefText(c, I, phase, dis, l) {
     '• Submission Files (2 files): (1) Fully Edited Video + (2) RAW unedited footage (no text/filters).\n' +
     '• Draft Submission Deadline: ' + sub + ' (Explicit written approval required before posting).\n' +
     '• Go Live Date: ' + live + '\n' +
-    '• Campaign Fee: ' + fee + ' (Net 30 bank transfer via Invoice Portal: ' + portalLink + ')\n' +
-    '• Target KPI: ' + kpiText(I.kpi, l).replace(/<[^>]+>/g, '') + ' (Boosting obligation if unmet, 1-year live, and brand marketing usage rights).\n\n' +
+    activePaymentPlainText(l, false, fee, portalLink) +
+    activeKpiTermsBlock(I.kpi, l, 'noon & Cutebee management', 'فريق نون والعلامة التجارية', true) +
     'Sender: ' + I.sender + ' — noon Marketing Team\n' +
     '================================================================================';
 }
@@ -2271,8 +2351,8 @@ function buildDecBriefText(c, I, phase, dis, l) {
       '• ملفات التسليم (ملفان): (1) الفيديو المعدل بالكامل + (2) النسخة الخام (RAW) بدون نصوص أو فلاتر.\n' +
       '• موعد تسليم مسودة الفيديو والكابشن للمراجعة: ' + sub + ' (الموافقة الخطية المسبقة مطلوبة قبل النشر).\n' +
       '• موعد النشر المباشر (Go Live): ' + live + '\n' +
-      '• المقابل المالي: ' + fee + ' (تحويل بنكي خلال 30 يوماً من انتهاء الحملة - Net 30 بعد 31 ديسمبر عبر بورتال الفواتير).\n' +
-      '• مؤشر الأداء المستهدف (KPI): ' + kpiText(I.kpi, l).replace(/<[^>]+>/g, '') + ' (الالتزام بالتمويل Boost أو إعادة النشر عند عدم التحقيق، وبقاء المحتوى متاحاً لمدة عام واحد على الأقل، مع احتفاظ نون بحقوق الاستخدام عبر منصاتها التسويقية والإعلانية).\n\n' +
+      activePaymentPlainText(l, true, fee, null) +
+      activeKpiTermsBlock(I.kpi, l, 'noon', 'فريق نون', true) +
       'مرسل البريف: ' + I.sender + ' — فريق تسويق نون\n' +
       '================================================================================';
   }
@@ -2362,8 +2442,8 @@ function buildDecBriefText(c, I, phase, dis, l) {
     '• Submit 2 Files: (1) Fully Edited Video (music/text/effects) + (2) RAW Footage (unedited, no filters/text).\n' +
     '• Draft Submission Deadline: ' + sub + ' (Explicit written approval required before posting).\n' +
     '• Scheduled Go Live Date: ' + live + '\n' +
-    '• Campaign Fee: ' + fee + ' (Net 30 bank transfer within 30 days post-campaign after Dec 31 via Invoice Portal).\n' +
-    '• Target KPI: ' + kpiText(I.kpi, l).replace(/<[^>]+>/g, '') + ' (Boosting/reposting obligation if unmet; content must remain live 1+ year with noon marketing/advertising usage rights).\n\n' +
+    activePaymentPlainText(l, true, fee, null) +
+    activeKpiTermsBlock(I.kpi, l, 'noon', 'فريق نون', true) +
     'Sender: ' + I.sender + ' — noon Marketing Team\n' +
     '================================================================================';
 }
@@ -2544,8 +2624,10 @@ function buildBriefText(c, I, phase, dis, l) {
       '• موعد تسليم مسودة الفيديو للمراجعة: ' + sub + ' (الموافقة المسبقة مطلوبة قبل النشر).\n' +
       '• موعد النشر بعد الموافقة: ' + live + '\n' +
       '• المقابل المالي المتفق عليه: ' + fee + '\n' +
-      '• شروط الدفع: يتم التحويل إلى حسابك البنكي خلال 30 يوماً من انتهاء الحملة بعد تسليم الفاتورة عبر البورتال.\n' +
-      '• مؤشر الأداء المستهدف (KPI): ' + kpiText(I.kpi, l).replace(/<[^>]+>/g, '') + '\n\n' +
+      (isLegacyArchivedCampaign(c)
+        ? ('• شروط الدفع: يتم التحويل إلى حسابك البنكي خلال 30 يوماً من انتهاء الحملة بعد تسليم الفاتورة عبر البورتال.\n' +
+           '• مؤشر الأداء المستهدف (KPI): ' + kpiText(I.kpi, l).replace(/<[^>]+>/g, '') + '\n\n')
+        : (activePaymentPlainText(l, false, null, null) + activeKpiTermsBlock(I.kpi, l, 'noon', 'فريق نون', true))) +
       'مرسل البريف: ' + I.sender + ' — فريق تسويق نون\n' +
       '================================================================================';
   }
@@ -2669,8 +2751,10 @@ function buildBriefText(c, I, phase, dis, l) {
     '• Submission Deadline: ' + sub + ' (Final approval required before going live).\n' +
     '• Scheduled Live Date: ' + live + '\n' +
     '• Campaign Fee: ' + fee + '\n' +
-    '• Payment Terms: Transferred to bank account within 30 days after campaign ends and invoice submission.\n' +
-    '• Target KPI: ' + kpiText(I.kpi, l).replace(/<[^>]+>/g, '') + '\n\n' +
+    (isLegacyArchivedCampaign(c)
+      ? ('• Payment Terms: Transferred to bank account within 30 days after campaign ends and invoice submission.\n' +
+         '• Target KPI: ' + kpiText(I.kpi, l).replace(/<[^>]+>/g, '') + '\n\n')
+      : (activePaymentPlainText(l, false, null, null) + activeKpiTermsBlock(I.kpi, l, 'noon', 'فريق نون', true))) +
     'Sender: ' + I.sender + ' — noon Marketing Team\n' +
     '================================================================================';
 }
@@ -2745,6 +2829,11 @@ module.exports = {
   defaultCodeFor,
   dateStr,
   kpiText,
+  isLegacyArchivedCampaign,
+  activePaymentHtml,
+  activePaymentBriefInline,
+  activePaymentPlainText,
+  activeKpiTermsBlock,
   phaseBox,
   discountBox,
   decDiscountBox,
