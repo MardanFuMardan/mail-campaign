@@ -89,8 +89,8 @@ async function runSecurityAuthSuite() {
   assert('A', rootGateHtml === privateGateHtml, 'Root index.html matches api/_private/login.html cleanly');
 
   const forbiddenInPublicGate = [
-    'noon@admin#2026', 'PROMO15', '1111SALE', 'YFS2026', 'nov2026', 'oct2026', 'sep2026',
-    'dubaiMall2026', 'thedubaimall', 'Dubai Mall Online',
+    'noon@admin#2026', 'PROMO15', '1111SALE', 'YFS2026', 'dec2026', 'nov2026', 'oct2026', 'sep2026',
+    'dubaiMall2026', 'thedubaimall', 'Dubai Mall Online', '#noonAnniversary', 'noon_dec',
     'drive.google.com', 'noon-invoice.vercel.app', 'STORE_KEY', 'ADMIN_PIN_KEY',
     'fillCampaignSelect', 'buildEmail', 'buildBrief'
   ];
@@ -126,7 +126,7 @@ async function runSecurityAuthSuite() {
     const rHome = await fetch(`${unconf.baseUrl}/`);
     const tHome = await rHome.text();
     assert('B', rHome.status === 503, `GET / fails closed with 503 when passwords unset (got ${rHome.status})`);
-    assert('B', !tHome.includes('nov2026') && !tHome.includes('PROMO15'), '503 page leaks zero campaign data');
+    assert('B', !tHome.includes('dec2026') && !tHome.includes('nov2026') && !tHome.includes('PROMO15'), '503 page leaks zero campaign data');
 
     const rAdmin = await fetch(`${unconf.baseUrl}/admin`);
     assert('B', rAdmin.status === 503, `GET /admin fails closed with 503 (got ${rAdmin.status})`);
@@ -176,7 +176,7 @@ async function runSecurityAuthSuite() {
       const resp = await fetch(`${srv.baseUrl}${route}`);
       const html = await resp.text();
       assert('C', resp.status === 200, `Unauthenticated ${route} returns HTTP 200 Login Gate`);
-      assert('C', html.includes('siteGateForm') && !html.includes('nov2026') && !html.includes('PROMO15') && !html.includes('drive.google.com'),
+      assert('C', html.includes('siteGateForm') && !html.includes('dec2026') && !html.includes('nov2026') && !html.includes('PROMO15') && !html.includes('drive.google.com'),
         `Unauthenticated ${route} hides ALL campaign & template data`);
       if (route === '/') {
         const cc = resp.headers.get('cache-control') || '';
@@ -414,7 +414,7 @@ async function runSecurityAuthSuite() {
 
     const rAfterSiteOut = await fetch(`${srv.baseUrl}/`, { headers: { Cookie: formatCookieHeader(adminJar) } });
     const tAfterSiteOut = await rAfterSiteOut.text();
-    assert('E', tAfterSiteOut.includes('siteGateForm') && !tAfterSiteOut.includes('nov2026'), 'After logout, GET / serves Login Gate again');
+    assert('E', tAfterSiteOut.includes('siteGateForm') && !tAfterSiteOut.includes('dec2026') && !tAfterSiteOut.includes('nov2026'), 'After logout, GET / serves Login Gate again');
 
     // Rate limiting check (isolated synthetic client IP so test browser still works)
     const rlHeaders = { 'Content-Type': 'application/json', 'X-Real-Ip': '203.0.113.55' };
@@ -610,6 +610,73 @@ async function runSecurityAuthSuite() {
         jDmPromo.briefEn.includes('ChatGPT'),
         '/api/generate propagates optional DXB15 code across all 6 panes for dubaiMall2026 Part 2');
 
+      // December 2026 ROGCC-Only & Optional Promo /api/generate parity checks
+      const rDecEmpty = await fetch(`${srv.baseUrl}/api/generate`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Cookie: formatCookieHeader(teamJar) },
+        body: JSON.stringify({
+          campaignId: 'dec2026',
+          country: 'AE',
+          phaseIx: 0,
+          code: '',
+          name: 'Laila Dec',
+          platform: 'Instagram Reels',
+          subDay: '4',
+          subMonth: '12',
+          liveDay: '6',
+          liveMonth: '12',
+          fee: '2200',
+          kpi: '50%+',
+          sender: 'Mahmoud'
+        })
+      });
+      const jDecEmpty = await rDecEmpty.json();
+      assert('F',
+        rDecEmpty.status === 200 &&
+        jDecEmpty.subjects &&
+        jDecEmpty.subjects['email-en'].includes('Qatar') &&
+        jDecEmpty.emailEn.includes('@noon_Qar') &&
+        jDecEmpty.emailEn.includes('?month=December') &&
+        jDecEmpty.briefEn.includes('#noonYFS') &&
+        !jDecEmpty.emailEn.includes('{CODE}') &&
+        !jDecEmpty.emailEn.includes('PROMO15') &&
+        !jDecEmpty.briefTxtEn.includes('1NPPoABim03gPoQCldtpanwKG--TRtTOV') &&
+        !jDecEmpty.briefEn.includes('Campaign Promo Code'),
+        '/api/generate coerces non-ROGCC country AE on dec2026 to QA (@noon_Qar), enforces ?month=December, & omits empty promo cleanly');
+
+      const rDecPromo = await fetch(`${srv.baseUrl}/api/generate`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Cookie: formatCookieHeader(teamJar) },
+        body: JSON.stringify({
+          campaignId: 'dec2026',
+          country: 'BH',
+          phaseIx: 2,
+          code: 'DEC15',
+          name: 'Fatima BH',
+          platform: 'TikTok',
+          subDay: '14',
+          subMonth: '12',
+          liveDay: '16',
+          liveMonth: '12',
+          fee: '2800',
+          kpi: '50%+',
+          sender: 'Mahmoud'
+        })
+      });
+      const jDecPromo = await rDecPromo.json();
+      assert('F',
+        rDecPromo.status === 200 &&
+        jDecPromo.emailEn.includes('DEC15') &&
+        jDecPromo.emailAr.includes('DEC15') &&
+        jDecPromo.briefEn.includes('DEC15') &&
+        jDecPromo.briefAr.includes('DEC15') &&
+        jDecPromo.briefTxtEn.includes('DEC15') &&
+        jDecPromo.briefTxtAr.includes('DEC15') &&
+        jDecPromo.emailEn.includes('@noon_bahr') &&
+        !jDecPromo.emailEn.includes('@noon.bahr') &&
+        jDecPromo.briefEn.includes('#BahrainNationalDay'),
+        '/api/generate propagates optional DEC15 across all 6 panes for dec2026 Phase 3 BH (@noon_bahr & #BahrainNationalDay)');
+
       // =========================================================================
       // PHASE G: Real Headless Chrome E2E Login, HttpOnly, Admin & Lockout Flow
       // =========================================================================
@@ -618,7 +685,8 @@ async function runSecurityAuthSuite() {
         hasForm: Boolean(document.getElementById('siteGateForm')),
         docCookie: document.cookie,
         htmlLen: document.documentElement.innerHTML.length,
-        hasSecrets: document.documentElement.innerHTML.includes('nov2026') ||
+        hasSecrets: document.documentElement.innerHTML.includes('dec2026') ||
+                    document.documentElement.innerHTML.includes('nov2026') ||
                     document.documentElement.innerHTML.includes('PROMO15')
       }));
       assert('G', gateInitial.hasForm && !gateInitial.hasSecrets && gateInitial.docCookie === '',
@@ -652,12 +720,25 @@ async function runSecurityAuthSuite() {
       const hubLoaded = await page.evaluate(() => ({
         docCookie: document.cookie,
         campVal: document.getElementById('campaignId').value,
+        decCountries: Array.from(document.getElementById('country').options).map(o => o.value),
+        decCodeVal: document.getElementById('discountCode').value,
+        decOptVisible: document.getElementById('promoOptBadge').style.display !== 'none',
+        decMarketText: document.getElementById('activeMarketPill').textContent,
         adminBadgeVisible: document.getElementById('adminHeaderBadge').style.display !== 'none',
         sessionLockVisible: Boolean(document.getElementById('sessionLockBtn')),
         isAdminVar: typeof isAdmin !== 'undefined' ? isAdmin : null
       }));
-      assert('G', hubLoaded.campVal === 'nov2026' && hubLoaded.docCookie === '' && !hubLoaded.adminBadgeVisible && hubLoaded.sessionLockVisible && hubLoaded.isAdminVar === false,
-        'Team login unlocks Hub with HttpOnly cookie (invisible to JS), hidden admin badge, and visible Session Lock button');
+      assert('G',
+        hubLoaded.campVal === 'dec2026' &&
+        JSON.stringify(hubLoaded.decCountries) === '["QA","KW","BH","OM"]' &&
+        hubLoaded.decCodeVal === '' &&
+        hubLoaded.decOptVisible &&
+        hubLoaded.decMarketText.includes('ROGCC') &&
+        hubLoaded.docCookie === '' &&
+        !hubLoaded.adminBadgeVisible &&
+        hubLoaded.sessionLockVisible &&
+        hubLoaded.isAdminVar === false,
+        'Team login unlocks Hub onto default dec2026 ROGCC with empty optional promo, HttpOnly cookie, hidden admin badge, and visible Session Lock button');
 
       // Territory isolation & optional promo behavior inside authenticated Chrome Hub
       const dmUiCheck = await page.evaluate(() => {

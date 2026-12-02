@@ -479,6 +479,207 @@ function runVmLogicVerification() {
     'cutebee2026 rejects/normalizes non-UAE country QA strictly to United Arab Emirates (AE)'
   );
 
+  // =========================================================================
+  // 8. Verify dec2026 (ROGCC December 2026 — Optional Promo, 4 Phases, Tags)
+  // =========================================================================
+  console.log('\n🔍 Testing dec2026 ROGCC December Campaign rules & client-server parity...');
+  const decCamp = seeds.find(c => c.id === 'dec2026');
+  assert(Boolean(decCamp), 'Campaign dec2026 exists in seed data');
+  assert(seeds[0] && seeds[0].id === 'dec2026', 'dec2026 is first (default active) campaign in seed data');
+  assert(
+    decCamp &&
+    decCamp.market === 'GCC' &&
+    JSON.stringify(decCamp.countries) === '["QA","KW","BH","OM"]' &&
+    decCamp.optionalPromo === true &&
+    decCamp.brandProfile === 'noon_dec' &&
+    Array.isArray(decCamp.phases) &&
+    decCamp.phases.length === 4,
+    'dec2026 is scoped to ROGCC [QA,KW,BH,OM] with optionalPromo=true, brandProfile=noon_dec, and 4 phases'
+  );
+
+  // defaultCodeFor returns "" across all 4 phases and 4 countries
+  let decDefaultEmptyAll = true;
+  for (let pIx = 0; pIx < 4; pIx++) {
+    for (const cCode of ['QA', 'KW', 'BH', 'OM']) {
+      if (context.defaultCodeFor(cCode, decCamp, pIx) !== '') {
+        decDefaultEmptyAll = false;
+      }
+    }
+  }
+  assert(decDefaultEmptyAll, 'dec2026 defaultCodeFor returns "" across all 4 phases and 4 ROGCC territories');
+
+  // All 16 phase x country combinations (empty promo code) -> 100% client-server parity + zero leakage
+  let decEmptyParityAll = true;
+  let decEmptyCleanAll = true;
+  const expectedTags = { QA: '@noon_Qar', KW: '@noon_kuwt', BH: '@noon_bahr', OM: '@noon_Omn' };
+  const phaseHashtagChecks = [
+    { pIx: 0, cCode: 'QA', inc: ['#noon', '#noonYFS', '#noonChristmas'], exc: ['#noon1212'] },
+    { pIx: 1, cCode: 'KW', inc: ['#noon', '#noon1212', '#noonAnniversary'], exc: ['#noonYFS'] },
+    { pIx: 2, cCode: 'BH', inc: ['#noon', '#BahrainNationalDay', '#noonBahrain'], exc: ['#QatarNationalDay', '@noon.bahr'] },
+    { pIx: 2, cCode: 'QA', inc: ['#noon', '#QatarNationalDay', '#noonQatar'], exc: ['#BahrainNationalDay'] },
+    { pIx: 3, cCode: 'OM', inc: ['#noon', '#noonEndOfYearSale'], exc: ['#noon1212'] }
+  ];
+
+  for (let pIx = 0; pIx < 4; pIx++) {
+    for (const cCode of ['QA', 'KW', 'BH', 'OM']) {
+      const decInput = {
+        name: 'Amina ROGCC',
+        country: cCode,
+        code: '',
+        phaseIx: pIx,
+        platform: 'Instagram Reels',
+        subDay: '10',
+        subMonth: '12',
+        liveDay: '15',
+        liveMonth: '12',
+        fee: '2500',
+        kpi: '50%+',
+        sender: 'Mahmoud'
+      };
+      const phaseObj = decCamp.phases[pIx];
+      const disObj = (phaseObj && phaseObj.countryDiscounts && phaseObj.countryDiscounts[cCode]) ||
+                     (decCamp.countryDiscounts && decCamp.countryDiscounts[cCode]) || {};
+      const cEmailEn = context.buildEmail(decCamp, decInput, phaseObj, disObj, 'en', rawData.static);
+      const cEmailAr = context.buildEmail(decCamp, decInput, phaseObj, disObj, 'ar', rawData.static);
+      const cBriefEn = context.buildBrief(decCamp, decInput, phaseObj, disObj, 'en', rawData.static);
+      const cBriefAr = context.buildBrief(decCamp, decInput, phaseObj, disObj, 'ar', rawData.static);
+      const cTxtEn = context.buildBriefText(decCamp, decInput, phaseObj, disObj, 'en', rawData.static);
+      const cTxtAr = context.buildBriefText(decCamp, decInput, phaseObj, disObj, 'ar', rawData.static);
+
+      const sOut = generateAllOutputs(rawData, {
+        campaignId: 'dec2026',
+        name: decInput.name,
+        country: cCode,
+        code: '',
+        phaseIx: pIx,
+        platform: decInput.platform,
+        subDay: decInput.subDay,
+        subMonth: decInput.subMonth,
+        liveDay: decInput.liveDay,
+        liveMonth: decInput.liveMonth,
+        fee: decInput.fee,
+        kpi: decInput.kpi,
+        sender: decInput.sender
+      });
+
+      if (!sOut ||
+          sOut.emailEn !== cEmailEn || sOut.emailAr !== cEmailAr ||
+          sOut.briefEn !== cBriefEn || sOut.briefAr !== cBriefAr ||
+          sOut.briefTxtEn !== cTxtEn || sOut.briefTxtAr !== cTxtAr) {
+        decEmptyParityAll = false;
+      }
+
+      const combined = [cEmailEn, cEmailAr, cBriefEn, cBriefAr, cTxtEn, cTxtAr].join('\n');
+      const hasForbidden = (
+        combined.includes('{CODE}') ||
+        combined.includes('PROMO15') ||
+        combined.includes('1111SALE') ||
+        combined.includes('YFS2026') ||
+        combined.includes('[ضع الكود هنا]') ||
+        combined.includes('[put the code here]') ||
+        combined.includes('1NPPoABim03gPoQCldtpanwKG--TRtTOV') ||
+        combined.includes('Campaign Promo Code') ||
+        combined.includes('كود الخصم الترويجي') ||
+        combined.includes('()') ||
+        combined.includes('[object') ||
+        combined.includes('undefined')
+      );
+      const hasMandatory = (
+        combined.includes(expectedTags[cCode]) &&
+        combined.includes('@noon') &&
+        combined.includes('@noon_uae') &&
+        combined.includes('?month=December') &&
+        combined.includes('00:03 - 00:04') &&
+        combined.includes('RAW') &&
+        combined.includes('50%+') &&
+        combined.includes('1 year') &&
+        combined.includes('written approval')
+      );
+      if (hasForbidden || !hasMandatory) {
+        decEmptyCleanAll = false;
+      }
+    }
+  }
+  assert(decEmptyParityAll, 'dec2026 all 16 phase x country outputs (empty promo) match server generator-core.js 100% byte-for-byte');
+  assert(decEmptyCleanAll, 'dec2026 empty-promo outputs omit ALL promo placeholders/November links and include ROGCC tags, ?month=December, 5s logo, RAW, KPI, 1yr & approval rules');
+
+  // Verify per-phase & per-country hashtags + 8 hero categories + BH underscore @noon_bahr
+  let decTagsValid = true;
+  for (const ruleCheck of phaseHashtagChecks) {
+    const out = generateAllOutputs(rawData, {
+      campaignId: 'dec2026',
+      country: ruleCheck.cCode,
+      phaseIx: ruleCheck.pIx,
+      code: '',
+      name: 'Huda'
+    });
+    const allOut = [out.emailEn, out.emailAr, out.briefEn, out.briefAr, out.briefTxtEn, out.briefTxtAr].join('\n');
+    for (const req of ruleCheck.inc) {
+      if (!allOut.includes(req)) decTagsValid = false;
+    }
+    for (const ban of ruleCheck.exc) {
+      if (allOut.includes(ban)) decTagsValid = false;
+    }
+  }
+  assert(decTagsValid, 'dec2026 enforces phase-specific & BH/QA National Day hashtags + @noon_bahr underscore');
+
+  const decSampleTxt = generateAllOutputs(rawData, { campaignId: 'dec2026', country: 'QA', phaseIx: 0, code: '' }).briefTxtEn;
+  const heroCats = ['Beauty', 'Small Appliances', 'Home & Kitchen', 'Health & Nutrition', 'Baby Products', 'Cameras', 'Toys', 'Fashion'];
+  assert(
+    heroCats.every(cat => decSampleTxt.includes(cat)),
+    'dec2026 brief lists all 8 featured December product categories'
+  );
+
+  // Manual promo code DEC15 propagation + client-server parity across all 6 panes
+  const decCodeInput = {
+    name: 'Noura Promo',
+    country: 'KW',
+    code: 'DEC15',
+    phaseIx: 1,
+    platform: 'TikTok',
+    subDay: '8',
+    subMonth: '12',
+    liveDay: '11',
+    liveMonth: '12',
+    fee: '3000',
+    kpi: '50%+',
+    sender: 'Mahmoud'
+  };
+  const decPhase1 = decCamp.phases[1];
+  const decDis1 = (decPhase1 && decPhase1.countryDiscounts && decPhase1.countryDiscounts[decCodeInput.country]) ||
+                  (decCamp.countryDiscounts && decCamp.countryDiscounts[decCodeInput.country]) || {};
+  const dcEmailEn = context.buildEmail(decCamp, decCodeInput, decPhase1, decDis1, 'en', rawData.static);
+  const dcEmailAr = context.buildEmail(decCamp, decCodeInput, decPhase1, decDis1, 'ar', rawData.static);
+  const dcBriefEn = context.buildBrief(decCamp, decCodeInput, decPhase1, decDis1, 'en', rawData.static);
+  const dcBriefAr = context.buildBrief(decCamp, decCodeInput, decPhase1, decDis1, 'ar', rawData.static);
+  const dcTxtEn = context.buildBriefText(decCamp, decCodeInput, decPhase1, decDis1, 'en', rawData.static);
+  const dcTxtAr = context.buildBriefText(decCamp, decCodeInput, decPhase1, decDis1, 'ar', rawData.static);
+  const dsOut = generateAllOutputs(rawData, { campaignId: 'dec2026', ...decCodeInput });
+
+  assert(
+    dsOut &&
+    dsOut.emailEn === dcEmailEn && dsOut.emailAr === dcEmailAr &&
+    dsOut.briefEn === dcBriefEn && dsOut.briefAr === dcBriefAr &&
+    dsOut.briefTxtEn === dcTxtEn && dsOut.briefTxtAr === dcTxtAr &&
+    [dcEmailEn, dcEmailAr, dcBriefEn, dcBriefAr, dcTxtEn, dcTxtAr].every(x => x.includes('DEC15') && !x.includes('{CODE}')),
+    'dec2026 manual promo code DEC15 propagates across all 6 panes and matches server 100% byte-for-byte'
+  );
+
+  // Non-ROGCC country AE / SA coerced to QA
+  const decCoerced = generateAllOutputs(rawData, {
+    campaignId: 'dec2026',
+    country: 'AE',
+    phaseIx: 0,
+    code: '',
+    name: 'Test UAE'
+  });
+  assert(
+    decCoerced &&
+    decCoerced.subjects['email-en'].includes('Qatar') &&
+    decCoerced.emailEn.includes('@noon_Qar'),
+    'dec2026 coerces disallowed non-ROGCC country AE to QA (@noon_Qar)'
+  );
+
   const elapsed = Date.now() - startTime;
   console.log('\n===============================================================');
   console.log(`📊 NODE VM RESULTS: ${passed} PASSED, ${failed} FAILED in ${elapsed}ms`);
