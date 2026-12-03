@@ -50,6 +50,16 @@ function isLegacyArchivedCampaign(c) {
   return !!(c && /^(nov2026|oct2026|sep2026|aug2026|apr2026)$/.test(c.id));
 }
 
+function resolvePhaseForCountry(phase, country) {
+  if (!phase || typeof phase !== 'object') return phase;
+  var ov = phase.countryOverrides && country && phase.countryOverrides[country];
+  if (!ov) return phase;
+  return Object.assign({}, phase, {
+    en: Object.assign({}, phase.en || {}, ov.en || {}),
+    ar: Object.assign({}, phase.ar || {}, ov.ar || {})
+  });
+}
+
 function activePaymentHtml(l, isDec) {
   if (l === 'ar') {
     return isDec
@@ -73,14 +83,16 @@ function activePaymentBriefInline(feeDisplay, portalLink, portalLabel, l, isDec)
 function activePaymentPlainText(l, isDec, fee, portalLink) {
   if (l === 'ar') {
     var postAr = isDec ? 'من انتهاء الحملة (بعد 31 ديسمبر)' : 'من انتهاء الحملة';
-    var baseAr = 'تحويل بنكي خلال شهر إلى شهر ونصف بحد أقصى (30 – 45 يوماً) ' + postAr + ' عبر بورتال الفواتير';
-    if (fee) return '• المقابل المالي: ' + fee + ' (' + baseAr + (portalLink ? ': ' + portalLink : '') + ').\n';
-    return '• شروط الدفع: ' + baseAr + '.\n';
+    var portalNameAr = isDec ? 'بورتال فواتير نون' : 'بورتال الفواتير';
+    var baseAr = 'يُحوّل خلال مدة تتراوح بين شهر إلى شهر ونصف بحد أقصى (30 – 45 يوماً) ' + postAr + ' عبر ' + portalNameAr;
+    if (fee) return '• قيمة الحملة وشروط الدفع: ' + fee + ' — ' + baseAr + (portalLink ? ' (' + portalLink + ')' : '') + '.\n';
+    return '• شروط الدفع: ' + baseAr + (portalLink ? ' (' + portalLink + ')' : '') + '.\n';
   }
-  var postEn = isDec ? 'after campaign ends (post Dec 31)' : 'after campaign completion';
-  var baseEn = 'Bank transfer within 1 to 1.5 months maximum (30–45 days max) ' + postEn + ' via Invoice Portal';
-  if (fee) return '• Campaign Fee: ' + fee + ' (' + baseEn + (portalLink ? ': ' + portalLink : '') + ').\n';
-  return '• Payment Terms: ' + baseEn + '.\n';
+  var postEn = isDec ? 'after the campaign ends (post Dec 31)' : 'after campaign completion';
+  var portalNameEn = isDec ? 'noon Invoice Portal' : 'Invoice Portal';
+  var baseEn = 'Bank transfer within 1 to 1.5 months maximum (30–45 days max) ' + postEn + ' via ' + portalNameEn;
+  if (fee) return '• Campaign Fee & Payment Terms: ' + fee + ' — ' + baseEn + (portalLink ? ' (' + portalLink + ')' : '') + '.\n';
+  return '• Payment Terms: ' + baseEn + (portalLink ? ' (' + portalLink + ')' : '') + '.\n';
 }
 
 function activeKpiTermsBlock(kpiRaw, l, ownerEn, ownerAr, isPlainText) {
@@ -88,19 +100,21 @@ function activeKpiTermsBlock(kpiRaw, l, ownerEn, ownerAr, isPlainText) {
   if (isPlainText) {
     kpiVal = kpiVal.replace(/<[^>]+>/g, '');
     if (l === 'ar') {
-      return '• مؤشر الأداء المستهدف (KPI) ومدة الحملة: ' + kpiVal + ' — مدة الحملة من يوم 1 في الشهر وحتى نهاية الشهر، ويجب تحقيق عدد المشاهدات المتفق عليه خلال أسبوعين من نهاية الحملة بحد أقصى.\n' +
-        '• عند عدم تحقيق عدد المشاهدات المتفق عليه، يجب الالتزام بالخطوات التالية بالترتيب:\n' +
+      return '• الهدف (KPI) ومدة الحملة: ' + kpiVal + ' — تستمر مدة الحملة من يوم 1 في الشهر وحتى نهاية الشهر، ويجب تحقيق عدد المشاهدات المتفق عليه خلال أسبوعين من نهاية الحملة بحد أقصى.\n' +
+        '• في حال عدم تحقيق عدد المشاهدات المتفق عليه، يجب الالتزام بالإجراءات التالية بالترتيب:\n' +
         '  1. عمل ترويج (Boost) للفيديو لحين الوصول لعدد المشاهدات المتفق عليه.\n' +
-        '  2. إعادة نشر الفيديو بشكل آخر يتيح الوصول لعدد المشاهدات المتفق عليه.\n' +
-        '  3. لو لم يصل الفيديو لعدد المشاهدات المتفق عليه خلال أسبوعين من نهاية الحملة، يتم عمل فيديو مجاني بالكامل في الحملة التالية.\n' +
-        '• مدة البقاء والحقوق: بقاء المحتوى منشوراً لمدة عام واحد على الأقل، مع احتفاظ ' + ownerAr + ' بحقوق الاستخدام التسويقي والإعلاني.\n\n';
+        '  2. إعادة نشر الفيديو بشكل آخر يحقق عدد المشاهدات المتفق عليه.\n' +
+        '  3. لو لم يصل الفيديو لعدد المشاهدات المتفق عليه خلال أسبوعين من نهاية الحملة، يلتزم صانع المحتوى بعمل فيديو مجاني في الحملة التالية.\n' +
+        '• يجب أن يظل المحتوى متاحاً على الحساب لمدة عام واحد على الأقل.\n' +
+        '• يحتفظ ' + ownerAr + ' بالحق في استخدام وإعادة توظيف المحتوى عبر المنصات التسويقية والإعلانية.\n\n';
     }
-    return '• Target KPI & Campaign Window: ' + kpiVal + ' — Campaign runs from the 1st to the end of the month, and agreed views must be achieved within 2 weeks after the campaign ends.\n' +
-      '• Mandatory Steps in Strict Order if Target Views Are Unmet:\n' +
-      '  1. Boost/promote the video until the agreed number of views is reached.\n' +
-      '  2. Repost the video in an alternative format/angle to reach the agreed target views.\n' +
-      '  3. If agreed target views are still not reached within 2 weeks from the end of the campaign, provide one free video in the following campaign.\n' +
-      '• Retention & Usage Rights: Content must remain live 1+ year, and ' + ownerEn + ' retains full marketing & advertising usage rights.\n\n';
+    return '• Target KPI & Campaign Window: ' + kpiVal + ' — The campaign runs from the 1st to the end of the month, and agreed views must be achieved within 2 weeks after the campaign ends.\n' +
+      '• If the agreed views target is not met, the following steps apply in strict order:\n' +
+      '  1. Promote/boost the video until the agreed number of views is reached.\n' +
+      '  2. Repost the video in an alternative format/cut to reach the agreed target views.\n' +
+      '  3. If the agreed views target is still not reached within 2 weeks from the end of the campaign, a free video must be delivered in the following campaign.\n' +
+      '• The content must remain live for at least 1 year.\n' +
+      '• ' + ownerEn + ' reserves the right to use and repurpose the content across marketing and advertising platforms.\n\n';
   }
   if (l === 'ar') {
     return '• <strong>الهدف (KPI) ومدة الحملة:</strong> ' + kpiVal + ' — تستمر مدة الحملة <strong>من يوم 1 في الشهر وحتى نهاية الشهر</strong>، ويجب تحقيق عدد المشاهدات المتفق عليه خلال <strong>أسبوعين من نهاية الحملة بحد أقصى</strong>.<br>' +
@@ -309,8 +323,11 @@ function decDiscountBox(dis, code, l, st) {
 
 function decBrandGuidelinesBox(c, I, l) {
   var rtl = l === 'ar' ? 'border-right' : 'border-left';
-  var hasCode = hasCustomPromoInput(I && I.code);
-  var displayCode = hasCode ? String(I.code).trim() : '';
+  var isDecBox = !!(c && (c.brandProfile === 'noon_dec' || c.id === 'dec2026'));
+  var fallbackBoxCode = (isDecBox && !c.optionalPromo) ? defaultCodeFor(I && I.country, c, I && I.phaseIx) : '';
+  var effectiveBoxCode = hasCustomPromoInput(I && I.code) ? String(I.code).trim() : fallbackBoxCode;
+  var hasCode = !!effectiveBoxCode;
+  var displayCode = effectiveBoxCode;
   var logoUrl = (c && c.logoUrl) || 'https://drive.google.com/drive/folders/17Mp6al1btsHeSDRo19z6J0DLT4177JAS';
 
   if (l === 'ar') {
@@ -789,7 +806,10 @@ function collabAndHashtagsBox(c, I, l) {
                  (phaseObj && phaseObj.hashtags) ||
                  c.hashtags ||
                  '#noon #HealthAndFitness #noonHome #noonBeauty';
-  var hasCode = hasCustomPromoInput(I && I.code);
+  var effectiveCollabCode = hasCustomPromoInput(I && I.code)
+    ? String(I.code).trim()
+    : (isDec && !c.optionalPromo ? defaultCodeFor(I && I.country, c, I && I.phaseIx) : (I && I.code ? String(I.code) : ''));
+  var hasCode = hasCustomPromoInput(effectiveCollabCode);
   var omitCodeLine = !!(c && c.optionalPromo && !hasCode);
   var hashSubAr = isDec
     ? '• استخدم الهاشتاق الأساسي (#noon) مع هاشتاقات المرحلة المخصصة أعلاه، وتأكد من كتابة كلمة noon بحروف صغيرة دائماً.'
@@ -799,10 +819,10 @@ function collabAndHashtagsBox(c, I, l) {
     : '• Combine the 4 core hashtags with your assigned sub-campaign hashtag.';
   var capReqAr = omitCodeLine
     ? ''
-    : '<div style="font-size: 12px; color: #15803d;">• <strong>متطلبات الوصف (Caption):</strong> يجب أن يظهر كود الخصم <strong>(' + I.code + ')</strong> بوضوح بالقرب من أعلى أو منتصف الوصف، وكذلك على الشاشة داخل الفيديو.</div>';
+    : '<div style="font-size: 12px; color: #15803d;">• <strong>متطلبات الوصف (Caption):</strong> يجب أن يظهر كود الخصم <strong>(' + effectiveCollabCode + ')</strong> بوضوح بالقرب من أعلى أو منتصف الوصف، وكذلك على الشاشة داخل الفيديو.</div>';
   var capReqEn = omitCodeLine
     ? ''
-    : '<div style="font-size: 12px; color: #15803d;">• <strong>Caption Requirement:</strong> The discount code <strong>(' + I.code + ')</strong> must clearly appear near the top/middle of your caption and on-screen in the video.</div>';
+    : '<div style="font-size: 12px; color: #15803d;">• <strong>Caption Requirement:</strong> The discount code <strong>(' + effectiveCollabCode + ')</strong> must clearly appear near the top/middle of your caption and on-screen in the video.</div>';
 
   if (l === 'ar') {
     return '<div style="background-color: #f0fdf4; ' + rtl + ': 4px solid #16a34a; padding: 14px; border-radius: 8px; margin: 16px 0;">' +
@@ -1103,9 +1123,11 @@ function buildDecEmail(c, I, phase, dis, l, STATIC) {
   var live = dateStr(I.liveDay, I.liveMonth, l);
   var fee = I.fee ? I.fee + ' AED' : (l === 'ar' ? '[المبلغ] AED' : '[Fee] AED');
   var rtl = l === 'ar' ? 'border-right' : 'border-left';
-  var p = (phase && phase[l]) || {};
-  var hasCode = hasCustomPromoInput(I && I.code);
-  var displayCode = hasCode ? String(I.code).trim() : '';
+  var resolvedPhase = resolvePhaseForCountry(phase, I && I.country);
+  var p = (resolvedPhase && resolvedPhase[l]) || {};
+  var fallbackCode = (c && !c.optionalPromo) ? defaultCodeFor(I && I.country, c, I && I.phaseIx) : '';
+  var displayCode = hasCustomPromoInput(I && I.code) ? String(I.code).trim() : fallbackCode;
+  var hasCode = !!displayCode;
   var actionHtml = String(p.action || '').replace(/\{CODE\}/g, displayCode).replace(/\s+•\s+/g, '<br>• ');
   if (hasCode) {
     actionHtml += (l === 'ar'
@@ -1139,7 +1161,7 @@ function buildDecEmail(c, I, phase, dis, l, STATIC) {
       'يسعدنا التعاون معك في <strong>' + c.nameAr + '</strong> في دول الخليج (قطر، الكويت، البحرين، وعُمان).<br><br>' +
       'تهدف هذه الحملة إلى زيادة عمليات تثبيت تطبيق نون، واستكشاف الفئات، والمشتريات في أسواق الخليج (ROGCC) عبر محتوى صانعي المحتوى خلال الفترة من 1 إلى 31 ديسمبر وفق جدول المراحل المعتمد، مع الترويج لفئات المنتجات والمنتجات المختارة (SKUs) وتوجيه الجمهور للبانرات المخصصة داخل التطبيق.<br><br>' +
       '<strong>أهداف الحملة</strong><br>' + objectivesAr.map(function (b) { return '• ' + b; }).join('<br>') + '<br><br>' +
-      '<strong>مرحلة الحملة المخصصة لك</strong><br>' + phaseBox(phase, l) +
+      '<strong>مرحلة الحملة المخصصة لك</strong><br>' + phaseBox(resolvedPhase, l) +
       '<div style="background-color: #f0f9ff; padding: 12px 14px; ' + rtl + ': 3px solid #38bdf8; border-radius: 6px; margin: 10px 0 16px 0; font-size: 13.5px; color: #0f172a; line-height: 1.65;">' +
       '<strong style="color: #0369a1;">🎬 متطلبات المحتوى والتفاصيل المقترحة للمرحلة:</strong><br>• ' + actionHtml +
       '</div>' +
@@ -1185,7 +1207,7 @@ function buildDecEmail(c, I, phase, dis, l, STATIC) {
     'We’re excited to collaborate with you on the <strong>' + c.nameEn + '</strong> across Qatar, Kuwait, Bahrain, and Oman (ROGCC).<br><br>' +
     'This campaign aims to drive noon app installs, category exploration, and purchases across ROGCC markets between December 1 and December 31 according to the phased schedule. You will feature specific product categories and assigned SKUs while directing audiences to dedicated in-app banners.<br><br>' +
     '<strong>Campaign Objectives</strong><br>' + objectivesEn.map(function (b) { return '• ' + b; }).join('<br>') + '<br><br>' +
-    '<strong>Assigned Campaign Phase</strong><br>' + phaseBox(phase, l) +
+    '<strong>Assigned Campaign Phase</strong><br>' + phaseBox(resolvedPhase, l) +
     '<div style="background-color: #f0f9ff; padding: 12px 14px; ' + rtl + ': 3px solid #38bdf8; border-radius: 6px; margin: 10px 0 16px 0; font-size: 13.5px; color: #0f172a; line-height: 1.65;">' +
     '<strong style="color: #0369a1;">🎬 Phase Content Requirements &amp; Creative Focus:</strong><br>• ' + actionHtml +
     '</div>' +
@@ -1211,6 +1233,7 @@ function buildDecEmail(c, I, phase, dis, l, STATIC) {
 }
 
 function buildEmail(c, I, phase, dis, l, STATIC) {
+  phase = resolvePhaseForCountry(phase, I && I.country);
   if (c && c.brandProfile === 'dubai_mall') {
     return buildDubaiMallEmail(c, I, phase, dis, l, STATIC);
   }
@@ -1582,9 +1605,11 @@ function buildCutebeeBrief(c, I, phase, dis, l, STATIC) {
 
 function buildDecBrief(c, I, phase, dis, l, STATIC) {
   var st = STATIC || {};
-  var p = (phase && phase[l]) || {};
-  var hasCode = hasCustomPromoInput(I && I.code);
-  var displayCode = hasCode ? String(I.code).trim() : '';
+  var resolvedPhase = resolvePhaseForCountry(phase, I && I.country);
+  var p = (resolvedPhase && resolvedPhase[l]) || {};
+  var fallbackCode = (c && !c.optionalPromo) ? defaultCodeFor(I && I.country, c, I && I.phaseIx) : '';
+  var displayCode = hasCustomPromoInput(I && I.code) ? String(I.code).trim() : fallbackCode;
+  var hasCode = !!displayCode;
   var actionText = (p.action || '').replace(/\{CODE\}/g, displayCode);
   if (hasCode) {
     actionText += (l === 'ar'
@@ -1745,6 +1770,7 @@ function buildDecBrief(c, I, phase, dis, l, STATIC) {
 }
 
 function buildBrief(c, I, phase, dis, l, STATIC) {
+  phase = resolvePhaseForCountry(phase, I && I.country);
   if (c && c.brandProfile === 'dubai_mall') {
     return buildDubaiMallBrief(c, I, phase, dis, l, STATIC);
   }
@@ -2026,6 +2052,7 @@ function buildDubaiMallBriefText(c, I, phase, dis, l) {
       '--------------------------------------------------------------------------------\n' +
       '📦 ' + (++sec) + '. المخرجات، الجدول الزمني، الدفع و KPIs:\n' +
       '• المنصة المتفق عليها: ' + (I.platform || 'Instagram Reels / TikTok') + '\n' +
+      '• TikTok: إن كانت من منصاتك، أرسل الـ Spark Code فوراً بعد النشر.\n' +
       '• المخرجات: 1 فيديو إنستغرام ريلز أو تيك توك (+ ستوري داعمة إذا لزم الأمر).\n' +
       '• ملفات التسليم المطلوبة (ملفان): (1) الفيديو المعدل بالكامل + (2) الفيديو الخام (RAW) بدون نصوص أو فلاتر.\n' +
       '• موعد تسليم المسودة للمراجعة: ' + sub + ' (الموافقة الخطية مطلوبة قبل النشر).\n' +
@@ -2114,6 +2141,7 @@ function buildDubaiMallBriefText(c, I, phase, dis, l) {
     '--------------------------------------------------------------------------------\n' +
     '📦 ' + (++sec) + '. DELIVERABLES, TIMELINE, PAYMENT & KPIs:\n' +
     '• Agreed Platform(s): ' + (I.platform || 'Instagram Reels / TikTok') + '\n' +
+    '• TikTok: If applicable, share Spark Code immediately after posting.\n' +
     '• Required Deliverable: 1 Instagram Reel or TikTok Video (+ Companion Story if applicable).\n' +
     '• Submit 2 Files: (1) Fully Edited Video (music/text/effects) + (2) RAW Footage (unedited, no filters/text).\n' +
     '• Draft Submission Deadline: ' + sub + ' (Explicit written approval required before posting).\n' +
@@ -2223,9 +2251,11 @@ function buildCutebeeBriefText(c, I, phase, dis, l) {
 }
 
 function buildDecBriefText(c, I, phase, dis, l) {
-  var p = (phase && phase[l]) || {};
-  var hasCode = hasCustomPromoInput(I && I.code);
-  var displayCode = hasCode ? String(I.code).trim() : '';
+  var resolvedPhase = resolvePhaseForCountry(phase, I && I.country);
+  var p = (resolvedPhase && resolvedPhase[l]) || {};
+  var fallbackCode = (c && !c.optionalPromo) ? defaultCodeFor(I && I.country, c, I && I.phaseIx) : '';
+  var displayCode = hasCustomPromoInput(I && I.code) ? String(I.code).trim() : fallbackCode;
+  var hasCode = !!displayCode;
   var actionText = stripHtml((p.action || '').replace(/\{CODE\}/g, displayCode));
   var offerText = stripHtml(((dis && dis[l]) ? dis[l] : '').replace(/\{CODE\}/g, displayCode));
   var angles = p.msg || '';
@@ -2250,8 +2280,8 @@ function buildDecBriefText(c, I, phase, dis, l) {
   var cTag = countryTagMap[I.country] || '@noon';
   var cUrl = countryUrlMap[I.country] || 'https://www.instagram.com/noon/';
   var cName = countryNameMap[I.country] ? countryNameMap[I.country][l] : I.country;
-  var hashtags = (phase && phase.countryHashtags && phase.countryHashtags[I.country]) ||
-                 (phase && phase.hashtags) ||
+  var hashtags = (resolvedPhase && resolvedPhase.countryHashtags && resolvedPhase.countryHashtags[I.country]) ||
+                 (resolvedPhase && resolvedPhase.hashtags) ||
                  c.hashtags ||
                  '#noon';
 
@@ -2323,10 +2353,15 @@ function buildDecBriefText(c, I, phase, dis, l) {
       (hasCode ? '✗ لا تكتفِ بوضع الكود في الكابشن فقط؛ النطق والعرض الشاشي إلزاميان.\n' : '') +
       '✗ لا تنشر قبل استلام الموافقة الخطية الصريحة.\n\n' +
       '--------------------------------------------------------------------------------\n' +
-      '🎨 ' + (++sec) + '. التوجيه الإبداعي والخطوط:\n' +
+      '🎨 ' + (++sec) + '. التوجيه الإبداعي والعناصر الإلزامية والخطوط:\n' +
       '• الرسائل الأساسية: التسوق عبر تطبيق نون | استكشاف العروض عبر البانر المخصص | تحميل التطبيق' + (hasCode ? ' | استخدام كود الخصم (' + displayCode + ')' : '') + '.\n' +
       '• الأسلوب: فيديوهات قصيرة / ريلز سريعة الإيقاع، مواكبة للتريند، وخطّاف قوي في أول 3 ثوانٍ.\n' +
       '• زوايا مقترحة للمحتوى: ' + angles + '\n' +
+      '• عناصر إلزامية في المحتوى (يجب إظهار أو ذكر التالي بوضوح):\n' +
+      '  1. تسجيل شاشة واضح لتطبيق نون يظهر واجهة التطبيق.\n' +
+      '  2. لافتة (Banner) المرحلة المخصصة داخل التطبيق.\n' +
+      '  3. ظهور وتجربة المنتجات المحددة (SKUs) بوضوح داخل الفيديو.\n' +
+      '  4. دعوة واضحة للمشاهدين (CTA): تحميل التطبيق / الضغط على البانر / استكشاف الفئة' + (hasCode ? ' / استخدام كود الخصم (' + displayCode + ')' : '') + '.\n' +
       '• الخطوط الموصى بها: الإنجليزية (Cairo, Elegant, Rubik) | العربية (BLK القاهرة، BLK الإسكندرية، BLK تجول).\n\n' +
       '--------------------------------------------------------------------------------\n' +
       '👥 ' + (++sec) + '. دعوات التعاون الإلزامية على إنستغرام (Instagram Collab Invites):\n' +
@@ -2345,8 +2380,14 @@ function buildDecBriefText(c, I, phase, dis, l) {
       '• رابط تحميل شعارات ولوجو نون الرسمي عالي الدقة (Google Drive):\n  ' + logoUrl + '\n\n' +
       '• رابط بورتال إصدار وتسليم الفواتير (شهر ديسمبر — noon Invoice Portal):\n  ' + portalLink + '\n\n' +
       '--------------------------------------------------------------------------------\n' +
-      '📦 ' + (++sec) + '. المخرجات، الجدول الزمني، الدفع و KPIs:\n' +
+      '⏳ ' + (++sec) + '. عملية المراجعة والموافقة المسبقة:\n' +
+      '• لا تنشر قبل الموافقة على مسودتك.\n' +
+      '• كل المحتوى (فيديو + كابشن) يجب أن يُشارك للمراجعة قبل النشر.\n' +
+      '• النشر مسموح فقط بعد موافقة خطية صريحة من مسؤول التواصل.\n\n' +
+      '--------------------------------------------------------------------------------\n' +
+      '📦 ' + (++sec) + '. المخرجات، المنصة، الجدول الزمني، الدفع و KPIs:\n' +
       '• المنصة المتفق عليها: ' + (I.platform || '[المنصة]') + '\n' +
+      '• TikTok: إن كانت من منصاتك، أرسل الـ Spark Code فوراً بعد النشر.\n' +
       '• المخرجات المطلوبة: 1 ريلز / فيديو قصير (9:16) + ستوري مرافقة لكل فيديو.\n' +
       '• ملفات التسليم (ملفان): (1) الفيديو المعدل بالكامل + (2) النسخة الخام (RAW) بدون نصوص أو فلاتر.\n' +
       '• موعد تسليم مسودة الفيديو والكابشن للمراجعة: ' + sub + ' (الموافقة الخطية المسبقة مطلوبة قبل النشر).\n' +
@@ -2414,10 +2455,15 @@ function buildDecBriefText(c, I, phase, dis, l) {
     (hasCode ? '✗ Do NOT hide code in caption only; spoken audio & on-screen text are mandatory.\n' : '') +
     '✗ Do NOT post prior to receiving explicit written approval.\n\n' +
     '--------------------------------------------------------------------------------\n' +
-    '🎨 ' + (++sec) + '. CREATIVE DIRECTION & TYPOGRAPHY:\n' +
+    '🎨 ' + (++sec) + '. CREATIVE DIRECTION, MANDATORY ELEMENTS & TYPOGRAPHY:\n' +
     '• Key Messaging: Shop directly through noon app | Explore offers via in-app banner | Download noon app' + (hasCode ? ' | Use code (' + displayCode + ')' : '') + '.\n' +
     '• Format & Tone: Short Videos / Reels — fast-paced, trend-driven, strong 3-second hook, lifestyle integration.\n' +
     '• Suggested Angles: ' + angles + '\n' +
+    '• Mandatory Elements in Content (Influencers must clearly show or mention):\n' +
+    '  1. The noon app screen/interface (crisp native screen recording).\n' +
+    '  2. The specific phase campaign banner inside the app.\n' +
+    '  3. Clear visibility and demonstration of assigned SKUs.\n' +
+    '  4. Clear CTA: Download the noon app / Click the banner / Explore the category' + (hasCode ? ' / Use code (' + displayCode + ')' : '') + '.\n' +
     '• Recommended Fonts: English (Cairo, Elegant, Rubik) | Arabic (BLK القاهرة, BLK الإسكندرية, BLK تجول).\n\n' +
     '--------------------------------------------------------------------------------\n' +
     '👥 ' + (++sec) + '. MANDATORY INSTAGRAM COLLAB INVITES & HASHTAGS:\n' +
@@ -2436,8 +2482,14 @@ function buildDecBriefText(c, I, phase, dis, l) {
     '• Official High-Res noon Logos (Google Drive Folder):\n  ' + logoUrl + '\n\n' +
     '• Official noon Invoice Submission Portal (December):\n  ' + portalLink + '\n\n' +
     '--------------------------------------------------------------------------------\n' +
-    '📦 ' + (++sec) + '. DELIVERABLES, TIMELINE, PAYMENT & KPIs:\n' +
+    '⏳ ' + (++sec) + '. REVIEW & APPROVAL PROCESS:\n' +
+    '• Do NOT post until your draft is approved.\n' +
+    '• All content (video + caption) must be shared before posting.\n' +
+    '• Posting allowed ONLY after explicit written approval from your contact.\n\n' +
+    '--------------------------------------------------------------------------------\n' +
+    '📦 ' + (++sec) + '. DELIVERABLES, PLATFORM, TIMELINE, PAYMENT & KPIs:\n' +
     '• Agreed Platform(s): ' + (I.platform || '[Platform]') + '\n' +
+    '• TikTok: If applicable, share the Spark Code immediately after posting.\n' +
     '• Required Deliverables: 1 Short Video / Reel (9:16 vertical) + Companion Stories.\n' +
     '• Submit 2 Files: (1) Fully Edited Video (music/text/effects) + (2) RAW Footage (unedited, no filters/text).\n' +
     '• Draft Submission Deadline: ' + sub + ' (Explicit written approval required before posting).\n' +
@@ -2449,6 +2501,7 @@ function buildDecBriefText(c, I, phase, dis, l) {
 }
 
 function buildBriefText(c, I, phase, dis, l) {
+  phase = resolvePhaseForCountry(phase, I && I.country);
   if (c && c.brandProfile === 'dubai_mall') {
     return buildDubaiMallBriefText(c, I, phase, dis, l);
   }
@@ -2799,7 +2852,8 @@ function generateAllOutputs(data, body) {
     sender: esc((body && body.sender ? String(body.sender).trim() : '') || c.sender || 'Mahmoud')
   };
 
-  const phase = (c.phases && c.phases[I.phaseIx]) || (c.phases && c.phases[0]) || { en: {}, ar: {} };
+  const rawPhase = (c.phases && c.phases[I.phaseIx]) || (c.phases && c.phases[0]) || { en: {}, ar: {} };
+  const phase = resolvePhaseForCountry(rawPhase, country);
   const dis = (phase && phase.countryDiscounts && phase.countryDiscounts[country]) || (c.countryDiscounts && c.countryDiscounts[country]) || {};
 
   return {
@@ -2830,6 +2884,7 @@ module.exports = {
   dateStr,
   kpiText,
   isLegacyArchivedCampaign,
+  resolvePhaseForCountry,
   activePaymentHtml,
   activePaymentBriefInline,
   activePaymentPlainText,

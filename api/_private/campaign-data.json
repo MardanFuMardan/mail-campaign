@@ -80,12 +80,12 @@
         "OM"
       ],
       "brandProfile": "noon_dec",
-      "optionalPromo": true,
-      "nameEn": "noon ROGCC December Campaign 2026 — 12.12, National Days & End of Year Sale",
-      "nameAr": "حملة نون لدول الخليج (ROGCC) — شهر ديسمبر 2026: 12.12، الأعياد الوطنية وتخفيضات نهاية العام",
+      "optionalPromo": false,
+      "nameEn": "noon ROGCC December Campaign 2026 — 12.12, Festive & End of Year Sale",
+      "nameAr": "حملة نون لدول الخليج (ROGCC) — شهر ديسمبر 2026: عروض 12.12، الموسم الاحتفالي وتخفيضات نهاية العام",
       "monthEn": "December",
       "monthAr": "ديسمبر",
-      "promoCode": "",
+      "promoCode": "PROMO15",
       "sender": "Mahmoud",
       "briefUrl": "https://drive.google.com/file/d/14H5-kbYklcqPAcJ3Flu4eq3r2fAme9Zm/view?usp=drive_link",
       "briefUrlEn": "https://drive.google.com/file/d/1BmwtEzWDN0R7iQZxrS6zMdHzpvDrKI1i/view?usp=drive_link",
@@ -93,26 +93,26 @@
       "guideUrl": "https://drive.google.com/file/d/1P90keB5KUI1Why8l2_FqvuzxPBJ5mAK9/view",
       "portalUrl": "https://noon-invoice.vercel.app/",
       "logoUrl": "https://drive.google.com/drive/folders/17Mp6al1btsHeSDRo19z6J0DLT4177JAS",
-      "hashtags": "#noon #noonYFS #noonChristmas #noon1212 #noonAnniversary #BahrainNationalDay #noonBahrain #QatarNationalDay #noonQatar #noonEndOfYearSale",
+      "hashtags": "#noon #noonGCC",
       "countryDiscounts": {
         "QA": {
-          "en": "Use code <strong>({CODE})</strong> for extra savings on your order on the noon app! (ROGCC — Qatar)",
-          "ar": "استخدم كود <strong>({CODE})</strong> للحصول على توفير إضافي على طلبك من تطبيق نون! (قطر)",
+          "en": "<strong>Use code ({CODE})</strong> for flat 15% off your order on the noon app (up to 75 QAR / equivalent)! (Available across all categories for all users — Qatar)",
+          "ar": "<strong>استخدم كود ({CODE})</strong> للحصول على خصم ثابت 15% على طلبك من تطبيق نون (بحد أقصى 75 ريال قطري أو ما يعادله)! (متاح لكافة الأقسام ولجميع المستخدمين — قطر)",
           "tag": "@noon_Qar (Mandatory Collab invite to @noon & @noon_uae)"
         },
         "KW": {
-          "en": "Use code <strong>({CODE})</strong> for extra savings on your order on the noon app! (ROGCC — Kuwait)",
-          "ar": "استخدم كود <strong>({CODE})</strong> للحصول على توفير إضافي على طلبك من تطبيق نون! (الكويت)",
+          "en": "<strong>Use code ({CODE})</strong> for flat 15% off your order on the noon app (up to 6 KWD / equivalent)! (Available across all categories for all users — Kuwait)",
+          "ar": "<strong>استخدم كود ({CODE})</strong> للحصول على خصم ثابت 15% على طلبك من تطبيق نون (بحد أقصى 6 دينار كويتي أو ما يعادله)! (متاح لكافة الأقسام ولجميع المستخدمين — الكويت)",
           "tag": "@noon_kuwt (Mandatory Collab invite to @noon & @noon_uae)"
         },
         "BH": {
-          "en": "Use code <strong>({CODE})</strong> for extra savings on your order on the noon app! (ROGCC — Bahrain)",
-          "ar": "استخدم كود <strong>({CODE})</strong> للحصول على توفير إضافي على طلبك من تطبيق نون! (البحرين)",
+          "en": "<strong>Use code ({CODE})</strong> for flat 15% off your order on the noon app (up to 7.5 BHD / equivalent)! (Available across all categories for all users — Bahrain)",
+          "ar": "<strong>استخدم كود ({CODE})</strong> للحصول على خصم ثابت 15% على طلبك من تطبيق نون (بحد أقصى 7.5 دينار بحريني أو ما يعادله)! (متاح لكافة الأقسام ولجميع المستخدمين — البحرين)",
           "tag": "@noon_bahr (Mandatory Collab invite to @noon & @noon_uae)"
         },
         "OM": {
-          "en": "Use code <strong>({CODE})</strong> for extra savings on your order on the noon app! (ROGCC — Oman)",
-          "ar": "استخدم كود <strong>({CODE})</strong> للحصول على توفير إضافي على طلبك من تطبيق نون! (عُمان)",
+          "en": "<strong>Use code ({CODE})</strong> for flat 15% off your order on the noon app (up to 7.5 OMR / equivalent)! (Available across all categories for all users — Oman)",
+          "ar": "<strong>استخدم كود ({CODE})</strong> للحصول على خصم ثابت 15% على طلبك من تطبيق نون (بحد أقصى 7.5 ريال عماني أو ما يعادله)! (متاح لكافة الأقسام ولجميع المستخدمين — عُمان)",
           "tag": "@noon_Omn (Mandatory Collab invite to @noon & @noon_uae)"
         }
       },
@@ -121,18 +121,36 @@
           "en": {
             "title": "Phase 1: YFS Clearance & Christmas Store",
             "date": "December 1 – 8",
-            "categories": "YFS Clearance (Fashion), Bahrain Women's Day Gifting, & Christmas Store (Toys, Home & Kitchen, Beauty, & Gifting)",
-            "action": "Start with a strong 3-second hook (Show noon box or logo at sec 3–4 for 5s only) • Encourage followers to download the noon app • Include a crisp screen recording showing the YFS Clearance or Christmas Store banner inside the noon app • Feature and demonstrate assigned hero SKUs across Fashion, Bahrain Women's Day gifting, Toys, Home & Kitchen, Beauty (Fragrances, Makeup, Electric Beauty, Hair Care) & Gifting • Direct users to explore deals through the dedicated in-app banner",
-            "msg": "YFS Clearance fashion finds, Bahrain Women's Day gifting ideas, Christmas Store toys & festive home picks"
+            "categories": "YFS Clearance (Fashion) & Christmas Store (Toys, Home & Kitchen, Beauty, & Gifting)",
+            "action": "Start with a strong 3-second hook (Show noon box or logo at sec 3–4 for 5s only) • Encourage followers to download the noon app • Include a crisp screen recording showing the YFS Clearance or Christmas Store banner inside the noon app • Feature and demonstrate assigned hero SKUs across Fashion, Toys, Home & Kitchen, Beauty (Fragrances, Makeup, Electric Beauty, Hair Care) & Gifting • Direct users to explore deals through the dedicated in-app banner",
+            "msg": "YFS Clearance fashion finds, Christmas Store toys, beauty & festive home picks"
           },
           "ar": {
             "title": "المرحلة 1: تصفية الجمعة الصفراء ومتجر الكريسماس (YFS Clearance & Christmas Store)",
             "date": "1 - 8 ديسمبر",
-            "categories": "تصفية الجمعة الصفراء (الأزياء)، هدايا يوم المرأة البحرينية، ومتجر الكريسماس (الألعاب، المنزل والمطبخ، الجمال، والهدايا)",
-            "action": "البدء بخطّاف (Hook) قوي في أول 3 ثوانٍ (ظهور كرتونة نون أو اللوجو في الثانية 3-4 لمدة 5 ثوانٍ فقط) • حث المتابعين على تحميل تطبيق نون • تضمين تسجيل شاشة واضح للتطبيق يُظهر بنر YFS Clearance أو Christmas Store داخل التطبيق • إبراز وتجربة المنتجات المحددة (SKUs) ضمن فئات الأزياء، هدايا يوم المرأة البحرينية، الألعاب، المنزل والمطبخ، الجمال والهدايا • توجيه المستخدمين لاستكشاف العروض عبر البانر المخصص داخل التطبيق",
-            "msg": "تصفية أزياء الجمعة الصفراء، أفكار هدايا يوم المرأة البحرينية، ألعاب وتجهيزات متجر الكريسماس والهدايا"
+            "categories": "تصفية الجمعة الصفراء (الأزياء) ومتجر الكريسماس (الألعاب، المنزل والمطبخ، الجمال، والهدايا)",
+            "action": "البدء بخطّاف (Hook) قوي في أول 3 ثوانٍ (ظهور كرتونة نون أو اللوجو في الثانية 3-4 لمدة 5 ثوانٍ فقط) • حث المتابعين على تحميل تطبيق نون • تضمين تسجيل شاشة واضح للتطبيق يُظهر بنر YFS Clearance أو Christmas Store داخل التطبيق • إبراز وتجربة المنتجات المحددة (SKUs) ضمن فئات الأزياء، الألعاب، المنزل والمطبخ، الجمال والهدايا • توجيه المستخدمين لاستكشاف العروض عبر البانر المخصص داخل التطبيق",
+            "msg": "تصفية أزياء الجمعة الصفراء، ألعاب متجر الكريسماس، الجمال والهدايا المنزلية"
           },
-          "promoCode": "",
+          "countryOverrides": {
+            "BH": {
+              "en": {
+                "title": "Phase 1: YFS Clearance, Bahrain Women's Day & Christmas Store",
+                "date": "December 1 – 8",
+                "categories": "YFS Clearance (Fashion), Bahrain Women's Day Gifting, & Christmas Store (Toys, Home & Kitchen, Beauty, & Gifting)",
+                "action": "Start with a strong 3-second hook (Show noon box or logo at sec 3–4 for 5s only) • Encourage followers to download the noon app • Include a crisp screen recording showing the YFS Clearance, Bahrain Women's Day, or Christmas Store banner inside the noon app • Feature and demonstrate assigned hero SKUs across Fashion, Bahrain Women's Day gifting, Toys, Home & Kitchen, Beauty (Fragrances, Makeup, Electric Beauty, Hair Care) & Gifting • Direct users to explore deals through the dedicated in-app banner",
+                "msg": "YFS Clearance fashion finds, Bahrain Women's Day gifting ideas, Christmas Store toys & festive home picks"
+              },
+              "ar": {
+                "title": "المرحلة 1: تصفية الجمعة الصفراء، يوم المرأة البحرينية ومتجر الكريسماس",
+                "date": "1 - 8 ديسمبر",
+                "categories": "تصفية الجمعة الصفراء (الأزياء)، هدايا يوم المرأة البحرينية، ومتجر الكريسماس (الألعاب، المنزل والمطبخ، الجمال، والهدايا)",
+                "action": "البدء بخطّاف (Hook) قوي في أول 3 ثوانٍ (ظهور كرتونة نون أو اللوجو في الثانية 3-4 لمدة 5 ثوانٍ فقط) • حث المتابعين على تحميل تطبيق نون • تضمين تسجيل شاشة واضح للتطبيق يُظهر بنر YFS Clearance أو هدايا يوم المرأة البحرينية أو Christmas Store داخل التطبيق • إبراز وتجربة المنتجات المحددة (SKUs) ضمن فئات الأزياء، هدايا يوم المرأة البحرينية، الألعاب، المنزل والمطبخ، الجمال والهدايا • توجيه المستخدمين لاستكشاف العروض عبر البانر المخصص داخل التطبيق",
+                "msg": "تصفية أزياء الجمعة الصفراء، أفكار هدايا يوم المرأة البحرينية، ألعاب وتجهيزات متجر الكريسماس والهدايا"
+              }
+            }
+          },
+          "promoCode": "PROMO15",
           "secondaryCode": null,
           "hashtags": "#noon #noonYFS #noonChristmas"
         },
@@ -151,33 +169,99 @@
             "action": "البدء بخطّاف (Hook) قوي في أول 3 ثوانٍ • إظهار بنر 12.12 Sale / noon Anniversary داخل تطبيق نون عبر تسجيل شاشة مباشر • إبراز وتجربة المنتجات المحددة (SKUs) وتسليط الضوء على أقوى خصومات ذكرى تأسيس نون في الشهر عبر جميع الفئات الرئيسية • حث الجمهور على تحميل التطبيق وتصفح عروض 12.12 عبر البانر داخل التطبيق",
             "msg": "أقوى عروض 12.12 وذكرى نون في الشهر، فتح واستعراض منتجات الهيرو المحددة، جولة عروض شاملة لكافة الأقسام"
           },
-          "promoCode": "",
+          "promoCode": "PROMO15",
           "secondaryCode": null,
           "hashtags": "#noon #noon1212 #noonAnniversary"
         },
         {
           "en": {
-            "title": "Phase 3: Bahrain & Qatar National Days",
-            "date": "December 14 – 19 (BH: Dec 15–16 | QA: Dec 18)",
-            "categories": "Bahrain (BH) & Qatar (QA) Focus (+ GCC Festive) — Local Celebration Content, National Day Hosting Essentials, Fashion, Beauty & Fragrances, Small Appliances, & Gift Sets",
-            "action": "Start with a strong 3-second hook • Show the dedicated National Day banner inside the noon app (native screen recording) • Create culturally resonant celebration content featuring assigned SKUs tailored to National Day gatherings, hosting essentials, fashion, fragrances, small appliances, and gift sets • Direct local audiences to discover National Day offers via the in-app banner",
-            "msg": "National Day celebrations & regional pride, Hosting essentials & gift sets, Festive fashion & luxury fragrances"
+            "title": "Phase 3: National Days & Festive Week",
+            "date": "December 14 – 19",
+            "categories": "Mid-December Hosting Essentials, Fashion, Beauty & Fragrances, Small Appliances, & Gift Sets",
+            "action": "Start with a strong 3-second hook • Show the dedicated phase campaign banner inside the noon app (native screen recording) • Feature assigned SKUs tailored to family gatherings, hosting essentials, fashion, fragrances, small appliances, and gift sets • Direct local audiences to discover deals via the in-app banner",
+            "msg": "Festive hosting essentials & gift sets, Seasonal fashion & luxury fragrances"
           },
           "ar": {
-            "title": "المرحلة 3: اليوم الوطني البحريني واليوم الوطني القطري",
-            "date": "14 - 19 ديسمبر (البحرين: 15-16 ديسمبر | قطر: 18 ديسمبر)",
-            "categories": "التركيز على البحرين 🇧🇭 وقطر 🇶🇦 (+ أجواء الاحتفالات بالخليج) — محتوى الاحتفالات الوطنية، مستلزمات الضيافة، الأزياء، الجمال والعطور، الأجهزة الصغيرة، ومجموعات الهدايا",
-            "action": "البدء بخطّاف (Hook) قوي في أول 3 ثوانٍ • إظهار بنر اليوم الوطني المخصص داخل تطبيق نون عبر تسجيل شاشة مباشر • تقديم محتوى احتفالي أصيل يعكس أجواء اليوم الوطني مع استعراض المنتجات المحددة (SKUs) وتجهيزات الضيافة والأزياء والعطور والأجهزة الصغيرة ومجموعات الهدايا • توجيه الجمهور لاكتشاف عروض اليوم الوطني عبر البانر داخل التطبيق",
-            "msg": "احتفالات اليوم الوطني والفخر الخليجي، مستلزمات الضيافة ومجموعات الهدايا، إطلالات العيد الوطني والعطور الفاخرة"
+            "title": "المرحلة 3: الأعياد الوطنية وعروض الضيافة (14 – 19 ديسمبر)",
+            "date": "14 - 19 ديسمبر",
+            "categories": "مستلزمات الضيافة، الأزياء، الجمال والعطور، الأجهزة الصغيرة، ومجموعات الهدايا",
+            "action": "البدء بخطّاف (Hook) قوي في أول 3 ثوانٍ • إظهار البنر المخصص داخل تطبيق نون عبر تسجيل شاشة مباشر • استعراض المنتجات المحددة (SKUs) وتجهيزات الضيافة والأزياء والعطور والأجهزة الصغيرة ومجموعات الهدايا • توجيه الجمهور لاكتشاف العروض عبر البانر داخل التطبيق",
+            "msg": "مستلزمات الضيافة ومجموعات الهدايا، الأزياء والعطور الفاخرة"
           },
-          "promoCode": "",
+          "countryOverrides": {
+            "BH": {
+              "en": {
+                "title": "Phase 3: Bahrain National Day",
+                "date": "December 14 – 19 (Bahrain National Day: Dec 15–16)",
+                "categories": "Bahrain National Day Celebrations — Local Celebration Content, Hosting Essentials, Fashion, Beauty & Fragrances, Small Appliances, & Gift Sets",
+                "action": "Start with a strong 3-second hook • Show the dedicated Bahrain National Day banner inside the noon app (native screen recording) • Create culturally resonant Bahrain National Day celebration content featuring assigned SKUs tailored to National Day gatherings, hosting essentials, fashion, fragrances, small appliances, and gift sets • Direct audiences in Bahrain to discover National Day offers via the in-app banner",
+                "msg": "Bahrain National Day celebrations & pride, Hosting essentials & gift sets, Festive fashion & luxury fragrances"
+              },
+              "ar": {
+                "title": "المرحلة 3: اليوم الوطني البحريني",
+                "date": "14 - 19 ديسمبر (اليوم الوطني البحريني: 15-16 ديسمبر)",
+                "categories": "احتفالات اليوم الوطني البحريني 🇧🇭 — محتوى الاحتفالات الوطنية، مستلزمات الضيافة، الأزياء، الجمال والعطور، الأجهزة الصغيرة، ومجموعات الهدايا",
+                "action": "البدء بخطّاف (Hook) قوي في أول 3 ثوانٍ • إظهار بنر اليوم الوطني البحريني المخصص داخل تطبيق نون عبر تسجيل شاشة مباشر • تقديم محتوى احتفالي أصيل يعكس أجواء اليوم الوطني البحريني مع استعراض المنتجات المحددة (SKUs) وتجهيزات الضيافة والأزياء والعطور والأجهزة الصغيرة ومجموعات الهدايا • توجيه الجمهور في البحرين لاكتشاف عروض اليوم الوطني عبر البانر داخل التطبيق",
+                "msg": "احتفالات اليوم الوطني البحريني، مستلزمات الضيافة ومجموعات الهدايا، إطلالات العيد الوطني والعطور الفاخرة"
+              }
+            },
+            "QA": {
+              "en": {
+                "title": "Phase 3: Qatar National Day",
+                "date": "December 14 – 19 (Qatar National Day: Dec 18)",
+                "categories": "Qatar National Day Celebrations — Local Celebration Content, Hosting Essentials, Fashion, Beauty & Fragrances, Small Appliances, & Gift Sets",
+                "action": "Start with a strong 3-second hook • Show the dedicated Qatar National Day banner inside the noon app (native screen recording) • Create culturally resonant Qatar National Day celebration content featuring assigned SKUs tailored to National Day gatherings, hosting essentials, fashion, fragrances, small appliances, and gift sets • Direct audiences in Qatar to discover National Day offers via the in-app banner",
+                "msg": "Qatar National Day celebrations & pride, Hosting essentials & gift sets, Festive fashion & luxury fragrances"
+              },
+              "ar": {
+                "title": "المرحلة 3: اليوم الوطني القطري",
+                "date": "14 - 19 ديسمبر (اليوم الوطني القطري: 18 ديسمبر)",
+                "categories": "احتفالات اليوم الوطني القطري 🇶🇦 — محتوى الاحتفالات الوطنية، مستلزمات الضيافة، الأزياء، الجمال والعطور، الأجهزة الصغيرة، ومجموعات الهدايا",
+                "action": "البدء بخطّاف (Hook) قوي في أول 3 ثوانٍ • إظهار بنر اليوم الوطني القطري المخصص داخل تطبيق نون عبر تسجيل شاشة مباشر • تقديم محتوى احتفالي أصيل يعكس أجواء اليوم الوطني القطري مع استعراض المنتجات المحددة (SKUs) وتجهيزات الضيافة والأزياء والعطور والأجهزة الصغيرة ومجموعات الهدايا • توجيه الجمهور في قطر لاكتشاف عروض اليوم الوطني عبر البانر داخل التطبيق",
+                "msg": "احتفالات اليوم الوطني القطري، مستلزمات الضيافة ومجموعات الهدايا، إطلالات العيد الوطني والعطور الفاخرة"
+              }
+            },
+            "KW": {
+              "en": {
+                "title": "Phase 3: Mid-December Winter & Hosting Deals",
+                "date": "December 14 – 19",
+                "categories": "Kuwait Winter & Festive Hosting — Hosting Essentials, Fashion, Beauty & Fragrances, Small Appliances, & Gift Sets",
+                "action": "Start with a strong 3-second hook • Show the mid-December deals banner inside the noon app (native screen recording) • Feature assigned SKUs tailored to family gatherings, winter hosting essentials, fashion, fragrances, small appliances, and gift sets • Direct audiences in Kuwait to discover seasonal deals via the in-app banner",
+                "msg": "Winter hosting essentials & gift sets, Cozy family gatherings, Fashion & luxury fragrances"
+              },
+              "ar": {
+                "title": "المرحلة 3: عروض الشتاء والضيافة وموسم الهدايا",
+                "date": "14 - 19 ديسمبر",
+                "categories": "عروض الشتاء والضيافة في الكويت 🇰🇼 — مستلزمات الضيافة، الأزياء، الجمال والعطور، الأجهزة الصغيرة، ومجموعات الهدايا",
+                "action": "البدء بخطّاف (Hook) قوي في أول 3 ثوانٍ • إظهار بنر عروض منتصف ديسمبر داخل تطبيق نون عبر تسجيل شاشة مباشر • استعراض المنتجات المحددة (SKUs) وتجهيزات الضيافة والتجمعات العائلية والأزياء والعطور والأجهزة الصغيرة ومجموعات الهدايا • توجيه الجمهور في الكويت لاكتشاف العروض عبر البانر داخل التطبيق",
+                "msg": "مستلزمات الضيافة والتجمعات العائلية، الأزياء الشتوية والعطور ومجموعات الهدايا"
+              }
+            },
+            "OM": {
+              "en": {
+                "title": "Phase 3: Mid-December Winter & Hosting Deals",
+                "date": "December 14 – 19",
+                "categories": "Oman Winter & Festive Hosting — Hosting Essentials, Fashion, Beauty & Fragrances, Small Appliances, & Gift Sets",
+                "action": "Start with a strong 3-second hook • Show the mid-December deals banner inside the noon app (native screen recording) • Feature assigned SKUs tailored to family gatherings, winter hosting essentials, fashion, fragrances, small appliances, and gift sets • Direct audiences in Oman to discover seasonal deals via the in-app banner",
+                "msg": "Winter hosting essentials & gift sets, Cozy family gatherings, Fashion & luxury fragrances"
+              },
+              "ar": {
+                "title": "المرحلة 3: عروض الشتاء والضيافة وموسم الهدايا",
+                "date": "14 - 19 ديسمبر",
+                "categories": "عروض الشتاء والضيافة في عُمان 🇴🇲 — مستلزمات الضيافة، الأزياء، الجمال والعطور، الأجهزة الصغيرة، ومجموعات الهدايا",
+                "action": "البدء بخطّاف (Hook) قوي في أول 3 ثوانٍ • إظهار بنر عروض منتصف ديسمبر داخل تطبيق نون عبر تسجيل شاشة مباشر • استعراض المنتجات المحددة (SKUs) وتجهيزات الضيافة والتجمعات العائلية والأزياء والعطور والأجهزة الصغيرة ومجموعات الهدايا • توجيه الجمهور في عُمان لاكتشاف العروض عبر البانر داخل التطبيق",
+                "msg": "مستلزمات الضيافة والتجمعات العائلية، الأزياء الشتوية والعطور ومجموعات الهدايا"
+              }
+            }
+          },
+          "promoCode": "PROMO15",
           "secondaryCode": null,
-          "hashtags": "#noon #BahrainNationalDay #noonBahrain #QatarNationalDay #noonQatar",
+          "hashtags": "#noon #noonGCC",
           "countryHashtags": {
             "BH": "#noon #BahrainNationalDay #noonBahrain",
             "QA": "#noon #QatarNationalDay #noonQatar",
-            "KW": "#noon #BahrainNationalDay #noonBahrain #QatarNationalDay #noonQatar",
-            "OM": "#noon #BahrainNationalDay #noonBahrain #QatarNationalDay #noonQatar"
+            "KW": "#noon #noonGCC #noonWinter",
+            "OM": "#noon #noonGCC #noonWinter"
           }
         },
         {
@@ -195,7 +279,7 @@
             "action": "البدء بخطّاف (Hook) قوي في أول 3 ثوانٍ • إظهار بنر End of Year Sale داخل تطبيق نون عبر تسجيل شاشة مباشر • استعراض المنتجات المحددة (SKUs) وتسليط الضوء على أفضل صفقات الأسبوع الأخير لاختتام العام والاستعداد للسنة الجديدة عبر المنزل والمطبخ، الأجهزة الصغيرة، الكاميرات، الجمال، الأزياء، والصحة والتغذية • توجيه المستخدمين لاستكشاف العروض عبر البانر داخل التطبيق",
             "msg": "تصفية نهاية العام والاستعداد للسنة الجديدة، أفضل صفقات الأسبوع الأخير، ترقيات المنزل والكاميرات والجمال"
           },
-          "promoCode": "",
+          "promoCode": "PROMO15",
           "secondaryCode": null,
           "hashtags": "#noon #noonEndOfYearSale"
         }

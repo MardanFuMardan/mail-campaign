@@ -480,9 +480,9 @@ function runVmLogicVerification() {
   );
 
   // =========================================================================
-  // 8. Verify dec2026 (ROGCC December 2026 — Optional Promo, 4 Phases, Tags)
+  // 8. Verify dec2026 (ROGCC December 2026 — PROMO15, Country Isolation, 4 Phases, Tags)
   // =========================================================================
-  console.log('\n🔍 Testing dec2026 ROGCC December Campaign rules & client-server parity...');
+  console.log('\n🔍 Testing dec2026 ROGCC December Campaign rules, PROMO15 tiers, country localization & client-server parity...');
   const decCamp = seeds.find(c => c.id === 'dec2026');
   assert(Boolean(decCamp), 'Campaign dec2026 exists in seed data');
   assert(seeds[0] && seeds[0].id === 'dec2026', 'dec2026 is first (default active) campaign in seed data');
@@ -490,34 +490,42 @@ function runVmLogicVerification() {
     decCamp &&
     decCamp.market === 'GCC' &&
     JSON.stringify(decCamp.countries) === '["QA","KW","BH","OM"]' &&
-    decCamp.optionalPromo === true &&
+    decCamp.optionalPromo === false &&
+    decCamp.promoCode === 'PROMO15' &&
     decCamp.brandProfile === 'noon_dec' &&
     Array.isArray(decCamp.phases) &&
     decCamp.phases.length === 4,
-    'dec2026 is scoped to ROGCC [QA,KW,BH,OM] with optionalPromo=true, brandProfile=noon_dec, and 4 phases'
+    'dec2026 is scoped to ROGCC [QA,KW,BH,OM] with optionalPromo=false, promoCode=PROMO15, brandProfile=noon_dec, and 4 phases'
   );
 
-  // defaultCodeFor returns "" across all 4 phases and 4 countries
-  let decDefaultEmptyAll = true;
+  // defaultCodeFor returns "PROMO15" across all 4 phases and 4 countries
+  let decDefaultPromoAll = true;
   for (let pIx = 0; pIx < 4; pIx++) {
     for (const cCode of ['QA', 'KW', 'BH', 'OM']) {
-      if (context.defaultCodeFor(cCode, decCamp, pIx) !== '') {
-        decDefaultEmptyAll = false;
+      if (context.defaultCodeFor(cCode, decCamp, pIx) !== 'PROMO15') {
+        decDefaultPromoAll = false;
       }
     }
   }
-  assert(decDefaultEmptyAll, 'dec2026 defaultCodeFor returns "" across all 4 phases and 4 ROGCC territories');
+  assert(decDefaultPromoAll, 'dec2026 defaultCodeFor resolves to "PROMO15" across all 4 phases and 4 ROGCC territories');
 
-  // All 16 phase x country combinations (empty promo code) -> 100% client-server parity + zero leakage
-  let decEmptyParityAll = true;
-  let decEmptyCleanAll = true;
+  // All 16 phase x country combinations (default PROMO15) -> 100% client-server parity + country discount caps + zero leakage
+  let decDefaultParityAll = true;
+  let decDefaultCleanAll = true;
   const expectedTags = { QA: '@noon_Qar', KW: '@noon_kuwt', BH: '@noon_bahr', OM: '@noon_Omn' };
-  const phaseHashtagChecks = [
-    { pIx: 0, cCode: 'QA', inc: ['#noon', '#noonYFS', '#noonChristmas'], exc: ['#noon1212'] },
-    { pIx: 1, cCode: 'KW', inc: ['#noon', '#noon1212', '#noonAnniversary'], exc: ['#noonYFS'] },
-    { pIx: 2, cCode: 'BH', inc: ['#noon', '#BahrainNationalDay', '#noonBahrain'], exc: ['#QatarNationalDay', '@noon.bahr'] },
-    { pIx: 2, cCode: 'QA', inc: ['#noon', '#QatarNationalDay', '#noonQatar'], exc: ['#BahrainNationalDay'] },
-    { pIx: 3, cCode: 'OM', inc: ['#noon', '#noonEndOfYearSale'], exc: ['#noon1212'] }
+  const expectedCapsEn = { QA: '75 QAR', KW: '6 KWD', BH: '7.5 BHD', OM: '7.5 OMR' };
+  const expectedCapsAr = { QA: '75 ريال قطري', KW: '6 دينار كويتي', BH: '7.5 دينار بحريني', OM: '7.5 ريال عماني' };
+  const phaseCountryIsolationChecks = [
+    { pIx: 0, cCode: 'QA', inc: ['#noon', '#noonYFS', '#noonChristmas', 'PROMO15', '75 QAR'], exc: ['#noon1212', "Bahrain Women's Day", 'يوم المرأة البحرينية', 'Bahrain National Day'] },
+    { pIx: 0, cCode: 'KW', inc: ['#noon', '#noonYFS', '#noonChristmas', 'PROMO15', '6 KWD'], exc: ['#noon1212', "Bahrain Women's Day", 'يوم المرأة البحرينية', 'Qatar National Day'] },
+    { pIx: 0, cCode: 'OM', inc: ['#noon', '#noonYFS', '#noonChristmas', 'PROMO15', '7.5 OMR'], exc: ['#noon1212', "Bahrain Women's Day", 'يوم المرأة البحرينية', 'Bahrain National Day'] },
+    { pIx: 0, cCode: 'BH', inc: ['#noon', '#noonYFS', '#noonChristmas', 'PROMO15', '7.5 BHD', "Bahrain Women's Day", 'يوم المرأة البحرينية'], exc: ['#noon1212', 'Qatar National Day'] },
+    { pIx: 1, cCode: 'KW', inc: ['#noon', '#noon1212', '#noonAnniversary', 'PROMO15', '6 KWD'], exc: ['#noonYFS', "Bahrain Women's Day", 'يوم المرأة البحرينية'] },
+    { pIx: 2, cCode: 'BH', inc: ['#noon', '#BahrainNationalDay', '#noonBahrain', 'Bahrain National Day', 'اليوم الوطني البحريني', '7.5 BHD'], exc: ['#QatarNationalDay', 'Qatar National Day', 'اليوم الوطني القطري', '@noon.bahr'] },
+    { pIx: 2, cCode: 'QA', inc: ['#noon', '#QatarNationalDay', '#noonQatar', 'Qatar National Day', 'اليوم الوطني القطري', '75 QAR'], exc: ['#BahrainNationalDay', 'Bahrain National Day', 'اليوم الوطني البحريني', "Bahrain Women's Day"] },
+    { pIx: 2, cCode: 'KW', inc: ['#noon', '#noonGCC', 'PROMO15', '6 KWD'], exc: ['#BahrainNationalDay', '#QatarNationalDay', 'Bahrain National Day', 'Qatar National Day', 'اليوم الوطني البحريني', 'اليوم الوطني القطري'] },
+    { pIx: 2, cCode: 'OM', inc: ['#noon', '#noonGCC', 'PROMO15', '7.5 OMR'], exc: ['#BahrainNationalDay', '#QatarNationalDay', 'Bahrain National Day', 'Qatar National Day', 'اليوم الوطني البحريني', 'اليوم الوطني القطري'] },
+    { pIx: 3, cCode: 'OM', inc: ['#noon', '#noonEndOfYearSale', 'PROMO15', '7.5 OMR'], exc: ['#noon1212', 'Bahrain National Day', 'Qatar National Day'] }
   ];
 
   for (let pIx = 0; pIx < 4; pIx++) {
@@ -525,7 +533,7 @@ function runVmLogicVerification() {
       const decInput = {
         name: 'Amina ROGCC',
         country: cCode,
-        code: '',
+        code: 'PROMO15',
         phaseIx: pIx,
         platform: 'Instagram Reels',
         subDay: '10',
@@ -566,20 +574,17 @@ function runVmLogicVerification() {
           sOut.emailEn !== cEmailEn || sOut.emailAr !== cEmailAr ||
           sOut.briefEn !== cBriefEn || sOut.briefAr !== cBriefAr ||
           sOut.briefTxtEn !== cTxtEn || sOut.briefTxtAr !== cTxtAr) {
-        decEmptyParityAll = false;
+        decDefaultParityAll = false;
       }
 
       const combined = [cEmailEn, cEmailAr, cBriefEn, cBriefAr, cTxtEn, cTxtAr].join('\n');
       const hasForbidden = (
         combined.includes('{CODE}') ||
-        combined.includes('PROMO15') ||
         combined.includes('1111SALE') ||
         combined.includes('YFS2026') ||
         combined.includes('[ضع الكود هنا]') ||
         combined.includes('[put the code here]') ||
         combined.includes('1NPPoABim03gPoQCldtpanwKG--TRtTOV') ||
-        combined.includes('Campaign Promo Code') ||
-        combined.includes('كود الخصم الترويجي') ||
         combined.includes('()') ||
         combined.includes('[object') ||
         combined.includes('undefined') ||
@@ -587,6 +592,14 @@ function runVmLogicVerification() {
       );
       const hasMandatory = (
         combined.includes(expectedTags[cCode]) &&
+        combined.includes('PROMO15') &&
+        combined.includes(expectedCapsEn[cCode]) &&
+        combined.includes(expectedCapsAr[cCode]) &&
+        [cEmailEn, cEmailAr, cBriefEn, cBriefAr, cTxtEn, cTxtAr].every(x => x.includes('PROMO15')) &&
+        cTxtEn.includes('Spark Code') &&
+        cTxtAr.includes('Spark Code') &&
+        cTxtEn.includes('REVIEW & APPROVAL PROCESS') &&
+        cTxtAr.includes('عملية المراجعة والموافقة المسبقة') &&
         combined.includes('@noon') &&
         combined.includes('@noon_uae') &&
         combined.includes('?month=December') &&
@@ -605,16 +618,16 @@ function runVmLogicVerification() {
         cTxtAr.includes('14H5-kbYklcqPAcJ3Flu4eq3r2fAme9Zm')
       );
       if (hasForbidden || !hasMandatory) {
-        decEmptyCleanAll = false;
+        decDefaultCleanAll = false;
       }
     }
   }
-  assert(decEmptyParityAll, 'dec2026 all 16 phase x country outputs (empty promo) match server generator-core.js 100% byte-for-byte');
-  assert(decEmptyCleanAll, 'dec2026 empty-promo outputs omit ALL promo placeholders/November links and include ROGCC tags, ?month=December, 5s logo, RAW, KPI, 1yr & approval rules');
+  assert(decDefaultParityAll, 'dec2026 all 16 phase x country outputs (PROMO15 default) match server generator-core.js 100% byte-for-byte');
+  assert(decDefaultCleanAll, 'dec2026 renders PROMO15 + exact country caps (75 QAR / 6 KWD / 7.5 BHD / 7.5 OMR) across all 6 panes, aligned Plain Text (Spark Code/Approval), & zero Net 30/November links');
 
-  // Verify per-phase & per-country hashtags + 8 hero categories + BH underscore @noon_bahr
-  let decTagsValid = true;
-  for (const ruleCheck of phaseHashtagChecks) {
+  // Verify per-country & per-phase isolation (no Bahrain Women's Day in QA/KW/OM, no BH/QA National Day cross-leak)
+  let decTagsAndCountryIsolationValid = true;
+  for (const ruleCheck of phaseCountryIsolationChecks) {
     const out = generateAllOutputs(rawData, {
       campaignId: 'dec2026',
       country: ruleCheck.cCode,
@@ -624,13 +637,17 @@ function runVmLogicVerification() {
     });
     const allOut = [out.emailEn, out.emailAr, out.briefEn, out.briefAr, out.briefTxtEn, out.briefTxtAr].join('\n');
     for (const req of ruleCheck.inc) {
-      if (!allOut.includes(req)) decTagsValid = false;
+      if (!allOut.includes(req)) {
+        decTagsAndCountryIsolationValid = false;
+      }
     }
     for (const ban of ruleCheck.exc) {
-      if (allOut.includes(ban)) decTagsValid = false;
+      if (allOut.includes(ban)) {
+        decTagsAndCountryIsolationValid = false;
+      }
     }
   }
-  assert(decTagsValid, 'dec2026 enforces phase-specific & BH/QA National Day hashtags + @noon_bahr underscore');
+  assert(decTagsAndCountryIsolationValid, 'dec2026 enforces strict country distribution (no Bahrain Women\'s Day in QA/KW/OM, strict BH vs QA vs KW/OM Phase 3 isolation + @noon_bahr)');
 
   const decSampleTxt = generateAllOutputs(rawData, { campaignId: 'dec2026', country: 'QA', phaseIx: 0, code: '' }).briefTxtEn;
   const heroCats = ['Beauty', 'Small Appliances', 'Home & Kitchen', 'Health & Nutrition', 'Baby Products', 'Cameras', 'Toys', 'Fashion'];

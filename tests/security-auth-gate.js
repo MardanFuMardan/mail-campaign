@@ -643,6 +643,13 @@ async function runSecurityAuthSuite() {
         jDecEmpty.briefTxtEn.includes('1BmwtEzWDN0R7iQZxrS6zMdHzpvDrKI1i') &&
         jDecEmpty.briefTxtAr.includes('14H5-kbYklcqPAcJ3Flu4eq3r2fAme9Zm') &&
         jDecEmpty.briefEn.includes('#noonYFS') &&
+        jDecEmpty.emailEn.includes('PROMO15') &&
+        jDecEmpty.emailEn.includes('75 QAR') &&
+        jDecEmpty.emailAr.includes('75 ريال قطري') &&
+        jDecEmpty.briefTxtEn.includes('PROMO15') &&
+        jDecEmpty.briefTxtEn.includes('75 QAR') &&
+        !jDecEmpty.emailEn.includes("Bahrain Women's Day") &&
+        !jDecEmpty.briefTxtAr.includes('يوم المرأة البحرينية') &&
         jDecEmpty.emailEn.includes('1 to 1.5 months maximum') &&
         jDecEmpty.emailAr.includes('شهر إلى شهر ونصف بحد أقصى') &&
         jDecEmpty.briefEn.includes('from the 1st to the end of the month') &&
@@ -651,10 +658,8 @@ async function runSecurityAuthSuite() {
         jDecEmpty.briefTxtAr.includes('فيديو مجاني') &&
         !jDecEmpty.emailEn.includes('Net 30') &&
         !jDecEmpty.emailEn.includes('{CODE}') &&
-        !jDecEmpty.emailEn.includes('PROMO15') &&
-        !jDecEmpty.briefTxtEn.includes('1NPPoABim03gPoQCldtpanwKG--TRtTOV') &&
-        !jDecEmpty.briefEn.includes('Campaign Promo Code'),
-        '/api/generate coerces non-ROGCC country AE on dec2026 to QA (@noon_Qar), enforces ?month=December, includes Dec Drive PDFs, updated 1-1.5m/2w/1->2->3 terms, & omits empty promo cleanly');
+        !jDecEmpty.briefTxtEn.includes('1NPPoABim03gPoQCldtpanwKG--TRtTOV'),
+        '/api/generate coerces non-ROGCC country AE on dec2026 to QA (@noon_Qar), resolves PROMO15 (75 QAR), omits Bahrain Women\'s Day, includes Dec Drive PDFs, & updated 1-1.5m/2w/1->2->3 terms');
 
       const rDecPromo = await fetch(`${srv.baseUrl}/api/generate`, {
         method: 'POST',
@@ -743,14 +748,59 @@ async function runSecurityAuthSuite() {
       assert('G',
         hubLoaded.campVal === 'dec2026' &&
         JSON.stringify(hubLoaded.decCountries) === '["QA","KW","BH","OM"]' &&
-        hubLoaded.decCodeVal === '' &&
-        hubLoaded.decOptVisible &&
+        hubLoaded.decCodeVal === 'PROMO15' &&
+        !hubLoaded.decOptVisible &&
         hubLoaded.decMarketText.includes('ROGCC') &&
         hubLoaded.docCookie === '' &&
         !hubLoaded.adminBadgeVisible &&
         hubLoaded.sessionLockVisible &&
         hubLoaded.isAdminVar === false,
-        'Team login unlocks Hub onto default dec2026 ROGCC with empty optional promo, HttpOnly cookie, hidden admin badge, and visible Session Lock button');
+        'Team login unlocks Hub onto default dec2026 ROGCC with PROMO15 default, HttpOnly cookie, hidden admin badge, and visible Session Lock button');
+
+      // Country localization & Plain Text parity inside authenticated Chrome Hub on dec2026
+      const decCountryUiCheck = await page.evaluate(() => {
+        const cSel = document.getElementById('country');
+        const pSel = document.getElementById('selectedPhase');
+        cSel.value = 'QA';
+        pSel.value = '2';
+        onCountryChange();
+        const qaPhase3Label = pSel.options[2].textContent;
+        const qaTxtArea = document.getElementById('txt-area-en') ? document.getElementById('txt-area-en').value : '';
+        const qaEmailEn = document.getElementById('out-email-en') ? document.getElementById('out-email-en').textContent : '';
+
+        cSel.value = 'BH';
+        pSel.value = '0';
+        onCountryChange();
+        const bhPhase1Label = pSel.options[0].textContent;
+        const bhTxtArea = document.getElementById('txt-area-ar') ? document.getElementById('txt-area-ar').value : '';
+
+        cSel.value = 'KW';
+        pSel.value = '2';
+        onCountryChange();
+        const kwPhase3Label = pSel.options[2].textContent;
+        const kwTxtArea = document.getElementById('txt-area-en') ? document.getElementById('txt-area-en').value : '';
+
+        // Restore QA Phase 0 before next UI check
+        cSel.value = 'QA';
+        pSel.value = '0';
+        onCountryChange();
+
+        return { qaPhase3Label, qaTxtArea, qaEmailEn, bhPhase1Label, bhTxtArea, kwPhase3Label, kwTxtArea };
+      });
+      assert('G',
+        decCountryUiCheck.qaPhase3Label.includes('Qatar National Day') &&
+        !decCountryUiCheck.qaPhase3Label.includes('Bahrain') &&
+        decCountryUiCheck.qaEmailEn.includes('75 QAR') &&
+        decCountryUiCheck.qaTxtArea.includes('Qatar National Day') &&
+        !decCountryUiCheck.qaTxtArea.includes('Bahrain National Day') &&
+        decCountryUiCheck.bhPhase1Label.includes("Women's Day") &&
+        decCountryUiCheck.bhTxtArea.includes('يوم المرأة البحرينية') &&
+        decCountryUiCheck.bhTxtArea.includes('7.5 دينار بحريني') &&
+        !decCountryUiCheck.kwPhase3Label.includes('Qatar') &&
+        !decCountryUiCheck.kwPhase3Label.includes('Bahrain') &&
+        decCountryUiCheck.kwTxtArea.includes('6 KWD') &&
+        !decCountryUiCheck.kwTxtArea.includes('Bahrain National Day'),
+        'Chrome UI dynamically localizes dec2026 Phase dropdown & Brief/PlainText outputs across QA/BH/KW with zero cross-country leak');
 
       // Territory isolation & optional promo behavior inside authenticated Chrome Hub
       const dmUiCheck = await page.evaluate(() => {
