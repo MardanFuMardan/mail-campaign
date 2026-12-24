@@ -71,6 +71,238 @@
   },
   "campaigns": [
     {
+      "id": "jan2027",
+      "market": "GCC",
+      "countries": [
+        "QA",
+        "KW",
+        "BH",
+        "OM"
+      ],
+      "brandProfile": "noon_jan2027",
+      "optionalPromo": false,
+      "startDate": "2027-01-01",
+      "endDate": "2027-01-31",
+      "expiresOn": "2027-01-31",
+      "nameEn": "noon ROGCC January Campaign 2027 — Big Camping, Mega Tech & Ramadan Ready",
+      "nameAr": "حملة نون لدول الخليج (ROGCC) — شهر يناير 2027: التخييم، مهرجان التكنولوجيا، وتجهيزات رمضان",
+      "monthEn": "January",
+      "monthAr": "يناير",
+      "promoCode": "PROMO15",
+      "sender": "Mahmoud",
+      "briefUrl": "https://drive.google.com/file/d/1uDuBzP_am3QjJN-gzPkbv3ksoe-wqKWH/view?usp=drive_link",
+      "briefUrlEn": "https://drive.google.com/file/d/17AlOSQJHdgnLQQU0rQKJoKVqbEvLgYsE/view?usp=drive_link",
+      "briefUrlAr": "https://drive.google.com/file/d/1uDuBzP_am3QjJN-gzPkbv3ksoe-wqKWH/view?usp=drive_link",
+      "guideUrl": "https://drive.google.com/file/d/1P90keB5KUI1Why8l2_FqvuzxPBJ5mAK9/view",
+      "portalUrl": "https://noon-invoice.vercel.app/",
+      "logoUrl": "https://drive.google.com/drive/folders/17Mp6al1btsHeSDRo19z6J0DLT4177JAS",
+      "hashtags": "#noon #noonDeals",
+      "countryDiscounts": {
+        "QA": {
+          "en": "<strong>Use code ({CODE})</strong> for flat 15% off your order on the noon app (up to 75 QAR / equivalent)! (Available across all categories for all users — Qatar)",
+          "ar": "<strong>استخدم كود ({CODE})</strong> للحصول على خصم ثابت 15% على طلبك من تطبيق نون (بحد أقصى 75 ريال قطري أو ما يعادله)! (متاح لكافة الأقسام ولجميع المستخدمين — قطر)",
+          "tag": "@noon_Qar (Mandatory Collab invite to @noon & @noon_uae)"
+        },
+        "KW": {
+          "en": "<strong>Use code ({CODE})</strong> for flat 15% off your order on the noon app (up to 6 KWD / equivalent)! (Available across all categories for all users — Kuwait)",
+          "ar": "<strong>استخدم كود ({CODE})</strong> للحصول على خصم ثابت 15% على طلبك من تطبيق نون (بحد أقصى 6 دينار كويتي أو ما يعادله)! (متاح لكافة الأقسام ولجميع المستخدمين — الكويت)",
+          "tag": "@noon_kuwt (Mandatory Collab invite to @noon & @noon_uae)"
+        },
+        "BH": {
+          "en": "<strong>Use code ({CODE})</strong> for flat 15% off your order on the noon app (up to 7.5 BHD / equivalent)! (Available across all categories for all users — Bahrain)",
+          "ar": "<strong>استخدم كود ({CODE})</strong> للحصول على خصم ثابت 15% على طلبك من تطبيق نون (بحد أقصى 7.5 دينار بحريني أو ما يعادله)! (متاح لكافة الأقسام ولجميع المستخدمين — البحرين)",
+          "tag": "@noon_bahr (Mandatory Collab invite to @noon & @noon_uae)"
+        },
+        "OM": {
+          "en": "<strong>Use code ({CODE})</strong> for flat 15% off your order on the noon app (up to 7.5 OMR / equivalent)! (Available across all categories for all users — Oman)",
+          "ar": "<strong>استخدم كود ({CODE})</strong> للحصول على خصم ثابت 15% على طلبك من تطبيق نون (بحد أقصى 7.5 ريال عُماني أو ما يعادله)! (متاح لكافة الأقسام ولجميع المستخدمين — عُمان)",
+          "tag": "@noon_Omn (Mandatory Collab invite to @noon & @noon_uae)"
+        }
+      },
+      "phases": [
+        {
+          "en": {
+            "title": "Back to School Refresh",
+            "date": "January 1 – 14",
+            "categories": "Stationery, Backpacks, Laptops/Tablets, School Essentials & Kids' Fashion",
+            "action": "Start with a strong 3-second hook (show noon box naturally, logo at 00:03–00:04 for 5s only) • Show the Back to School banner natively inside the noon app • Feature and demonstrate assigned Term 2 school SKUs • Direct audiences in Kuwait & Qatar to explore deals via the in-app banner",
+            "msg": "Term 2 school prep, Desk & backpack refresh, Student tech & stationery haul"
+          },
+          "ar": {
+            "title": "العودة للمدارس (Back to School Refresh)",
+            "date": "1 – 14 يناير",
+            "categories": "القرطاسية، الحقائب المدرسية، اللابتوبات والتابلت، أزياء الأطفال ومستلزمات الفصل الدراسي الثاني",
+            "action": "البدء بخطّاف (Hook) قوي في أول 3 ثوانٍ (ظهور كرتونة نون بعفوية، واللوجو عند 00:03–00:04 لمدة 5 ثوانٍ فقط) • تسجيل شاشة مباشر لبنر Back to School داخل تطبيق نون • استعراض وتجربة المنتجات المحددة (SKUs) لتجهيزات الفصل الدراسي الثاني • توجيه الجمهور في الكويت وقطر لاستكشاف العروض عبر البانر",
+            "msg": "تجهيزات الفصل الدراسي الثاني، تجديد الحقائب والقرطاسية، لابتوبات وأدوات الدراسة"
+          },
+          "countryOverrides": {
+            "QA": {
+              "en": {
+                "title": "Back to School Refresh (Qatar)",
+                "date": "January 1 – 14",
+                "categories": "Stationery, Backpacks, Laptops/Tablets, School Essentials & Kids' Fashion",
+                "action": "Start with a strong 3-second hook (show noon box naturally, logo at 00:03–00:04 for 5s only) • Show the Back to School banner natively inside the noon app • Feature and demonstrate assigned Term 2 school SKUs • Direct audiences in Qatar to explore Back to School deals via the in-app banner",
+                "msg": "Term 2 school prep in Qatar, Desk & backpack refresh, Student tech & stationery haul"
+              },
+              "ar": {
+                "title": "العودة للمدارس — قطر (Back to School Refresh)",
+                "date": "1 – 14 يناير",
+                "categories": "القرطاسية، الحقائب المدرسية، اللابتوبات والتابلت، أزياء الأطفال ومستلزمات الفصل الدراسي الثاني في قطر",
+                "action": "البدء بخطّاف (Hook) قوي في أول 3 ثوانٍ (ظهور كرتونة نون بعفوية، واللوجو عند 00:03–00:04 لمدة 5 ثوانٍ فقط) • تسجيل شاشة مباشر لبنر Back to School داخل تطبيق نون • استعراض وتجربة المنتجات المحددة (SKUs) لتجهيزات الفصل الدراسي الثاني • توجيه الجمهور في قطر لاستكشاف عروض العودة للمدارس عبر البانر",
+                "msg": "تجهيزات الفصل الدراسي الثاني في قطر، تجديد الحقائب والقرطاسية، لابتوبات وأدوات الدراسة"
+              }
+            },
+            "KW": {
+              "en": {
+                "title": "Back to School Refresh (Kuwait)",
+                "date": "January 1 – 14",
+                "categories": "Stationery, Backpacks, Laptops/Tablets, School Essentials & Kids' Fashion",
+                "action": "Start with a strong 3-second hook (show noon box naturally, logo at 00:03–00:04 for 5s only) • Show the Back to School banner natively inside the noon app • Feature and demonstrate assigned Term 2 school SKUs • Direct audiences in Kuwait to explore Back to School deals via the in-app banner",
+                "msg": "Term 2 school prep in Kuwait, Desk & backpack refresh, Student tech & stationery haul"
+              },
+              "ar": {
+                "title": "العودة للمدارس — الكويت (Back to School Refresh)",
+                "date": "1 – 14 يناير",
+                "categories": "القرطاسية، الحقائب المدرسية، اللابتوبات والتابلت، أزياء الأطفال ومستلزمات الفصل الدراسي الثاني في الكويت",
+                "action": "البدء بخطّاف (Hook) قوي في أول 3 ثوانٍ (ظهور كرتونة نون بعفوية، واللوجو عند 00:03–00:04 لمدة 5 ثوانٍ فقط) • تسجيل شاشة مباشر لبنر Back to School داخل تطبيق نون • استعراض وتجربة المنتجات المحددة (SKUs) لتجهيزات الفصل الدراسي الثاني • توجيه الجمهور في الكويت لاستكشاف عروض العودة للمدارس عبر البانر",
+                "msg": "تجهيزات الفصل الدراسي الثاني في الكويت، تجديد الحقائب والقرطاسية، لابتوبات وأدوات الدراسة"
+              }
+            },
+            "BH": {
+              "en": {
+                "title": "Back to School Refresh (Bahrain)",
+                "date": "January 28 – 31",
+                "categories": "Backpacks, Stationery, Laptops/Tablets, Kids' Fashion & School Essentials",
+                "action": "Start with a strong 3-second hook (show noon box naturally, logo at 00:03–00:04 for 5s only) • Show the Back to School banner natively inside the noon app • Feature and demonstrate assigned school SKUs • Direct audiences in Bahrain to explore Back to School deals via the in-app banner",
+                "msg": "Back to school prep in Bahrain, Backpack & stationery essentials, Student tech picks"
+              },
+              "ar": {
+                "title": "العودة للمدارس — البحرين (Back to School Refresh)",
+                "date": "28 – 31 يناير",
+                "categories": "الحقائب المدرسية، القرطاسية، اللابتوبات والتابلت، أزياء الأطفال ومستلزمات الطلاب في البحرين",
+                "action": "البدء بخطّاف (Hook) قوي في أول 3 ثوانٍ (ظهور كرتونة نون بعفوية، واللوجو عند 00:03–00:04 لمدة 5 ثوانٍ فقط) • تسجيل شاشة مباشر لبنر Back to School داخل تطبيق نون • استعراض وتجربة المنتجات المحددة (SKUs) • توجيه الجمهور في البحرين لاستكشاف عروض العودة للمدارس عبر البانر",
+                "msg": "تجهيزات العودة للمدارس في البحرين، الحقائب والقرطاسية، أجهزة الطلاب"
+              }
+            },
+            "OM": {
+              "en": {
+                "title": "Back to School Refresh (Oman)",
+                "date": "January 28 – 31",
+                "categories": "Backpacks, Stationery, Laptops/Tablets, Kids' Fashion & School Essentials",
+                "action": "Start with a strong 3-second hook (show noon box naturally, logo at 00:03–00:04 for 5s only) • Show the Back to School banner natively inside the noon app • Feature and demonstrate assigned school SKUs • Direct audiences in Oman to explore Back to School deals via the in-app banner",
+                "msg": "Back to school prep in Oman, Backpack & stationery essentials, Student tech picks"
+              },
+              "ar": {
+                "title": "العودة للمدارس — عُمان (Back to School Refresh)",
+                "date": "28 – 31 يناير",
+                "categories": "الحقائب المدرسية، القرطاسية، اللابتوبات والتابلت، أزياء الأطفال ومستلزمات الطلاب في عُمان",
+                "action": "البدء بخطّاف (Hook) قوي في أول 3 ثوانٍ (ظهور كرتونة نون بعفوية، واللوجو عند 00:03–00:04 لمدة 5 ثوانٍ فقط) • تسجيل شاشة مباشر لبنر Back to School داخل تطبيق نون • استعراض وتجربة المنتجات المحددة (SKUs) • توجيه الجمهور في عُمان لاستكشاف عروض العودة للمدارس عبر البانر",
+                "msg": "تجهيزات العودة للمدارس في عُمان، الحقائب والقرطاسية، أجهزة الطلاب"
+              }
+            }
+          },
+          "promoCode": "PROMO15",
+          "secondaryCode": null,
+          "hashtags": "#noon #noonDeals #BackToSchool #SchoolEssentials"
+        },
+        {
+          "en": {
+            "title": "Grand Lifestyle Sale*",
+            "date": "January 8 – 11",
+            "categories": "Home Reset & Organization, Fashion, Footwear, Beauty, Fitness & Daily Essentials",
+            "action": "Start with a strong 3-second hook (show noon box naturally, logo at 00:03–00:04 for 5s only) • Show the Grand Lifestyle Sale banner natively inside the noon app • Share an authentic home reset or daily lifestyle routine featuring assigned noon SKUs • Direct users to browse Grand Lifestyle deals via the in-app banner",
+            "msg": "Home reset & organization, Everyday fashion & footwear, Beauty & wellness upgrades"
+          },
+          "ar": {
+            "title": "تخفيضات اللايف ستايل الكبرى (Grand Lifestyle Sale*)",
+            "date": "8 – 11 يناير",
+            "categories": "تجديد وتنظيم البيت، الأزياء، الأحذية، الجمال، اللياقة والأساسيات اليومية",
+            "action": "البدء بخطّاف (Hook) قوي في أول 3 ثوانٍ (ظهور كرتونة نون بعفوية، واللوجو عند 00:03–00:04 لمدة 5 ثوانٍ فقط) • تسجيل شاشة مباشر لبنر Grand Lifestyle Sale داخل تطبيق نون • استعراض روتين ترتيب المنزل أو اختياراتك اليومية من noon مع الـ SKUs المحددة • توجيه المستخدمين لتصفح العروض عبر البانر",
+            "msg": "تجديد وتنظيم المنزل، إطلالات الأزياء والأحذية اليومية، مستلزمات الجمال واللياقة"
+          },
+          "promoCode": "PROMO15",
+          "secondaryCode": null,
+          "hashtags": "#noon #noonDeals #GrandLifestyleSale #OnlineShopping"
+        },
+        {
+          "en": {
+            "title": "Pre-Ramadan Page",
+            "date": "January 8 – 31",
+            "categories": "Early Ramadan Prep — Kitchenware, Hosting Sets, Lanterns, Ramadan Decor, Bukhoor & Fragrances",
+            "action": "Start with a strong 3-second hook (show noon box naturally, logo at 00:03–00:04 for 5s only) • Show the Pre-Ramadan banner natively inside the noon app • Feature early Ramadan hosting, kitchenware, decor & fragrance SKUs leading seamlessly into Ramadan Ready Sale • Direct audiences to start preparing early via the in-app banner",
+            "msg": "Early Ramadan home & kitchen prep, Hosting trays & lanterns, Bukhoor & gifting sets"
+          },
+          "ar": {
+            "title": "التحضير المبكر لرمضان (Pre-Ramadan Page)",
+            "date": "8 – 31 يناير",
+            "categories": "التحضير المبكر لرمضان — تجهيزات المطبخ، أطقم الضيافة، الفوانيس، الديكور الرمضاني، البخور والعطور",
+            "action": "البدء بخطّاف (Hook) قوي في أول 3 ثوانٍ (ظهور كرتونة نون بعفوية، واللوجو عند 00:03–00:04 لمدة 5 ثوانٍ فقط) • تسجيل شاشة مباشر لبنر Pre-Ramadan داخل تطبيق نون • استعراض تجهيزات المطبخ وأطقم الضيافة والديكور والعطور المحددة (SKUs) كمدخل طبيعي لـ Ramadan Ready Sale • توجيه الجمهور للتجهيز المبكر عبر البانر",
+            "msg": "التحضير المبكر للمطبخ والبيت الرمضاني، صواني الضيافة والفوانيس، البخور ومجموعات العطور"
+          },
+          "promoCode": "PROMO15",
+          "secondaryCode": null,
+          "hashtags": "#noon #noonDeals #PreRamadan #RamadanEssentials"
+        },
+        {
+          "en": {
+            "title": "Big Camping Sale* [Primary Hero Event]",
+            "date": "January 15 – 21",
+            "categories": "Winter Desert Camping & Kashta — Tents, BBQ Gear, Outdoor Coffee, Lighting, Portable Power & Winter Apparel",
+            "action": "Start with a strong 3-second hook (show noon box naturally, logo at 00:03–00:04 for 5s only) • Show the Big Camping Sale banner natively inside the noon app • Film engaging outdoor demos, desert packing checklists, or Kashta coffee setups using assigned SKUs • Direct audiences to explore January's main flagship camping deals via the in-app banner",
+            "msg": "Desert camping packing reel, Kashta coffee & BBQ setup, Winter outdoor gear haul"
+          },
+          "ar": {
+            "title": "موسم التخييم الكبير (Big Camping Sale*) [الحملة الرئيسية]",
+            "date": "15 – 21 يناير",
+            "categories": "الحدث الرئيسي في يناير — الخيام، الشواء، أدوات القهوة الخارجية، الإضاءة، الباور بانك والملابس الشتوية",
+            "action": "البدء بخطّاف (Hook) قوي في أول 3 ثوانٍ (ظهور كرتونة نون بعفوية، واللوجو عند 00:03–00:04 لمدة 5 ثوانٍ فقط) • تسجيل شاشة مباشر لبنر Big Camping Sale داخل تطبيق نون • تصوير تجربة واقعية لتجهيز الكشتة أو القهوة الخارجية أو الشواء باستخدام المنتجات المحددة (SKUs) • توجيه الجمهور لأقوى عروض التخييم في يناير عبر البانر",
+            "msg": "تجهيز حقيبة الكشتة والتخييم، ركن القهوة والشواء الخارجي، جولة معدات الشتاء والرحلات"
+          },
+          "promoCode": "PROMO15",
+          "secondaryCode": null,
+          "hashtags": "#noon #noonDeals #BigCampingSale #CampingEssentials"
+        },
+        {
+          "en": {
+            "title": "Mega Tech Festival*",
+            "date": "January 15 – 18",
+            "categories": "Electronics, Laptops, TVs, Home Appliances, Gaming & Smart Gadgets",
+            "action": "Start with a strong 3-second hook (show noon box naturally, logo at 00:03–00:04 for 5s only) • Show the Mega Tech Festival banner natively inside the noon app • Deliver crisp unboxings, quick spec breakdowns, or real-life tech demos of assigned hero SKUs • Direct tech shoppers to explore deals via the in-app banner",
+            "msg": "Hero gadget unboxings & quick reviews, Gaming & laptop upgrades, Smart home picks"
+          },
+          "ar": {
+            "title": "مهرجان التكنولوجيا الكبرى (Mega Tech Festival*)",
+            "date": "15 – 18 يناير",
+            "categories": "الإلكترونيات، اللابتوبات، التلفزيونات، الأجهزة المنزلية، الجيمنج والأجهزة الذكية",
+            "action": "البدء بخطّاف (Hook) قوي في أول 3 ثوانٍ (ظهور كرتونة نون بعفوية، واللوجو عند 00:03–00:04 لمدة 5 ثوانٍ فقط) • تسجيل شاشة مباشر لبنر Mega Tech Festival داخل تطبيق نون • تقديم فتح صندوق (Unboxing) أو مراجعة سريعة لأهم مواصفات أجهزة الهيرو (SKUs) • توجيه عشاق التقنية لاستكشاف العروض عبر البانر",
+            "msg": "فتح صندوق ومراجعات سريعة للأجهزة، ترقيات اللابتوب والجيمنج، حلول المنزل الذكي"
+          },
+          "promoCode": "PROMO15",
+          "secondaryCode": null,
+          "hashtags": "#noon #noonDeals #MegaTechFestival #TechDeals"
+        },
+        {
+          "en": {
+            "title": "Ramadan Ready Sale",
+            "date": "January 22 – 31",
+            "categories": "Small Kitchen Appliances (Air Fryers, Coffee Makers), Dining/Hosting Tableware, Ramadan Fashion, Fragrances & Gift Sets",
+            "action": "Start with a strong 3-second hook (show noon box naturally, logo at 00:03–00:04 for 5s only) • Show the Ramadan Ready Sale banner natively inside the noon app • Showcase assigned kitchen appliances, hosting tableware, Ramadan attire & gift sets • Inspire early shoppers ahead of the holy month via the in-app banner",
+            "msg": "Ramadan kitchen upgrades (air fryers & espresso), Hosting tableware, Early festive fashion & fragrances"
+          },
+          "ar": {
+            "title": "عروض الجاهزية لرمضان (Ramadan Ready Sale)",
+            "date": "22 – 31 يناير",
+            "categories": "أجهزة المطبخ الصغيرة (قلايات، قهوة)، أطقم المائدة والضيافة، الأزياء الرمضانية، العطور ومجموعات الهدايا",
+            "action": "البدء بخطّاف (Hook) قوي في أول 3 ثوانٍ (ظهور كرتونة نون بعفوية، واللوجو عند 00:03–00:04 لمدة 5 ثوانٍ فقط) • تسجيل شاشة مباشر لبنر Ramadan Ready Sale داخل تطبيق نون • استعراض الأجهزة الصغيرة وأطقم المائدة والأزياء الرمضانية والعطور المحددة (SKUs) • تحفيز الجمهور على التجهيز المبكر بأفضل العروض عبر البانر",
+            "msg": "ترقيات المطبخ الرمضاني (القلايات والقهوة)، أطقم السفرة والضيافة، إطلالات رمضان والعطور"
+          },
+          "promoCode": "PROMO15",
+          "secondaryCode": null,
+          "hashtags": "#noon #noonDeals #RamadanReadySale #RamadanShopping"
+        }
+      ]
+    },
+    {
       "id": "dec2026",
       "market": "GCC",
       "countries": [

@@ -485,7 +485,7 @@ function runVmLogicVerification() {
   console.log('\n🔍 Testing dec2026 ROGCC December Campaign rules, PROMO15 tiers, country localization & client-server parity...');
   const decCamp = seeds.find(c => c.id === 'dec2026');
   assert(Boolean(decCamp), 'Campaign dec2026 exists in seed data');
-  assert(seeds[0] && seeds[0].id === 'dec2026', 'dec2026 is first (default active) campaign in seed data');
+  assert(seeds[0] && seeds[0].id === 'jan2027', 'jan2027 is first (default active) campaign in seed data');
   assert(
     decCamp &&
     decCamp.market === 'GCC' &&
@@ -710,13 +710,13 @@ function runVmLogicVerification() {
   console.log('\n▶️ Checking Updated Payment (1–1.5 Months), Monthly Window (1st–End + 2w) & 1→2→3 KPI Escalation...');
   const futureGenericCamp = {
     ...decCamp,
-    id: 'jan2027',
-    nameEn: 'January 2027 Super Campaign',
-    nameAr: 'حملة يناير 2027 الكبرى',
-    monthEn: 'January',
+    id: 'feb2027',
+    nameEn: 'February 2027 Super Campaign',
+    nameAr: 'حملة فبراير 2027 الكبرى',
+    monthEn: 'February',
     brandProfile: undefined,
     optionalPromo: false,
-    promoCode: 'JAN27'
+    promoCode: 'FEB27'
   };
   const dataWithFuture = {
     ...rawData,
@@ -727,13 +727,13 @@ function runVmLogicVerification() {
   const fInput = {
     name: 'Salma Future',
     country: 'QA',
-    code: 'JAN27',
+    code: 'FEB27',
     phaseIx: 0,
     platform: 'Instagram Reels',
     subDay: '5',
-    subMonth: '01',
+    subMonth: '02',
     liveDay: '8',
-    liveMonth: '01',
+    liveMonth: '02',
     fee: '2500',
     kpi: '200K',
     sender: 'Mahmoud'
@@ -744,14 +744,14 @@ function runVmLogicVerification() {
   const fcBriefAr = context.buildBrief(futureGenericCamp, fInput, fPhase0, fDis0, 'ar', rawData.static);
   const fcTxtEn = context.buildBriefText(futureGenericCamp, fInput, fPhase0, fDis0, 'en', rawData.static);
   const fcTxtAr = context.buildBriefText(futureGenericCamp, fInput, fPhase0, fDis0, 'ar', rawData.static);
-  const fsOut = generateAllOutputs(dataWithFuture, { campaignId: 'jan2027', ...fInput });
+  const fsOut = generateAllOutputs(dataWithFuture, { campaignId: 'feb2027', ...fInput });
 
   assert(
     fsOut &&
     fsOut.emailEn === fcEmailEn && fsOut.emailAr === fcEmailAr &&
     fsOut.briefEn === fcBriefEn && fsOut.briefAr === fcBriefAr &&
     fsOut.briefTxtEn === fcTxtEn && fsOut.briefTxtAr === fcTxtAr,
-    'Future generic campaign (jan2027) matches client-server 100% byte-for-byte across all 6 panes'
+    'Future generic campaign (feb2027) matches client-server 100% byte-for-byte across all 6 panes'
   );
 
   function verifyUpdatedTermsAllPanes(out, label) {
@@ -795,7 +795,117 @@ function runVmLogicVerification() {
   verifyUpdatedTermsAllPanes(generateAllOutputs(rawData, { campaignId: 'dec2026', country: 'QA', phaseIx: 0, code: '', kpi: '50%+', fee: '2000', name: 'Dec Test' }), 'dec2026');
   verifyUpdatedTermsAllPanes(generateAllOutputs(rawData, { campaignId: 'dubaiMall2026', country: 'AE', phaseIx: 0, code: '', kpi: '50%+', fee: '2000', name: 'DM Test' }), 'dubaiMall2026');
   verifyUpdatedTermsAllPanes(generateAllOutputs(rawData, { campaignId: 'cutebee2026', country: 'AE', phaseIx: 0, code: 'CUTEBEE30', kpi: '50%+', fee: '2000', name: 'CB Test' }), 'cutebee2026');
-  verifyUpdatedTermsAllPanes(fsOut, 'jan2027 (future generic)');
+  verifyUpdatedTermsAllPanes(fsOut, 'feb2027 (future generic)');
+
+  // =========================================================================
+  // 9. Verify jan2027 (ROGCC January 2027 — PROMO15, Auto-Expiry, Zero Haq Al Laila, 24-combo parity)
+  // =========================================================================
+  console.log('\n🔍 Testing jan2027 ROGCC January Campaign, PROMO15, Auto-Expiry & 24 Phase×Country Parity...');
+  const janCamp = seeds.find(c => c.id === 'jan2027');
+  assert(
+    janCamp &&
+    janCamp.market === 'GCC' &&
+    JSON.stringify(janCamp.countries) === '["QA","KW","BH","OM"]' &&
+    janCamp.brandProfile === 'noon_jan2027' &&
+    janCamp.optionalPromo === false &&
+    janCamp.promoCode === 'PROMO15' &&
+    janCamp.expiresOn === '2027-01-31' &&
+    Array.isArray(janCamp.phases) &&
+    janCamp.phases.length === 6,
+    'jan2027 is scoped to ROGCC [QA,KW,BH,OM] with promoCode=PROMO15, expiresOn=2027-01-31, brandProfile=noon_jan2027, and 6 phases'
+  );
+
+  // Auto-expiry date boundary tests (GCC UTC+3)
+  assert(context.isCampaignExpired(janCamp, new Date('2026-12-24T12:00:00Z')) === false, 'jan2027 is ACTIVE on 2026-12-24');
+  assert(context.isCampaignExpired(janCamp, new Date('2027-01-30T20:59:00Z')) === false, 'jan2027 is still ACTIVE at 2027-01-30 23:59 GCC');
+  assert(context.isCampaignExpired(janCamp, new Date('2027-01-30T21:01:00Z')) === true, 'jan2027 auto-expires at 2027-01-31 00:01 GCC');
+  assert(context.isCampaignExpired(janCamp, new Date('2027-02-01T10:00:00Z')) === true, 'jan2027 remains EXPIRED on 2027-02-01');
+  assert(context.pickDefaultCampaign(seeds, new Date('2026-12-24T12:00:00Z')).id === 'jan2027', 'pickDefaultCampaign selects jan2027 while active');
+  assert(context.pickDefaultCampaign(seeds, new Date('2027-01-31T10:00:00Z')).id !== 'jan2027', 'pickDefaultCampaign skips jan2027 starting 2027-01-31');
+
+  let janParityAll = true;
+  let janCleanAll = true;
+  for (let pIx = 0; pIx < 6; pIx++) {
+    for (const cCode of ['QA', 'KW', 'BH', 'OM']) {
+      const janIn = {
+        name: 'Tariq ROGCC',
+        country: cCode,
+        code: 'PROMO15',
+        phaseIx: pIx,
+        platform: 'Instagram Reels',
+        subDay: '12',
+        subMonth: '01',
+        liveDay: '16',
+        liveMonth: '01',
+        fee: '2800',
+        kpi: '50%+',
+        sender: 'Mahmoud'
+      };
+      const ph = janCamp.phases[pIx];
+      const dObj = (ph.countryDiscounts && ph.countryDiscounts[cCode]) || janCamp.countryDiscounts[cCode] || {};
+      const eEn = context.buildEmail(janCamp, janIn, ph, dObj, 'en', rawData.static);
+      const eAr = context.buildEmail(janCamp, janIn, ph, dObj, 'ar', rawData.static);
+      const bEn = context.buildBrief(janCamp, janIn, ph, dObj, 'en', rawData.static);
+      const bAr = context.buildBrief(janCamp, janIn, ph, dObj, 'ar', rawData.static);
+      const tEn = context.buildBriefText(janCamp, janIn, ph, dObj, 'en', rawData.static);
+      const tAr = context.buildBriefText(janCamp, janIn, ph, dObj, 'ar', rawData.static);
+      const srvJan = generateAllOutputs(rawData, { campaignId: 'jan2027', ...janIn, code: '' });
+      if (!srvJan || srvJan.emailEn !== eEn || srvJan.emailAr !== eAr || srvJan.briefEn !== bEn || srvJan.briefAr !== bAr || srvJan.briefTxtEn !== tEn || srvJan.briefTxtAr !== tAr) {
+        janParityAll = false;
+      }
+      const allJan = [eEn, eAr, bEn, bAr, tEn, tAr].join('\n');
+      const hasBan = (
+        /Haq Al Laila|حق الليلة|Sha'ban|شعبان|Net 30|December|ديسمبر|\{CODE\}|1NPPoABim03gPoQCldtpanwKG--TRtTOV|14H5-kbYklcqPAcJ3Flu4eq3r2fAme9Zm|undefined|\[object/i.test(allJan)
+      );
+      const hasReq = (
+        allJan.includes(expectedTags[cCode]) &&
+        allJan.includes('PROMO15') &&
+        allJan.includes(expectedCapsEn[cCode]) &&
+        allJan.includes('1uDuBzP_am3QjJN-gzPkbv3ksoe-wqKWH') &&
+        allJan.includes('17AlOSQJHdgnLQQU0rQKJoKVqbEvLgYsE') &&
+        allJan.includes('?month=January') &&
+        allJan.includes('00:03') &&
+        allJan.includes('RAW') &&
+        allJan.includes('1 to 1.5 months maximum') &&
+        allJan.includes('شهر إلى شهر ونصف بحد أقصى') &&
+        allJan.includes('2 weeks') &&
+        allJan.includes('free video') &&
+        allJan.includes('فيديو مجاني')
+      );
+      if (hasBan || !hasReq) janCleanAll = false;
+    }
+  }
+  assert(janParityAll, 'jan2027 all 24 phase x country combinations (144 panes) match server generator-core.js 100% byte-for-byte');
+  assert(janCleanAll, 'jan2027 enforces PROMO15 + caps, Drive PDF links, ?month=January, updated terms, & ZERO Haq Al Laila/Net 30/December');
+
+  // Strict Back to School market isolation (while allowing the 4-column ROGCC PROMO15 cap reference table)
+  const btsQA = generateAllOutputs(rawData, { campaignId: 'jan2027', country: 'QA', phaseIx: 0, code: '', name: 'Test QA' });
+  const btsBH = generateAllOutputs(rawData, { campaignId: 'jan2027', country: 'BH', phaseIx: 0, code: '', name: 'Test BH' });
+  assert(
+    btsQA.briefEn.includes('January 1 – 14') &&
+    btsQA.briefEn.includes('Back to School Refresh (Qatar)') &&
+    !btsQA.briefEn.includes('January 28 – 31') &&
+    !btsQA.briefEn.includes('Back to School Refresh (Bahrain)') &&
+    !btsQA.briefEn.includes('BH &amp; OM') &&
+    !btsQA.briefEn.includes('@noon_bahr') &&
+    !btsQA.briefTxtEn.includes('January 28 – 31') &&
+    btsBH.briefEn.includes('January 28 – 31') &&
+    btsBH.briefEn.includes('Back to School Refresh (Bahrain)') &&
+    !btsBH.briefEn.includes('January 1 – 14') &&
+    !btsBH.briefEn.includes('Back to School Refresh (Kuwait)') &&
+    !btsBH.briefEn.includes('KW &amp; QA') &&
+    !btsBH.briefEn.includes('@noon_kuwt') &&
+    !btsBH.briefTxtEn.includes('January 1 – 14'),
+    'jan2027 Back to School strictly isolates QA/KW (Jan 1–14) from BH/OM (Jan 28–31)'
+  );
+
+  // Manual code override JAN27 on jan2027
+  const janOv = generateAllOutputs(rawData, { campaignId: 'jan2027', country: 'OM', phaseIx: 3, code: 'JAN27', name: 'Nadia OM' });
+  assert(
+    [janOv.emailEn, janOv.emailAr, janOv.briefEn, janOv.briefAr, janOv.briefTxtEn, janOv.briefTxtAr].every(x => x.includes('JAN27') && x.includes('#BigCampingSale')),
+    'jan2027 custom promo override JAN27 propagates across all 6 panes on Big Camping Sale'
+  );
+  verifyUpdatedTermsAllPanes(janOv, 'jan2027');
 
   // Legacy archived campaign (nov2026) remains unchanged
   const novKeep = generateAllOutputs(rawData, { campaignId: 'nov2026', country: 'QA', phaseIx: 0, code: 'QAT2', kpi: '50%+', fee: '2000', name: 'Nov Keep' });

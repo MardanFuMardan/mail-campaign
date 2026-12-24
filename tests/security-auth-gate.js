@@ -89,7 +89,7 @@ async function runSecurityAuthSuite() {
   assert('A', rootGateHtml === privateGateHtml, 'Root index.html matches api/_private/login.html cleanly');
 
   const forbiddenInPublicGate = [
-    'noon@admin#2026', 'PROMO15', '1111SALE', 'YFS2026', 'dec2026', 'nov2026', 'oct2026', 'sep2026',
+    'noon@admin#2026', 'PROMO15', '1111SALE', 'YFS2026', 'jan2027', 'noon_jan2027', '#BigCampingSale', 'dec2026', 'nov2026', 'oct2026', 'sep2026',
     'dubaiMall2026', 'thedubaimall', 'Dubai Mall Online', '#noonAnniversary', 'noon_dec',
     'drive.google.com', 'noon-invoice.vercel.app', 'STORE_KEY', 'ADMIN_PIN_KEY',
     'fillCampaignSelect', 'buildEmail', 'buildBrief'
@@ -226,6 +226,9 @@ async function runSecurityAuthSuite() {
     });
     assert('C', rUnauthGen.status === 401, `Unauthenticated POST /api/generate blocked (401, got ${rUnauthGen.status})`);
 
+    const rUnauthThree = await fetch(`${srv.baseUrl}/api/three`);
+    assert('C', rUnauthThree.status === 401, `Unauthenticated GET /api/three blocked (401, got ${rUnauthThree.status})`);
+
     const rUnauthSave = await fetch(`${srv.baseUrl}/api/save`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -303,6 +306,11 @@ async function runSecurityAuthSuite() {
     const jTeamContent = await rTeamContent.json();
     assert('D', rTeamContent.status === 200 && jTeamContent.success && jTeamContent.isAdmin === false && jTeamContent.data && jTeamContent.data.campaigns.length >= 5,
       'Team user can fetch /api/content with isAdmin=false');
+
+    const rAuthThree = await fetch(`${srv.baseUrl}/api/three`, { headers: { Cookie: formatCookieHeader(teamJar) } });
+    const tAuthThree = await rAuthThree.text();
+    assert('D', rAuthThree.status === 200 && tAuthThree.length > 400000 && tAuthThree.includes('THREE'),
+      `Authenticated GET /api/three serves Three.js bundle (${tAuthThree.length} bytes)`);
 
     // 4. Site password CANNOT unlock Admin Login
     const rSiteAtAdmin = await fetch(`${srv.baseUrl}/api/auth`, {
@@ -661,6 +669,33 @@ async function runSecurityAuthSuite() {
         !jDecEmpty.briefTxtEn.includes('1NPPoABim03gPoQCldtpanwKG--TRtTOV'),
         '/api/generate coerces non-ROGCC country AE on dec2026 to QA (@noon_Qar), resolves PROMO15 (75 QAR), omits Bahrain Women\'s Day, includes Dec Drive PDFs, & updated 1-1.5m/2w/1->2->3 terms');
 
+      const rJanQA = await fetch(`${srv.baseUrl}/api/generate`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Cookie: formatCookieHeader(teamJar) },
+        body: JSON.stringify({ campaignId: 'jan2027', country: 'QA', phaseIx: 0, code: '', name: 'Amina Jan', platform: 'Instagram Reels', subDay: '3', subMonth: '01', liveDay: '6', liveMonth: '01', fee: '2500', kpi: '50%+', sender: 'Mahmoud' })
+      });
+      const jJanQA = await rJanQA.json();
+      const rJanBH = await fetch(`${srv.baseUrl}/api/generate`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Cookie: formatCookieHeader(teamJar) },
+        body: JSON.stringify({ campaignId: 'jan2027', country: 'BH', phaseIx: 0, code: '', name: 'Fatima BH', platform: 'TikTok', subDay: '25', subMonth: '01', liveDay: '28', liveMonth: '01', fee: '2800', kpi: '50%+', sender: 'Mahmoud' })
+      });
+      const jJanBH = await rJanBH.json();
+      const rJanCamp = await fetch(`${srv.baseUrl}/api/generate`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Cookie: formatCookieHeader(teamJar) },
+        body: JSON.stringify({ campaignId: 'jan2027', country: 'QA', phaseIx: 3, code: '', name: 'Omar Camp', platform: 'Instagram Reels', subDay: '12', subMonth: '01', liveDay: '16', liveMonth: '01', fee: '3200', kpi: '50%+', sender: 'Mahmoud' })
+      });
+      const jJanCamp = await rJanCamp.json();
+      assert('F',
+        rJanQA.status === 200 && jJanQA.emailEn.includes('PROMO15') && jJanQA.emailEn.includes('75 QAR') &&
+        jJanQA.emailEn.includes('1uDuBzP_am3QjJN-gzPkbv3ksoe-wqKWH') && jJanQA.emailEn.includes('17AlOSQJHdgnLQQU0rQKJoKVqbEvLgYsE') &&
+        jJanQA.emailEn.includes('?month=January') && jJanQA.briefEn.includes('January 1 – 14') && !jJanQA.briefEn.includes('January 28 – 31') &&
+        !jJanQA.briefEn.includes('Haq Al Laila') && !jJanQA.briefAr.includes('حق الليلة') &&
+        rJanBH.status === 200 && jJanBH.briefEn.includes('January 28 – 31') && !jJanBH.briefEn.includes('January 1 – 14') &&
+        rJanCamp.status === 200 && jJanCamp.briefEn.includes('#BigCampingSale'),
+        '/api/generate verifies jan2027 PROMO15, Drive PDFs, ?month=January, Back-to-School isolation, Big Camping Sale & zero Haq Al Laila');
+
       const rDecPromo = await fetch(`${srv.baseUrl}/api/generate`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Cookie: formatCookieHeader(teamJar) },
@@ -746,7 +781,7 @@ async function runSecurityAuthSuite() {
         isAdminVar: typeof isAdmin !== 'undefined' ? isAdmin : null
       }));
       assert('G',
-        hubLoaded.campVal === 'dec2026' &&
+        hubLoaded.campVal === 'jan2027' &&
         JSON.stringify(hubLoaded.decCountries) === '["QA","KW","BH","OM"]' &&
         hubLoaded.decCodeVal === 'PROMO15' &&
         !hubLoaded.decOptVisible &&
@@ -755,7 +790,24 @@ async function runSecurityAuthSuite() {
         !hubLoaded.adminBadgeVisible &&
         hubLoaded.sessionLockVisible &&
         hubLoaded.isAdminVar === false,
-        'Team login unlocks Hub onto default dec2026 ROGCC with PROMO15 default, HttpOnly cookie, hidden admin badge, and visible Session Lock button');
+        'Team login unlocks Hub onto default jan2027 ROGCC with PROMO15 default, HttpOnly cookie, hidden admin badge, and visible Session Lock button');
+
+      // Verify jan2027 Back to School UI isolation before switching to dec2026 check
+      const janUiCheck = await page.evaluate(() => {
+        const cSel = document.getElementById('country');
+        const pSel = document.getElementById('selectedPhase');
+        cSel.value = 'QA'; pSel.value = '0'; onCountryChange();
+        const qaLabel = pSel.options[0].textContent;
+        cSel.value = 'BH'; pSel.value = '0'; onCountryChange();
+        const bhLabel = pSel.options[0].textContent;
+        // Switch to dec2026 for legacy check
+        document.getElementById('campaignId').value = 'dec2026';
+        onCampaignChange();
+        return { qaLabel, bhLabel };
+      });
+      assert('G',
+        janUiCheck.qaLabel.includes('January 1 – 14') && janUiCheck.bhLabel.includes('January 28 – 31'),
+        'Chrome UI dynamically isolates jan2027 Back to School (QA Jan 1–14 vs BH Jan 28–31)');
 
       // Country localization & Plain Text parity inside authenticated Chrome Hub on dec2026
       const decCountryUiCheck = await page.evaluate(() => {

@@ -119,7 +119,7 @@ async function runTestSuite() {
     }
 
     const initialCampaign = await page.evaluate(() => document.getElementById('campaignId') ? document.getElementById('campaignId').value : null);
-    assert(1, initialCampaign === 'dec2026', `Default initial campaign is "dec2026" (got: "${initialCampaign}")`);
+    assert(1, initialCampaign === 'jan2027', `Default initial campaign is "jan2027" (got: "${initialCampaign}")`);
     console.log('');
   }
 
