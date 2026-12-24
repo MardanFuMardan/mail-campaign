@@ -817,6 +817,30 @@ async function runSecurityAuthSuite() {
         janUiCheck.qaLabel.includes('January 1 – 14') && janUiCheck.bhLabel.includes('January 28 – 31'),
         'Chrome UI dynamically isolates jan2027 Back to School (QA Jan 1–14 vs BH Jan 28–31)');
 
+      // Mandatory infName & fee validation guard inside authenticated Chrome Hub
+      const reqGuardCheck = await page.evaluate(() => {
+        const nameEl = document.getElementById('infName');
+        const feeEl = document.getElementById('fee');
+        const notice = document.getElementById('reqFieldsNotice');
+        const fab = document.getElementById('copyFab');
+        nameEl.value = '';
+        feeEl.value = '';
+        render(true);
+        copyCurrent(fab);
+        const blockedWhenEmpty = nameEl.classList.contains('input-invalid') && feeEl.classList.contains('input-invalid') && notice.classList.contains('show');
+        nameEl.value = 'Ahmed Test';
+        feeEl.value = '2500';
+        render(true);
+        const clearedWhenFilled = !nameEl.classList.contains('input-invalid') && !feeEl.classList.contains('input-invalid') && !notice.classList.contains('show');
+        nameEl.value = '';
+        feeEl.value = '';
+        render(true);
+        return { blockedWhenEmpty, clearedWhenFilled };
+      });
+      assert('G',
+        reqGuardCheck.blockedWhenEmpty && reqGuardCheck.clearedWhenFilled,
+        'Mandatory infName & fee validation blocks empty copy, shows errors/notice, and clears cleanly once filled');
+
       // Country localization & Plain Text parity inside authenticated Chrome Hub on dec2026
       const decCountryUiCheck = await page.evaluate(() => {
         const cSel = document.getElementById('country');

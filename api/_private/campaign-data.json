@@ -84,8 +84,8 @@
       "startDate": "2027-01-01",
       "endDate": "2027-01-31",
       "expiresOn": "2027-01-31",
-      "nameEn": "noon ROGCC January Campaign 2027 — Big Camping, Mega Tech & Ramadan Ready",
-      "nameAr": "حملة نون لدول الخليج (ROGCC) — شهر يناير 2027: التخييم، مهرجان التكنولوجيا، وتجهيزات رمضان",
+      "nameEn": "noon GCC January Campaign 2027 — Big Camping, Mega Tech & Ramadan Ready",
+      "nameAr": "حملة نون لدول الخليج — شهر يناير 2027: التخييم، مهرجان التكنولوجيا، وتجهيزات رمضان",
       "monthEn": "January",
       "monthAr": "يناير",
       "promoCode": "PROMO15",
@@ -129,7 +129,7 @@
             "msg": "Term 2 school prep, Desk & backpack refresh, Student tech & stationery haul"
           },
           "ar": {
-            "title": "العودة للمدارس (Back to School Refresh)",
+            "title": "العودة للمدارس",
             "date": "1 – 14 يناير",
             "categories": "القرطاسية، الحقائب المدرسية، اللابتوبات والتابلت، أزياء الأطفال ومستلزمات الفصل الدراسي الثاني",
             "action": "البدء بخطّاف (Hook) قوي في أول 3 ثوانٍ (ظهور كرتونة نون بعفوية، واللوجو عند 00:03–00:04 لمدة 5 ثوانٍ فقط) • تسجيل شاشة مباشر لبنر Back to School داخل تطبيق نون • استعراض وتجربة المنتجات المحددة (SKUs) لتجهيزات الفصل الدراسي الثاني • توجيه الجمهور في الكويت وقطر لاستكشاف العروض عبر البانر",
@@ -145,7 +145,7 @@
                 "msg": "Term 2 school prep in Qatar, Desk & backpack refresh, Student tech & stationery haul"
               },
               "ar": {
-                "title": "العودة للمدارس — قطر (Back to School Refresh)",
+                "title": "العودة للمدارس — قطر",
                 "date": "1 – 14 يناير",
                 "categories": "القرطاسية، الحقائب المدرسية، اللابتوبات والتابلت، أزياء الأطفال ومستلزمات الفصل الدراسي الثاني في قطر",
                 "action": "البدء بخطّاف (Hook) قوي في أول 3 ثوانٍ (ظهور كرتونة نون بعفوية، واللوجو عند 00:03–00:04 لمدة 5 ثوانٍ فقط) • تسجيل شاشة مباشر لبنر Back to School داخل تطبيق نون • استعراض وتجربة المنتجات المحددة (SKUs) لتجهيزات الفصل الدراسي الثاني • توجيه الجمهور في قطر لاستكشاف عروض العودة للمدارس عبر البانر",
@@ -161,7 +161,7 @@
                 "msg": "Term 2 school prep in Kuwait, Desk & backpack refresh, Student tech & stationery haul"
               },
               "ar": {
-                "title": "العودة للمدارس — الكويت (Back to School Refresh)",
+                "title": "العودة للمدارس — الكويت",
                 "date": "1 – 14 يناير",
                 "categories": "القرطاسية، الحقائب المدرسية، اللابتوبات والتابلت، أزياء الأطفال ومستلزمات الفصل الدراسي الثاني في الكويت",
                 "action": "البدء بخطّاف (Hook) قوي في أول 3 ثوانٍ (ظهور كرتونة نون بعفوية، واللوجو عند 00:03–00:04 لمدة 5 ثوانٍ فقط) • تسجيل شاشة مباشر لبنر Back to School داخل تطبيق نون • استعراض وتجربة المنتجات المحددة (SKUs) لتجهيزات الفصل الدراسي الثاني • توجيه الجمهور في الكويت لاستكشاف عروض العودة للمدارس عبر البانر",
@@ -177,7 +177,7 @@
                 "msg": "Back to school prep in Bahrain, Backpack & stationery essentials, Student tech picks"
               },
               "ar": {
-                "title": "العودة للمدارس — البحرين (Back to School Refresh)",
+                "title": "العودة للمدارس — البحرين",
                 "date": "28 – 31 يناير",
                 "categories": "الحقائب المدرسية، القرطاسية، اللابتوبات والتابلت، أزياء الأطفال ومستلزمات الطلاب في البحرين",
                 "action": "البدء بخطّاف (Hook) قوي في أول 3 ثوانٍ (ظهور كرتونة نون بعفوية، واللوجو عند 00:03–00:04 لمدة 5 ثوانٍ فقط) • تسجيل شاشة مباشر لبنر Back to School داخل تطبيق نون • استعراض وتجربة المنتجات المحددة (SKUs) • توجيه الجمهور في البحرين لاستكشاف عروض العودة للمدارس عبر البانر",
@@ -193,7 +193,7 @@
                 "msg": "Back to school prep in Oman, Backpack & stationery essentials, Student tech picks"
               },
               "ar": {
-                "title": "العودة للمدارس — عُمان (Back to School Refresh)",
+                "title": "العودة للمدارس — عُمان",
                 "date": "28 – 31 يناير",
                 "categories": "الحقائب المدرسية، القرطاسية، اللابتوبات والتابلت، أزياء الأطفال ومستلزمات الطلاب في عُمان",
                 "action": "البدء بخطّاف (Hook) قوي في أول 3 ثوانٍ (ظهور كرتونة نون بعفوية، واللوجو عند 00:03–00:04 لمدة 5 ثوانٍ فقط) • تسجيل شاشة مباشر لبنر Back to School داخل تطبيق نون • استعراض وتجربة المنتجات المحددة (SKUs) • توجيه الجمهور في عُمان لاستكشاف عروض العودة للمدارس عبر البانر",
@@ -207,14 +207,14 @@
         },
         {
           "en": {
-            "title": "Grand Lifestyle Sale*",
+            "title": "Grand Lifestyle Sale",
             "date": "January 8 – 11",
             "categories": "Home Reset & Organization, Fashion, Footwear, Beauty, Fitness & Daily Essentials",
             "action": "Start with a strong 3-second hook (show noon box naturally, logo at 00:03–00:04 for 5s only) • Show the Grand Lifestyle Sale banner natively inside the noon app • Share an authentic home reset or daily lifestyle routine featuring assigned noon SKUs • Direct users to browse Grand Lifestyle deals via the in-app banner",
             "msg": "Home reset & organization, Everyday fashion & footwear, Beauty & wellness upgrades"
           },
           "ar": {
-            "title": "تخفيضات اللايف ستايل الكبرى (Grand Lifestyle Sale*)",
+            "title": "تخفيضات اللايف ستايل الكبرى — Grand Lifestyle Sale",
             "date": "8 – 11 يناير",
             "categories": "تجديد وتنظيم البيت، الأزياء، الأحذية، الجمال، اللياقة والأساسيات اليومية",
             "action": "البدء بخطّاف (Hook) قوي في أول 3 ثوانٍ (ظهور كرتونة نون بعفوية، واللوجو عند 00:03–00:04 لمدة 5 ثوانٍ فقط) • تسجيل شاشة مباشر لبنر Grand Lifestyle Sale داخل تطبيق نون • استعراض روتين ترتيب المنزل أو اختياراتك اليومية من noon مع الـ SKUs المحددة • توجيه المستخدمين لتصفح العروض عبر البانر",
@@ -245,14 +245,14 @@
         },
         {
           "en": {
-            "title": "Big Camping Sale* [Primary Hero Event]",
+            "title": "Big Camping Sale",
             "date": "January 15 – 21",
             "categories": "Winter Desert Camping & Kashta — Tents, BBQ Gear, Outdoor Coffee, Lighting, Portable Power & Winter Apparel",
             "action": "Start with a strong 3-second hook (show noon box naturally, logo at 00:03–00:04 for 5s only) • Show the Big Camping Sale banner natively inside the noon app • Film engaging outdoor demos, desert packing checklists, or Kashta coffee setups using assigned SKUs • Direct audiences to explore January's main flagship camping deals via the in-app banner",
             "msg": "Desert camping packing reel, Kashta coffee & BBQ setup, Winter outdoor gear haul"
           },
           "ar": {
-            "title": "موسم التخييم الكبير (Big Camping Sale*) [الحملة الرئيسية]",
+            "title": "موسم التخييم الكبير — Big Camping Sale",
             "date": "15 – 21 يناير",
             "categories": "الحدث الرئيسي في يناير — الخيام، الشواء، أدوات القهوة الخارجية، الإضاءة، الباور بانك والملابس الشتوية",
             "action": "البدء بخطّاف (Hook) قوي في أول 3 ثوانٍ (ظهور كرتونة نون بعفوية، واللوجو عند 00:03–00:04 لمدة 5 ثوانٍ فقط) • تسجيل شاشة مباشر لبنر Big Camping Sale داخل تطبيق نون • تصوير تجربة واقعية لتجهيز الكشتة أو القهوة الخارجية أو الشواء باستخدام المنتجات المحددة (SKUs) • توجيه الجمهور لأقوى عروض التخييم في يناير عبر البانر",
@@ -260,18 +260,19 @@
           },
           "promoCode": "PROMO15",
           "secondaryCode": null,
-          "hashtags": "#noon #noonDeals #BigCampingSale #CampingEssentials"
+          "hashtags": "#noon #noonDeals #BigCampingSale #CampingEssentials",
+          "isHero": true
         },
         {
           "en": {
-            "title": "Mega Tech Festival*",
+            "title": "Mega Tech Festival",
             "date": "January 15 – 18",
             "categories": "Electronics, Laptops, TVs, Home Appliances, Gaming & Smart Gadgets",
             "action": "Start with a strong 3-second hook (show noon box naturally, logo at 00:03–00:04 for 5s only) • Show the Mega Tech Festival banner natively inside the noon app • Deliver crisp unboxings, quick spec breakdowns, or real-life tech demos of assigned hero SKUs • Direct tech shoppers to explore deals via the in-app banner",
             "msg": "Hero gadget unboxings & quick reviews, Gaming & laptop upgrades, Smart home picks"
           },
           "ar": {
-            "title": "مهرجان التكنولوجيا الكبرى (Mega Tech Festival*)",
+            "title": "مهرجان التكنولوجيا الكبرى — Mega Tech Festival",
             "date": "15 – 18 يناير",
             "categories": "الإلكترونيات، اللابتوبات، التلفزيونات، الأجهزة المنزلية، الجيمنج والأجهزة الذكية",
             "action": "البدء بخطّاف (Hook) قوي في أول 3 ثوانٍ (ظهور كرتونة نون بعفوية، واللوجو عند 00:03–00:04 لمدة 5 ثوانٍ فقط) • تسجيل شاشة مباشر لبنر Mega Tech Festival داخل تطبيق نون • تقديم فتح صندوق (Unboxing) أو مراجعة سريعة لأهم مواصفات أجهزة الهيرو (SKUs) • توجيه عشاق التقنية لاستكشاف العروض عبر البانر",
