@@ -878,7 +878,7 @@ function runVmLogicVerification() {
   assert(janParityAll, 'jan2027 all 24 phase x country combinations (144 panes) match server generator-core.js 100% byte-for-byte');
   assert(janCleanAll, 'jan2027 enforces PROMO15 + caps, Drive PDF links, ?month=January, updated terms, & ZERO Haq Al Laila/Net 30/December');
 
-  // Restored complete Email sections + removed top yellow banner on Email & Brief
+  // Clean Email vs Brief role separation + de-cluttered 7-section Brief + zero yellow top banners
   const janSample = generateAllOutputs(rawData, { campaignId: 'jan2027', country: 'BH', phaseIx: 3, code: '', name: 'Sara BH', fee: '2500', kpi: '50%+', platform: 'Instagram Reels', subDay: '10', subMonth: '01', liveDay: '16', liveMonth: '01', sender: 'Mahmoud' });
   const emailAndBriefHtml = [janSample.emailEn, janSample.emailAr, janSample.briefEn, janSample.briefAr].join('\n');
   assert(
@@ -888,28 +888,39 @@ function runVmLogicVerification() {
     !janSample.briefEn.includes('#FEEE00; padding:16px') &&
     !janSample.emailAr.includes('تأكيد تعاون رسمي —') &&
     !janSample.briefAr.includes('بريف المؤثرين الرسمي — شركة نون') &&
-    janSample.emailEn.includes('Campaign Objectives') &&
+    // Email focuses cleanly on commercial/contracting terms, links, dates & KPIs (NO duplicate DO/DON'T grid, 8-category table, or font section)
     janSample.emailEn.includes('Assigned Campaign Phase') &&
-    janSample.emailEn.includes('Phase Content Requirements') &&
-    janSample.emailEn.includes('Mandatory Collab Accounts') &&
-    janSample.emailEn.includes('Brand Video Production Guidelines') &&
-    janSample.emailEn.includes('Mandatory Best Practices (DO)') &&
-    janSample.emailEn.includes('Rejection Triggers') &&
-    janSample.emailEn.includes('Deliverables') &&
+    janSample.emailEn.includes('Active Promo Code') &&
+    janSample.emailEn.includes('Agreement, Deliverables &amp; Timeline Summary') &&
     janSample.emailEn.includes('Explicit written approval') &&
-    janSample.emailEn.includes('Creative Reference Guide') &&
-    janSample.emailEn.includes('Full Campaign Brief') &&
-    janSample.emailEn.includes('Invoice Submission') &&
+    janSample.emailEn.includes('Official Links &amp; Campaign Briefs (PDF)') &&
+    janSample.emailEn.includes('Payment Terms &amp; Invoice Submission') &&
+    janSample.emailEn.includes('Performance KPIs &amp; Content Rights') &&
     janSample.emailEn.includes('Next Steps') &&
-    janSample.emailAr.includes('أهداف الحملة') &&
-    janSample.emailAr.includes('الحسابات الإلزامية للمشاركة ودعوة التعاون') &&
-    janSample.emailAr.includes('القواعد الإرشادية لهوية نون وتصوير الفيديو (ROGCC — يناير 2027)') &&
-    janSample.emailAr.includes('إرشادات إلزامية (افعل)') &&
-    janSample.emailAr.includes('محظورات تؤدي للرفض (لا تفعل)') &&
-    janSample.emailAr.includes('المخرجات المطلوبة') &&
+    !janSample.emailEn.includes('Mandatory Best Practices (DO)') &&
+    !janSample.emailEn.includes('Camping &amp; Outdoor') &&
+    !janSample.emailEn.includes('Recommended Bilingual Fonts') &&
+    janSample.emailAr.includes('ملخص التعاقد والمخرجات والجدول الزمني') &&
+    janSample.emailAr.includes('الروابط الرسمية وملفات البريف (PDF)') &&
+    janSample.emailAr.includes('الشروط المالية وإصدار الفاتورة') &&
+    janSample.emailAr.includes('مؤشرات الأداء (KPIs) وحقوق الاستخدام') &&
     janSample.emailAr.includes('بورتال فواتير نون (شهر يناير)') &&
-    janSample.emailAr.includes('الخطوات التالية'),
-    'jan2027 restores complete Email sections (15/15) & removes yellow top banners from both Email and Brief'
+    janSample.emailAr.includes('الخطوات التالية') &&
+    !janSample.emailAr.includes('افعل — ممارسات مطلوبة') &&
+    !janSample.emailAr.includes('الخطوط الموصى بها') &&
+    // Brief owns the full 7-section creative direction, 8 categories, typography, Do's/Don'ts & Spark Code
+    janSample.briefEn.includes('Campaign Overview & 8 Featured Categories') &&
+    janSample.briefEn.includes('Assigned Phase & Creative Direction') &&
+    janSample.briefEn.includes('Recommended Bilingual Fonts') &&
+    janSample.briefEn.includes('Approval Checklist: Do\'s & Don\'ts') &&
+    janSample.briefEn.includes('DO — Mandatory Best Practices') &&
+    janSample.briefEn.includes('TikTok Spark Code') &&
+    janSample.briefAr.includes('نظرة عامة والفئات الثمان المميزة') &&
+    janSample.briefAr.includes('المرحلة المخصصة والتوجيه الإبداعي') &&
+    janSample.briefAr.includes('قائمة الاعتماد: افعل ولا تفعل') &&
+    janSample.briefAr.includes('TikTok Spark Code') &&
+    !janSample.briefEn.includes('08'),
+    'jan2027 cleanly separates commercial Email from spacious 7-section Brief (no duplication, no yellow banners)'
   );
 
   // Strict Back to School market isolation (while allowing the 4-column ROGCC PROMO15 cap reference table)
