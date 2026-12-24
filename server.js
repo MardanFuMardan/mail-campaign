@@ -6,6 +6,7 @@ const contentHandler = require('./api/content');
 const saveHandler = require('./api/save');
 const generateHandler = require('./api/generate');
 const threeHandler = require('./api/three');
+const logoHandler = require('./api/logo');
 const pageHandler = require('./api/page');
 
 const MAX_BODY_BYTES = 2 * 1024 * 1024;
@@ -88,6 +89,7 @@ function createAppServer() {
         if (pathname === '/api/save') return await saveHandler(req, mockRes);
         if (pathname === '/api/generate') return await generateHandler(req, mockRes);
         if (pathname === '/api/three') return await threeHandler(req, mockRes);
+        if (pathname === '/api/logo') return await logoHandler(req, mockRes);
         if (pathname === '/api/page') return await pageHandler(req, mockRes);
 
         if (pathname === '/' || pathname === '/index.html') {

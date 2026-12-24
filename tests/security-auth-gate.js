@@ -229,6 +229,9 @@ async function runSecurityAuthSuite() {
     const rUnauthThree = await fetch(`${srv.baseUrl}/api/three`);
     assert('C', rUnauthThree.status === 401, `Unauthenticated GET /api/three blocked (401, got ${rUnauthThree.status})`);
 
+    const rUnauthLogo = await fetch(`${srv.baseUrl}/api/logo`);
+    assert('C', rUnauthLogo.status === 401, `Unauthenticated GET /api/logo blocked (401, got ${rUnauthLogo.status})`);
+
     const rUnauthSave = await fetch(`${srv.baseUrl}/api/save`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -311,6 +314,11 @@ async function runSecurityAuthSuite() {
     const tAuthThree = await rAuthThree.text();
     assert('D', rAuthThree.status === 200 && tAuthThree.length > 400000 && tAuthThree.includes('THREE'),
       `Authenticated GET /api/three serves Three.js bundle (${tAuthThree.length} bytes)`);
+
+    const rAuthLogo = await fetch(`${srv.baseUrl}/api/logo`, { headers: { Cookie: formatCookieHeader(teamJar) } });
+    const bAuthLogo = await rAuthLogo.arrayBuffer();
+    assert('D', rAuthLogo.status === 200 && (rAuthLogo.headers.get('content-type') || '').includes('image/png') && bAuthLogo.byteLength > 50000,
+      `Authenticated GET /api/logo serves official noon PNG (${bAuthLogo.byteLength} bytes)`);
 
     // 4. Site password CANNOT unlock Admin Login
     const rSiteAtAdmin = await fetch(`${srv.baseUrl}/api/auth`, {

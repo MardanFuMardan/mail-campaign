@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
   <meta name="robots" content="noindex, nofollow, noarchive">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23feee00'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-size='21' font-weight='900' text-anchor='middle' fill='%23111111'%3En%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23FCEE13'/%3E%3Cpath d='M43.5 22.8l-5.8 3.2A14.5 14.5 0 1 1 19 37.5l-5.5 3.1A21 21 0 1 0 43.5 22.8z' fill='%234A4C49'/%3E%3Cpolygon points='26,18 35,14 39,20 30,24' fill='%234A4C49'/%3E%3C/svg%3E">
   <title>Noon Campaign Hub — مولد الإيميلات والبريفات</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,83 +15,90 @@
        ============================================================ */
     :root {
       color-scheme: dark;
-      --bg: #0D121B;
-      --bg-soft: #111826;
-      --panel: #141C29;
-      --panel-2: #1A2436;
-      --panel-3: #222F45;
-      --card: #141C29;                      /* Compatibility alias */
-      --line: rgba(148, 163, 184, 0.16);
-      --line-strong: rgba(148, 163, 184, 0.28);
-      --border: rgba(148, 163, 184, 0.16);  /* Compatibility alias */
-      --text: #F5F7FA;
-      --muted: #B6C2D2;
-      --muted-2: #8796AB;
-      --yellow: #feee00;                    /* Official noon brand yellow */
-      --yellow-2: #e9d000;
-      --yellow-soft: rgba(254, 238, 0, 0.10);
+      --bg: #05070B;
+      --bg-soft: #0A0E16;
+      --panel: rgba(12, 16, 25, 0.72);
+      --panel-2: rgba(17, 23, 35, 0.78);
+      --panel-3: rgba(24, 32, 48, 0.85);
+      --card: rgba(12, 16, 25, 0.72);        /* Compatibility alias */
+      --line: rgba(255, 255, 255, 0.085);
+      --line-strong: rgba(255, 255, 255, 0.16);
+      --border: rgba(255, 255, 255, 0.085);  /* Compatibility alias */
+      --text: #F2F4F8;
+      --muted: #A9B5C6;
+      --muted-2: #768499;
+      --yellow: #feee00;                     /* Official noon brand yellow */
+      --yellow-2: #e5d100;
+      --gold-soft: #d9c55a;                  /* Calm champagne gold for ambient light */
+      --yellow-soft: rgba(254, 238, 0, 0.09);
       --coral: #F28B91;
       --green: #61D6A1;
-      --ok: #34d399;                        /* Compatibility alias */
+      --ok: #34d399;                         /* Compatibility alias */
       --red: #FF7777;
-      --err: #f87171;                       /* Compatibility alias */
+      --err: #f87171;                        /* Compatibility alias */
       --blue: #60a5fa;
-      --shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+      --shadow: 0 28px 80px rgba(0, 0, 0, 0.56);
       --radius-xl: 20px;
-      --radius-lg: 14px;
-      --radius-md: 10px;
-      --ease: cubic-bezier(0.2, 0.75, 0.25, 1);
+      --radius-lg: 16px;
+      --radius-md: 11px;
+      --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html { scroll-behavior: smooth; background: var(--bg); }
 
-    /* Atmospheric Ambient Canvas */
+    /* Full-Viewport Obsidian Canvas */
     body {
       font-family: 'Cairo', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
       color: var(--text);
       min-height: 100vh;
       margin: 0;
-      padding: 20px 16px 60px;
+      padding: 16px 18px 60px;
       background:
-        radial-gradient(ellipse at 15% 6%, rgba(254, 238, 0, 0.075), transparent 32%),
-        radial-gradient(ellipse at 85% 15%, rgba(96, 165, 250, 0.085), transparent 35%),
-        linear-gradient(150deg, #080A0F 0%, #0B1018 48%, #090B10 100%) fixed;
+        radial-gradient(ellipse at 18% 0%, rgba(217, 197, 90, 0.06), transparent 42%),
+        radial-gradient(ellipse at 82% 100%, rgba(56, 82, 130, 0.10), transparent 48%),
+        #05070B;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
       overflow-x: hidden;
     }
 
-    /* Geometric Micro-Grid Texture */
+    /* Full-Viewport Architectural Silk Three.js Layer */
+    #noon3dBg {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      display: block;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Subtle Fine Architectural Grain / Grid Veil */
     body::before {
       content: "";
       position: fixed;
       inset: 0;
-      z-index: -1;
+      z-index: 0;
       pointer-events: none;
-      opacity: 0.14;
+      opacity: 0.08;
       background-image:
-        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-      background-size: 44px 44px;
-      mask-image: linear-gradient(to bottom, black 0%, transparent 85%);
-      -webkit-mask-image: linear-gradient(to bottom, black 0%, transparent 85%);
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse at 50% 45%, black 15%, transparent 82%);
+      -webkit-mask-image: radial-gradient(ellipse at 50% 45%, black 15%, transparent 82%);
     }
 
-    /* Ambient Floating Glow Orbs */
-    .ambient-orb {
+    /* Soft Vignette Keeping Edges Calm */
+    .ambient-orb { display: none; }
+    .ambient-vignette {
       position: fixed;
-      width: 480px;
-      height: 480px;
-      border-radius: 50%;
-      filter: blur(120px);
-      opacity: 0.07;
+      inset: 0;
+      z-index: 0;
       pointer-events: none;
-      z-index: -1;
-      animation: ambientFloat 14s ease-in-out infinite alternate;
+      background: radial-gradient(ellipse at 50% 30%, transparent 45%, rgba(3, 5, 8, 0.55) 100%);
     }
-    .ambient-orb.one { top: 10%; right: -240px; background: var(--yellow); }
-    .ambient-orb.two { left: -260px; top: 45%; background: #4f64a5; animation-delay: -6s; }
 
     @keyframes ambientFloat {
       0% { transform: translateY(0) scale(1); }
@@ -114,128 +121,155 @@
     /* ============================================================
        BRAND HEADER & TYPOGRAPHY
        ============================================================ */
-    .noon-3d-stage {
-      position: relative;
-      overflow: hidden;
-      border-radius: var(--radius-xl);
-      border: 1px solid var(--line-strong);
-      background:
-        radial-gradient(ellipse at 50% 0%, rgba(254, 238, 0, 0.10) 0%, transparent 55%),
-        radial-gradient(ellipse at 12% 85%, rgba(56, 189, 248, 0.10) 0%, transparent 45%),
-        linear-gradient(155deg, rgba(20, 28, 41, 0.94) 0%, rgba(13, 18, 27, 0.96) 100%);
-      box-shadow: 0 22px 58px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-      margin-bottom: 18px;
-      padding: 18px 24px 16px;
-      isolation: isolate;
-    }
-    .brand-title-wrap {
-      position: relative;
-      padding: 6px 24px;
-      border-radius: 16px;
-      background: radial-gradient(ellipse at 50% 50%, rgba(13, 18, 27, 0.72) 0%, rgba(13, 18, 27, 0.28) 65%, transparent 100%);
-    }
-    #noon3dCanvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
-      z-index: 0;
-      pointer-events: none;
-      opacity: 0.92;
-    }
     .app-header {
       position: relative;
-      z-index: 2;
-      text-align: center;
-      margin: 0;
-      padding: 0;
-    }
-    .btn-3d-toggle {
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--muted);
-      border: 1px solid rgba(148, 163, 184, 0.24);
-      padding: 6px 11px;
-      font-size: 11px;
-      font-weight: 800;
-      border-radius: 9px;
-      letter-spacing: 0.02em;
-    }
-    .btn-3d-toggle:hover {
-      color: var(--yellow);
-      border-color: rgba(254, 238, 0, 0.45);
-      background: rgba(254, 238, 0, 0.09);
-    }
-    .btn-3d-toggle.paused {
-      opacity: 0.65;
-    }
-    .header-brand-lockup {
-      display: inline-flex;
-      flex-direction: column;
+      z-index: 40;
+      display: flex;
       align-items: center;
-      gap: 10px;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 11px 18px;
+      margin-bottom: 18px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(16, 21, 31, 0.78) 0%, rgba(10, 14, 21, 0.70) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      backdrop-filter: blur(26px) saturate(140%);
+      -webkit-backdrop-filter: blur(26px) saturate(140%);
+      overflow: hidden;
+    }
+    .app-header::after,
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 0%), rgba(217, 197, 90, 0.065), transparent 62%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    .app-header:hover::after,
+    .card:hover::after {
+      opacity: 1;
+    }
+    .app-header > * {
+      position: relative;
+      z-index: 1;
+    }
+    .header-brand-cluster {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
     }
     .brand-symbol, .logo {
-      width: 48px;
-      height: 48px;
-      margin: 0 auto 10px;
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      margin: 0;
+      padding: 0;
       display: grid;
       place-items: center;
-      border-radius: 14px;
-      background: var(--yellow);
-      color: #111111;
-      font-size: 24px;
-      font-weight: 950;
-      letter-spacing: -2px;
-      box-shadow: 0 0 28px rgba(254, 238, 0, 0.28);
-      transition: transform 0.25s var(--ease), box-shadow 0.25s ease;
+      border-radius: 13px;
+      background: transparent;
+      border: 1px solid rgba(254, 238, 0, 0.35);
+      box-shadow: 0 6px 22px rgba(254, 238, 0, 0.16), 0 0 0 1px rgba(0, 0, 0, 0.4);
+      transform-style: preserve-3d;
+      transform: perspective(420px) rotateX(0deg) rotateY(0deg);
+      transition: transform 0.22s var(--ease), box-shadow 0.25s ease, border-color 0.25s ease;
+      cursor: pointer;
       user-select: none;
+      overflow: hidden;
     }
     .brand-symbol:hover, .logo:hover {
-      transform: scale(1.05) rotate(-3deg);
-      box-shadow: 0 0 35px rgba(254, 238, 0, 0.45);
+      border-color: rgba(254, 238, 0, 0.72);
+      box-shadow: 0 10px 30px rgba(254, 238, 0, 0.26);
+    }
+    .noon-logo-img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    .brand-title-wrap {
+      min-width: 0;
+      text-align: right;
     }
     .brand-heading, h1 {
-      font-size: 24px;
+      font-size: 18px;
       font-weight: 900;
       margin: 0;
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 9px;
+      justify-content: flex-start;
+      gap: 8px;
       flex-wrap: wrap;
-      line-height: 1.25;
+      line-height: 1.2;
       letter-spacing: -0.02em;
     }
     .brand-noon, .brand-yellow {
       color: var(--yellow) !important;
       font-weight: 950;
       text-transform: lowercase;
-      font-size: 28px;
+      font-size: 21px;
       letter-spacing: -0.03em;
     }
     .hub-divider {
       color: var(--muted-2);
-      opacity: 0.55;
+      opacity: 0.45;
       font-weight: 400;
     }
     .hub-title, .brand-white {
       color: #FFFFFF !important;
       font-weight: 800;
-      font-size: 24px;
+      font-size: 17px;
     }
     .hub-title-ar {
-      color: #FFFFFF !important;
-      font-size: 20px;
+      color: #DCE3EE !important;
+      font-size: 14.5px;
       font-weight: 700;
       margin-inline-start: 2px;
     }
     .brand-subtitle, .sub {
-      color: var(--muted);
-      font-size: 13px;
+      color: var(--muted-2);
+      font-size: 11.5px;
       font-weight: 600;
-      margin-top: 6px;
+      margin-top: 2px;
       letter-spacing: 0.01em;
+    }
+    .btn-3d-toggle {
+      background: rgba(255, 255, 255, 0.045);
+      color: var(--muted);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      padding: 6px 12px;
+      font-size: 11px;
+      font-weight: 800;
+      border-radius: 99px;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    .btn-3d-toggle:hover {
+      color: var(--yellow);
+      border-color: rgba(254, 238, 0, 0.38);
+      background: rgba(254, 238, 0, 0.08);
+    }
+    .btn-3d-toggle.paused {
+      opacity: 0.58;
+    }
+    @media (max-width: 780px) {
+      .app-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+      }
+      .header-brand-cluster {
+        justify-content: flex-start;
+      }
+      .header-actions-bar {
+        justify-content: flex-end;
+      }
     }
 
     /* ============================================================
@@ -257,18 +291,23 @@
     .card {
       position: relative;
       min-width: 0;
-      background: linear-gradient(145deg, rgba(21, 29, 42, 0.86) 0%, rgba(17, 23, 34, 0.96) 100%);
+      background: linear-gradient(155deg, rgba(16, 22, 33, 0.72) 0%, rgba(10, 14, 22, 0.78) 100%);
       border: 1px solid var(--line);
       border-radius: var(--radius-lg);
-      padding: 22px 20px;
+      padding: 20px 19px;
       margin-bottom: 16px;
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.45);
-      transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+      backdrop-filter: blur(24px) saturate(135%);
+      -webkit-backdrop-filter: blur(24px) saturate(135%);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.075);
+      transition: border-color 0.28s var(--ease), box-shadow 0.28s var(--ease);
     }
     .card:hover {
       border-color: var(--line-strong);
+      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.54), inset 0 1px 0 rgba(255, 255, 255, 0.11);
+    }
+    .card > * {
+      position: relative;
+      z-index: 1;
     }
     .card.dropdown-open {
       z-index: 400 !important;
@@ -667,7 +706,7 @@
       right: 0;
       left: 0;
       z-index: 600;
-      background: rgba(15, 21, 31, 0.99);
+      background: rgba(9, 13, 21, 0.95);
       border: 1px solid rgba(255, 255, 255, 0.15);
       border-radius: 14px;
       padding: 7px;
@@ -1259,12 +1298,12 @@
     .output {
       background: #FFFFFF;
       color: #222222;
-      border-radius: 12px;
-      padding: 26px 22px;
-      line-height: 1.9;
-      font-size: 14px;
-      min-height: 340px;
-      max-height: 68vh;
+      border-radius: 14px;
+      padding: 28px 26px;
+      line-height: 1.85;
+      font-size: 13.8px;
+      min-height: 380px;
+      max-height: 75vh;
       max-width: 100%;
       overflow-y: auto;
       overflow-x: auto;
@@ -1542,7 +1581,7 @@
       padding: 6px 12px;
       font-size: 11.5px;
       font-weight: 700;
-      border-radius: 9px;
+      border-radius: 99px;
     }
     .btn-session-lock:hover {
       color: #FFFFFF;
@@ -1594,21 +1633,21 @@
   </style>
 </head>
 <body>
-<!-- Atmospheric Ambient Orbs -->
-<div class="ambient-orb one" aria-hidden="true"></div>
-<div class="ambient-orb two" aria-hidden="true"></div>
+<!-- Full-Viewport Eye-Friendly Architectural Silk 3D Canvas -->
+<canvas id="noon3dBg" aria-hidden="true"></canvas>
+<div class="ambient-vignette" aria-hidden="true"></div>
 
 <!-- Live Change Notifications Stack -->
 <div id="toastStack" class="toast-stack" aria-live="polite" aria-atomic="true"></div>
 
 <div class="wrap">
 
-  <!-- ==================== EXECUTIVE BRAND HEADER (3D STAGE) ==================== -->
-  <div class="noon-3d-stage rise" id="noon3dStage">
-    <canvas id="noon3dCanvas" aria-hidden="true"></canvas>
-    <header class="app-header">
-    <div class="header-brand-lockup">
-      <div class="logo brand-symbol" id="noonLogo" onclick="handleLogoSecretClick()" title="noon (Triple-click for Admin)" style="cursor:pointer; user-select:none;">n</div>
+  <!-- ==================== FLOATING GLASS COMMAND DOCK ==================== -->
+  <header class="app-header rise">
+    <div class="header-brand-cluster">
+      <div class="logo brand-symbol" id="noonLogo" onclick="handleLogoSecretClick()" title="noon (Triple-click for Admin)">
+        <img src="/api/logo" alt="noon" class="noon-logo-img" draggable="false">
+      </div>
       <div class="brand-title-wrap">
         <h1 class="brand-heading">
           <span class="brand-noon brand-yellow">noon</span>
@@ -1616,28 +1655,27 @@
           <span class="hub-title brand-white">Campaign Hub</span>
           <span class="hub-title-ar brand-white">الكامبين هاب</span>
         </h1>
-        <div class="sub brand-subtitle">منصة توليد الإيميلات وبريفات المؤثرين — تشغيل معتمد لدول الخليج والإمارات</div>
-      </div>
-      <div class="header-actions-bar">
-        <div id="adminHeaderBadge" style="display:none; gap:8px; justify-content:center; align-items:center;">
-          <button type="button" class="btn btn-g btn-sm" onclick="openAdminModal()">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="21" y1="4" x2="14" y2="4"/><line x1="10" y1="4" x2="3" y2="4"/><line x1="21" y1="12" x2="12" y2="12"/><line x1="8" y1="12" x2="3" y2="12"/><line x1="21" y1="20" x2="16" y2="20"/><line x1="12" y1="20" x2="3" y2="20"/><line x1="14" y1="2" x2="14" y2="6"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="16" y1="18" x2="16" y2="22"/></svg>
-            <span>فتح لوحة تحكم الحملات</span>
-          </button>
-          <button type="button" class="btn btn-r btn-sm" onclick="logoutAdmin()">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-            <span>خروج المدير</span>
-          </button>
-        </div>
-        <button type="button" id="toggle3dBtn" class="btn btn-3d-toggle" onclick="toggleNoon3d()" title="تشغيل أو إيقاف خلفية 3D">3D ⏸</button>
-        <button type="button" id="sessionLockBtn" class="btn btn-session-lock" onclick="logoutSite()" title="قفل الجلسة والعودة لبوابة الدخول">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-          <span>قفل الجلسة</span>
-        </button>
+        <div class="sub brand-subtitle">استوديو توليد الإيميلات وبريفات المؤثرين — تشغيل معتمد لدول الخليج والإمارات</div>
       </div>
     </div>
-    </header>
-  </div>
+    <div class="header-actions-bar">
+      <div id="adminHeaderBadge" style="display:none; gap:8px; justify-content:center; align-items:center;">
+        <button type="button" class="btn btn-g btn-sm" onclick="openAdminModal()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="21" y1="4" x2="14" y2="4"/><line x1="10" y1="4" x2="3" y2="4"/><line x1="21" y1="12" x2="12" y2="12"/><line x1="8" y1="12" x2="3" y2="12"/><line x1="21" y1="20" x2="16" y2="20"/><line x1="12" y1="20" x2="3" y2="20"/><line x1="14" y1="2" x2="14" y2="6"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="16" y1="18" x2="16" y2="22"/></svg>
+          <span>لوحة التحكم</span>
+        </button>
+        <button type="button" class="btn btn-r btn-sm" onclick="logoutAdmin()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>خروج المدير</span>
+        </button>
+      </div>
+      <button type="button" id="toggle3dBtn" class="btn btn-3d-toggle" onclick="toggleNoon3d()" title="تشغيل أو إيقاف خلفية 3D">3D ⏸</button>
+      <button type="button" id="sessionLockBtn" class="btn btn-session-lock" onclick="logoutSite()" title="قفل الجلسة والعودة لبوابة الدخول">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <span>قفل الجلسة</span>
+      </button>
+    </div>
+  </header>
 
   <div class="grid">
 
@@ -3439,118 +3477,122 @@ function jan2027SectionBar(num, title, accentHex, l) {
 }
 
 function buildJan2027Email(c, I, phase, dis, l, STATIC) {
-  var resolvedPhase = resolvePhaseForCountry(phase, I && I.country);
-  var p = (resolvedPhase && resolvedPhase[l]) || {};
+  var st = STATIC || {};
   var inf = I.name || (l === 'ar' ? '[الاسم]' : '[Name]');
   var sub = dateStr(I.subDay, I.subMonth, l);
   var live = dateStr(I.liveDay, I.liveMonth, l);
-  var fee = I.fee ? (I.fee + ' AED') : (l === 'ar' ? '[المبلغ] AED' : '[Fee] AED');
-  var edge = l === 'ar' ? 'border-right' : 'border-left';
-  var align = l === 'ar' ? 'right' : 'left';
-  var tInfo = jan2027TagInfo(I && I.country);
+  var fee = I.fee ? I.fee + ' AED' : (l === 'ar' ? '[المبلغ] AED' : '[Fee] AED');
+  var rtl = l === 'ar' ? 'border-right' : 'border-left';
+  var resolvedPhase = resolvePhaseForCountry(phase, I && I.country);
+  var p = (resolvedPhase && resolvedPhase[l]) || {};
   var defCode = defaultCodeFor(I && I.country, c, I && I.phaseIx);
   var displayCode = hasCustomPromoInput(I && I.code) ? String(I.code).trim() : (defCode || 'PROMO15');
-  var offerText = ((dis && dis[l]) ? dis[l] : (l === 'ar' ? '<strong>استخدم كود ({CODE})</strong> — ' + tInfo.capAr : '<strong>Use code ({CODE})</strong> — ' + tInfo.capEn)).replace(/\{CODE\}/g, displayCode);
-  var hashtags = (resolvedPhase && resolvedPhase.countryHashtags && resolvedPhase.countryHashtags[I && I.country]) || (resolvedPhase && resolvedPhase.hashtags) || (c && c.hashtags) || '#noon #noonDeals';
-  var briefAr = (c && c.briefUrlAr) || 'https://drive.google.com/file/d/1uDuBzP_am3QjJN-gzPkbv3ksoe-wqKWH/view?usp=drive_link';
-  var briefEn = (c && c.briefUrlEn) || 'https://drive.google.com/file/d/17AlOSQJHdgnLQQU0rQKJoKVqbEvLgYsE/view?usp=drive_link';
-  var guideUrl = (c && c.guideUrl) || 'https://drive.google.com/file/d/1P90keB5KUI1Why8l2_FqvuzxPBJ5mAK9/view';
-  var logoUrl = (c && c.logoUrl) || 'https://drive.google.com/drive/folders/17Mp6al1btsHeSDRo19z6J0DLT4177JAS';
+  var hasCode = !!displayCode;
+  var actionHtml = String(p.action || '').replace(/\{CODE\}/g, displayCode).replace(/\s+•\s+/g, '<br>• ');
+  if (hasCode) {
+    actionHtml += (l === 'ar'
+      ? '<br>• الترويج لكود الخصم الخاص بالحملة (<strong>' + displayCode + '</strong>) عبر الفيديو وعلى الشاشة وفي الكابشن والستوري.'
+      : '<br>• Promote campaign promo code (<strong>' + displayCode + '</strong>) in spoken audio, on-screen text, caption &amp; Stories.');
+  }
   var portalLink = ((c && c.portalUrl) || 'https://noon-invoice.vercel.app/') + (((c && c.portalUrl) || '').indexOf('?') === -1 ? '?' : '&') + 'month=January';
-  var kpiHtml = activeKpiTermsBlock(I.kpi, l, 'noon', 'فريق نون', false);
+  var logoUrl = (c && c.logoUrl) || 'https://drive.google.com/drive/folders/17Mp6al1btsHeSDRo19z6J0DLT4177JAS';
+  var guideUrl = (c && c.guideUrl) || 'https://drive.google.com/file/d/1P90keB5KUI1Why8l2_FqvuzxPBJ5mAK9/view';
+  var briefBlock = decOptionalBriefBlock(c, l, rtl, false);
+  var optDiscountHtml = hasCode ? (decDiscountBox(dis, displayCode, l, st) + '<br>') : '';
 
   if (l === 'ar') {
-    return '<div style="font-family:Cairo,Segoe UI,Arial,sans-serif; color:#334155; font-size:13.5px; line-height:1.75; direction:rtl; text-align:right;">' +
-      '<div style="background:#FEEE00; padding:16px 20px; border-radius:10px; border-bottom:4px solid #141416; margin-bottom:18px; text-align:center;">' +
-        '<div style="font-size:11px; font-weight:800; color:#27272A; letter-spacing:0.3px;">تأكيد تعاون رسمي — شركة نون (noon ROGCC)</div>' +
-        '<div style="font-size:19px; font-weight:900; color:#0F172A; margin:3px 0;">حملة نون لدول الخليج — يناير 2027</div>' +
-        '<div style="font-size:11.5px; font-weight:700; color:#27272A;">' + tInfo.ar + ' &nbsp;•&nbsp; فترة الحملة: 1 – 31 يناير 2027</div>' +
-      '</div>' +
+    var objectivesAr = [
+      'زيادة تنزيلات تطبيق نون في أسواق الخليج (ROGCC).',
+      'توجيه الزيارات إلى صفحات الفئات عبر اللافتات (Banners) المخصصة داخل التطبيق.',
+      'الترويج للمنتجات المحددة (SKUs) من نون في جميع تنسيقات الفيديو.'
+    ];
+    if (hasCode) {
+      objectivesAr.push('الترويج لكود الخصم الخاص بالحملة (<strong>' + displayCode + '</strong>) عبر جميع تنسيقات المحتوى.');
+    }
+    var guidelinesAr = [
+      '<strong>الرسائل الأساسية:</strong> التسوق مباشرة عبر تطبيق نون، تحميل التطبيق لاستكشاف العروض عبر البانر المخصص داخل التطبيق' + (hasCode ? '، واستخدام كود الخصم (<strong>' + displayCode + '</strong>).' : '.'),
+      '<strong>الأسلوب والتنفيذ:</strong> فيديوهات قصيرة / ريلز سريعة الإيقاع مع خطّاف (Hook) قوي في أول 3 ثوانٍ ودمج طبيعي لنمط الحياة.',
+      '<strong>يجب إظهار/ذكر التالي بوضوح:</strong><br>&nbsp;&nbsp;1. تسجيل شاشة واضح لتطبيق نون يظهر بنر المرحلة المخصصة<br>&nbsp;&nbsp;2. وضوح وتجربة المنتجات المحددة (SKUs) داخل الفيديو<br>&nbsp;&nbsp;3. دعوة واضحة للمشاهدين (تحميل التطبيق، الضغط على البانر، استكشاف الفئة' + (hasCode ? '، استخدام كود ' + displayCode : '') + ')<br>&nbsp;&nbsp;4. كتابة كلمة <strong>noon</strong> بحروف صغيرة دائماً (noon وليس NOON أو Noon)'
+    ];
+    var kpiBlockAr = activeKpiTermsBlock(I.kpi, l, 'noon', 'فريق نون', false);
+
+    return '<div style="color:#1E293B; line-height:1.75; direction:rtl; text-align:right;">' +
       'مرحباً <strong>' + inf + '</strong>،<br><br>' +
-      'يسعدنا التعاون معك في <strong>' + c.nameAr + '</strong> داخل <strong>' + tInfo.ar + '</strong>. يلخّص هذا الإيميل شروط التعاقد والمخرجات والجدول الزمني والدفعات، بينما تجد كافة التفاصيل الإبداعية الكاملة في ملفات البريف المرفقة أدناه.<br>' +
-      '<div style="background:#F8FAFC; border:1px solid #E2E8F0; ' + edge + ':4px solid #0284C7; border-radius:8px; padding:13px 15px; margin:16px 0;">' +
-        '<div style="font-size:11.5px; font-weight:800; color:#0369A1; margin-bottom:3px;">المرحلة المخصصة لك</div>' +
-        '<div style="font-size:14.5px; font-weight:800; color:#0F172A;">' + (p.title || '') + ' &nbsp;<span style="color:#C2410C; font-size:12.5px;">(' + (p.date || '') + ')</span></div>' +
-        '<div style="font-size:12.8px; color:#334155; margin-top:4px;"><strong>الفئات:</strong> ' + (p.categories || '') + '</div>' +
-        '<div style="font-size:12.5px; color:#475569; margin-top:4px;"><strong>التركيز الأساسي:</strong> تحميل تطبيق noon، تسجيل شاشة مباشر لبنر المرحلة، تجربة الـ SKUs المحددة، وذكر كود <strong>' + displayCode + '</strong>.</div>' +
+      'نأمل أن تكون بخير ✨<br><br>' +
+      'يسعدنا التعاون معك في <strong>' + c.nameAr + '</strong> في دول الخليج (قطر، الكويت، البحرين، وعُمان).<br><br>' +
+      'تهدف هذه الحملة إلى زيادة عمليات تثبيت تطبيق نون، واستكشاف الفئات، والمشتريات في أسواق الخليج (ROGCC) عبر محتوى صانعي المحتوى خلال الفترة من 1 إلى 31 يناير 2027 وفق جدول المراحل المعتمد، مع الترويج لفئات المنتجات والمنتجات المختارة (SKUs) وتوجيه الجمهور للبانرات المخصصة داخل التطبيق.<br><br>' +
+      '<strong>أهداف الحملة</strong><br>' + objectivesAr.map(function (b) { return '• ' + b; }).join('<br>') + '<br><br>' +
+      '<strong>مرحلة الحملة المخصصة لك</strong><br>' + phaseBox(resolvedPhase, l) +
+      '<div style="background-color: #f0f9ff; padding: 12px 14px; ' + rtl + ': 3px solid #38bdf8; border-radius: 6px; margin: 10px 0 16px 0; font-size: 13.5px; color: #0f172a; line-height: 1.65;">' +
+      '<strong style="color: #0369a1;">🎬 متطلبات المحتوى والتفاصيل المقترحة للمرحلة:</strong><br>• ' + actionHtml +
       '</div>' +
-      '<div style="background:#FFFBEB; border:1px solid #FDE68A; ' + edge + ':4px solid #D97706; border-radius:8px; padding:13px 15px; margin:14px 0;">' +
-        '<div style="font-size:11.5px; font-weight:800; color:#B45309; margin-bottom:5px;">كود الخصم الفعّال (جميع الفئات والمستخدمين)</div>' +
-        '<div style="display:inline-block; background:#FFFFFF; border:1.5px dashed #D97706; color:#B45309; font-size:16px; font-weight:900; letter-spacing:1.2px; padding:2px 12px; border-radius:6px; margin-bottom:6px;">' + displayCode + '</div>' +
-        '<div style="font-size:13px; color:#78350F;">' + offerText + '</div>' +
-        '<div style="font-size:11.8px; color:#92400E; border-top:1px solid #FDE68A; margin-top:8px; padding-top:6px;"><strong>القاعدة الذهبية:</strong> يظهر الكود في 4 مواضع معاً (منطوقاً في الفيديو، نصاً على الشاشة 3+ ثوانٍ، أول سطرين في الكابشن، وستوري برابط مباشر).</div>' +
-      '</div>' +
-      '<table style="width:100%; border-collapse:collapse; margin:16px 0; font-size:12.8px; border:1px solid #E2E8F0; border-radius:8px; overflow:hidden;">' +
-        '<tr style="background:#141416;"><th colspan="2" style="padding:8px 12px; color:#FEEE00; text-align:' + align + '; font-size:12.5px;">ملخص المخرجات والجدول الزمني والتعاقد</th></tr>' +
-        '<tr style="background:#FFFFFF;"><td style="width:34%; padding:8px 12px; border-bottom:1px solid #E2E8F0; font-weight:800; color:#0F172A;">المنصة المتفق عليها</td><td style="padding:8px 12px; border-bottom:1px solid #E2E8F0; color:#334155;">' + esc(I.platform || 'Instagram Reels / TikTok') + '</td></tr>' +
-        '<tr style="background:#F8FAFC;"><td style="padding:8px 12px; border-bottom:1px solid #E2E8F0; font-weight:800; color:#0F172A;">المخرجات (ملفان)</td><td style="padding:8px 12px; border-bottom:1px solid #E2E8F0; color:#334155;">ريلز / فيديو قصير (9:16) + ستوري داعمة — تسليم <strong>نسختين:</strong> (1) الفيديو المعدل بالكامل + (2) النسخة الخام (RAW) بدون نصوص أو فلاتر</td></tr>' +
-        '<tr style="background:#FFFFFF;"><td style="padding:8px 12px; border-bottom:1px solid #E2E8F0; font-weight:800; color:#0F172A;">تسليم المسودة والنشر</td><td style="padding:8px 12px; border-bottom:1px solid #E2E8F0; color:#334155;">تسليم المسودة: <strong>' + sub + '</strong> &nbsp;|&nbsp; النشر (Go Live): <strong>' + live + '</strong><br><span style="color:#B91C1C; font-weight:700; font-size:12px;">يُمنع النشر قبل استلام الموافقة الخطية الصريحة على الفيديو والكابشن.</span></td></tr>' +
-        '<tr style="background:#F8FAFC;"><td style="padding:8px 12px; border-bottom:1px solid #E2E8F0; font-weight:800; color:#0F172A;">التاج ودعوات Collab</td><td style="padding:8px 12px; border-bottom:1px solid #E2E8F0; color:#334155;">إرسال دعوة تعاون إلزامية إلى: <strong style="color:#0369A1;">' + tInfo.tag + '</strong> + <strong style="color:#0369A1;">@noon</strong> + <strong style="color:#0369A1;">@noon_uae</strong></td></tr>' +
-        '<tr style="background:#FFFFFF;"><td style="padding:8px 12px; border-bottom:1px solid #E2E8F0; font-weight:800; color:#0F172A;">هاشتاجات المرحلة</td><td style="padding:8px 12px; border-bottom:1px solid #E2E8F0; color:#0284C7; font-weight:700; direction:ltr; text-align:' + align + ';">' + hashtags + '</td></tr>' +
-        '<tr style="background:#F8FAFC;"><td style="padding:8px 12px; font-weight:800; color:#0F172A;">التزام الهوية</td><td style="padding:8px 12px; color:#334155;">ظهور شعار noon الرسمي عند <strong>00:03–00:04 لمدة 5 ثوانٍ فقط ثم يختفي</strong> (<a href="' + logoUrl + '" target="_blank" style="color:#0284C7; font-weight:700;">تحميل الشعار الرسمي</a>) وكتابة <strong>noon</strong> بحروف صغيرة دائماً.</td></tr>' +
-      '</table>' +
-      '<div style="background:#EFF6FF; border:1px solid #BFDBFE; ' + edge + ':4px solid #0284C7; border-radius:8px; padding:12px 15px; margin:14px 0;">' +
-        '<div style="font-size:12.5px; font-weight:800; color:#0369A1; margin-bottom:6px;">البريف الرسمي المفصل (PDF) ودليل التصوير</div>' +
-        '<div style="font-size:12.8px; line-height:1.9;">' +
-          '• <strong>البريف بالعربية (PDF):</strong> <a href="' + briefAr + '" target="_blank" style="color:#0284C7; font-weight:700; text-decoration:none; border-bottom:1px solid #7DD3FC;">اضغط هنا لفتح البريف العربي</a><br>' +
-          '• <strong>البريف بالإنجليزية (PDF):</strong> <a href="' + briefEn + '" target="_blank" style="color:#0284C7; font-weight:700; text-decoration:none; border-bottom:1px solid #7DD3FC;">اضغط هنا لفتح البريف الإنجليزي</a><br>' +
-          '• <strong>الدليل الإبداعي (افعل ولا تفعل):</strong> <a href="' + guideUrl + '" target="_blank" style="color:#0284C7; font-weight:700; text-decoration:none; border-bottom:1px solid #7DD3FC;">اضغط هنا لمشاهدة دليل التصوير</a>' +
-        '</div>' +
-      '</div>' +
-      '<div style="background:#F0FDF4; border:1px solid #BBF7D0; ' + edge + ':4px solid #16A34A; border-radius:8px; padding:13px 15px; margin:14px 0;">' +
-        '<div style="font-size:12.5px; font-weight:800; color:#15803D; margin-bottom:5px;">الشروط التجارية والدفع ومؤشر المشاهدات (KPI)</div>' +
-        '<div style="font-size:13px; color:#0F172A; margin-bottom:6px;"><strong>قيمة الحملة المتفق عليها:</strong> ' + fee + '</div>' +
-        '<div style="font-size:12.6px; color:#166534; margin-bottom:8px;">سيتم تحويل المبلغ إلى حسابك البنكي خلال مدة تتراوح بين <strong>شهر إلى شهر ونصف بحد أقصى</strong> (30 – 45 يوماً) من انتهاء الحملة (بعد 31 يناير 2027) عبر <a href="' + portalLink + '" target="_blank" style="color:#15803D; font-weight:800; text-decoration:none; border-bottom:1px solid #86EFAC;">بورتال فواتير noon (شهر يناير)</a>.</div>' +
-        '<div style="font-size:12.2px; color:#334155; border-top:1px solid #BBF7D0; padding-top:8px;">' + kpiHtml + '</div>' +
-      '</div>' +
-      '<div style="margin-top:16px;">يُرجى الرد لتأكيد توفرك وموافقتك على الشروط والجدول الزمني أعلاه، وسنرسل لك قائمة الـ SKUs المخصصة فوراً.<br><br>مع خالص التحيات،<br><strong>' + I.sender + '</strong><br><span style="color:#64748B;">فريق تسويق المؤثرين — noon ROGCC</span></div>' +
+      optDiscountHtml +
+      collabAndHashtagsBox(c, I, l) +
+      decBrandGuidelinesBox(c, I, l) +
+      '<strong>إرشادات المحتوى والعناصر الإلزامية</strong><br>' + guidelinesAr.map(function (b) { return '• ' + b; }).join('<br>') + '<br><br>' +
+      '<strong>المخرجات المطلوبة (Deliverables)</strong><br>' +
+      '• <strong>ريلز / فيديوهات قصيرة (Short Videos / Reels)</strong> — المنصة المتفق عليها: <strong>' + esc(I.platform || 'Instagram Reels / TikTok') + '</strong><br>' +
+      '• ستوري داعمة لكل فيديو برابط مباشر للتطبيق<br>' +
+      '• تسليم <strong>ملفين للفيديو:</strong> (1) الفيديو المعدل بالكامل (موسيقى، نصوص، مؤثرات) + (2) النسخة الخام (RAW) بدون نصوص أو فلاتر<br>' +
+      '• تحميل الشعار الرسمي (يلتزم بقاعدة الـ 5 ثوانٍ في الثانية 3–4 ثم يختفي): <a href="' + logoUrl + '" target="_blank" style="color:#0284c7; font-weight:bold;">ملف شعارات نون الرسمية</a><br><br>' +
+      '<strong>التسليم والجدول الزمني والموافقة المسبقة</strong><br>' +
+      'نحتاج إلى استلام مسودة الفيديو والكابشن للمراجعة بحلول <strong>' + sub + '</strong> كحد أقصى، حيث سيتم النشر المباشر في <strong>' + live + '</strong> (ضمن نافذة المرحلة المعتمدة بين 1 و 31 يناير 2027).<br>' +
+      '<strong>الموافقة الخطية المسبقة مطلوبة قبل النشر نهائياً — يُمنع النشر قبل اعتماد المسودة.</strong><br><br>' +
+      '<div style="background-color: #f8fafc; padding: 12px; ' + rtl + ': 3px solid #64748b; border-radius: 6px; margin: 12px 0;"><strong>🎬 الدليل الإبداعي المرجعي (افعل ولا تفعل):</strong><br>👉 <a href="' + guideUrl + '" target="_blank" style="color: #0284c7; text-decoration: none; font-weight: 600; border-bottom: 1px solid #7dd3fc;">اضغط هنا لمشاهدة دليل التصوير الإبداعي</a></div>' +
+      briefBlock +
+      '<strong>تفاصيل الدفع</strong><br>قيمة الحملة: <strong>' + fee + '</strong><br><br>' +
+      'سيتم تحويل المبلغ إلى حسابك البنكي خلال مدة تتراوح بين <strong>شهر إلى شهر ونصف بحد أقصى</strong> (30 – 45 يوماً) من انتهاء الحملة (بعد 31 يناير 2027).<br><br>' +
+      '<div style="background-color: #f0fdf4; padding: 12px; ' + rtl + ': 3px solid #22c55e; border-radius: 6px; margin: 16px 0;"><strong>🧾 الفاتورة المطلوبة:</strong><br>يُرجى إصدار فاتورتك عبر البورتال أدناه — سيتم توليد ملف الـ PDF وتسليمه لفريقنا تلقائياً، ويمكنك الاحتفاظ بنسخة من الفاتورة:<br>🔗 <a href="' + portalLink + '" target="_blank" style="color: #166534; text-decoration: none; font-weight: bold; border-bottom: 1px solid #86efac;">بورتال فواتير نون (شهر يناير)</a></div><br>' +
+      '<strong>ملاحظات هامة ومؤشرات الأداء (KPIs)</strong><br>' + kpiBlockAr + '<br><br>' +
+      '<strong>الخطوات التالية</strong><br>يُرجى تأكيد مدى توفرك وموافقتك على المشاركة في هذه الحملة.<br><br>إذا كان لديك أي استفسار، لا تتردد في التواصل معنا، متحمسون لرؤية إبداعك في حملة يناير!<br><br>' +
+      'مع خالص التحيات،<br><strong>' + I.sender + '</strong><br>فريق تسويق نون' +
     '</div>';
   }
 
-  return '<div style="font-family:Cairo,Segoe UI,Arial,sans-serif; color:#334155; font-size:13.5px; line-height:1.7; direction:ltr; text-align:left;">' +
-    '<div style="background:#FEEE00; padding:16px 20px; border-radius:10px; border-bottom:4px solid #141416; margin-bottom:18px; text-align:center;">' +
-      '<div style="font-size:10.5px; font-weight:800; color:#27272A; letter-spacing:0.6px; text-transform:uppercase;">Official Collaboration Terms — <span style="text-transform:none;">noon</span> ROGCC</div>' +
-      '<div style="font-size:19px; font-weight:900; color:#0F172A; margin:3px 0;">noon ROGCC January Campaign 2027</div>' +
-      '<div style="font-size:11.5px; font-weight:700; color:#27272A;">' + tInfo.en + ' &nbsp;•&nbsp; Campaign Window: January 1 – January 31, 2027</div>' +
-    '</div>' +
+  var objectivesEn = [
+    'Increase noon app downloads across ROGCC markets.',
+    'Drive traffic to category pages via dedicated in-app banners.',
+    'Promote specific SKUs provided by noon across all video formats.'
+  ];
+  if (hasCode) {
+    objectivesEn.push('Promote campaign promo code (<strong>' + displayCode + '</strong>) across all content formats.');
+  }
+  var guidelinesEn = [
+    '<strong>Key Messaging:</strong> Shop directly through the noon app, download the app for exclusive offers, and explore deals through the dedicated in-app banner' + (hasCode ? ' using code (<strong>' + displayCode + '</strong>).' : '.'),
+    '<strong>Style &amp; Format:</strong> Short Videos / Reels — fast-paced, trend-driven, strong 3-second hook with authentic lifestyle integration over hard selling.',
+    '<strong>Must clearly show/mention:</strong><br>&nbsp;&nbsp;1. Native screen recording of the noon app &amp; the dedicated phase banner<br>&nbsp;&nbsp;2. Clear visibility and demonstration of assigned SKUs<br>&nbsp;&nbsp;3. Clear CTA (Download the noon app, click the banner, explore the category' + (hasCode ? ', use code ' + displayCode : '') + ')<br>&nbsp;&nbsp;4. Always spell <strong>"noon"</strong> strictly in lowercase everywhere'
+  ];
+  var kpiBlockEn = activeKpiTermsBlock(I.kpi, l, 'noon', 'فريق نون', false);
+
+  return '<div style="color:#1E293B; line-height:1.75; direction:ltr; text-align:left;">' +
     'Hi <strong>' + inf + '</strong>,<br><br>' +
-    'We’re excited to collaborate with you on the <strong>' + c.nameEn + '</strong> in <strong>' + tInfo.en + '</strong>. This email outlines your commercial terms, deliverables, timeline, and compliance requirements — full creative direction is linked in the official PDF briefs below.<br>' +
-    '<div style="background:#F8FAFC; border:1px solid #E2E8F0; ' + edge + ':4px solid #0284C7; border-radius:8px; padding:13px 15px; margin:16px 0;">' +
-      '<div style="font-size:11px; font-weight:800; color:#0369A1; text-transform:uppercase; margin-bottom:3px;">Assigned Campaign Phase</div>' +
-      '<div style="font-size:14.5px; font-weight:800; color:#0F172A;">' + (p.title || '') + ' &nbsp;<span style="color:#C2410C; font-size:12.5px;">(' + (p.date || '') + ')</span></div>' +
-      '<div style="font-size:12.6px; color:#334155; margin-top:4px;"><strong>Categories:</strong> ' + (p.categories || '') + '</div>' +
-      '<div style="font-size:12.3px; color:#475569; margin-top:4px;"><strong>Core Action:</strong> Drive noon app downloads, include a native screen recording of your phase banner, demonstrate assigned SKUs &amp; promote code <strong>' + displayCode + '</strong>.</div>' +
+    'We hope you’re doing well ✨<br><br>' +
+    'We’re excited to collaborate with you on the <strong>' + c.nameEn + '</strong> across Qatar, Kuwait, Bahrain, and Oman (ROGCC).<br><br>' +
+    'This campaign aims to drive noon app installs, category exploration, and purchases across ROGCC markets between January 1 and January 31, 2027 according to the phased schedule. You will feature specific product categories and assigned SKUs while directing audiences to dedicated in-app banners.<br><br>' +
+    '<strong>Campaign Objectives</strong><br>' + objectivesEn.map(function (b) { return '• ' + b; }).join('<br>') + '<br><br>' +
+    '<strong>Assigned Campaign Phase</strong><br>' + phaseBox(resolvedPhase, l) +
+    '<div style="background-color: #f0f9ff; padding: 12px 14px; ' + rtl + ': 3px solid #38bdf8; border-radius: 6px; margin: 10px 0 16px 0; font-size: 13.5px; color: #0f172a; line-height: 1.65;">' +
+    '<strong style="color: #0369a1;">🎬 Phase Content Requirements &amp; Creative Focus:</strong><br>• ' + actionHtml +
     '</div>' +
-    '<div style="background:#FFFBEB; border:1px solid #FDE68A; ' + edge + ':4px solid #D97706; border-radius:8px; padding:13px 15px; margin:14px 0;">' +
-      '<div style="font-size:11px; font-weight:800; color:#B45309; text-transform:uppercase; margin-bottom:5px;">Active Promo Code (All Categories &amp; All Users)</div>' +
-      '<div style="display:inline-block; background:#FFFFFF; border:1.5px dashed #D97706; color:#B45309; font-size:16px; font-weight:900; letter-spacing:1.2px; padding:2px 12px; border-radius:6px; margin-bottom:6px;">' + displayCode + '</div>' +
-      '<div style="font-size:12.8px; color:#78350F;">' + offerText + '</div>' +
-      '<div style="font-size:11.6px; color:#92400E; border-top:1px solid #FDE68A; margin-top:8px; padding-top:6px;"><strong>Golden Rule:</strong> Feature code ' + displayCode + ' across all 4 touchpoints (spoken aloud, 3+s on-screen text, top 2 caption lines, &amp; Story link sticker).</div>' +
-    '</div>' +
-    '<table style="width:100%; border-collapse:collapse; margin:16px 0; font-size:12.6px; border:1px solid #E2E8F0; border-radius:8px; overflow:hidden;">' +
-      '<tr style="background:#141416;"><th colspan="2" style="padding:8px 12px; color:#FEEE00; text-align:left; font-size:12px; text-transform:uppercase;">Deliverables, Timeline &amp; Compliance Summary</th></tr>' +
-      '<tr style="background:#FFFFFF;"><td style="width:32%; padding:8px 12px; border-bottom:1px solid #E2E8F0; font-weight:800; color:#0F172A;">Agreed Platform</td><td style="padding:8px 12px; border-bottom:1px solid #E2E8F0; color:#334155;">' + esc(I.platform || 'Instagram Reels / TikTok') + '</td></tr>' +
-      '<tr style="background:#F8FAFC;"><td style="padding:8px 12px; border-bottom:1px solid #E2E8F0; font-weight:800; color:#0F172A;">Deliverables (2 Files)</td><td style="padding:8px 12px; border-bottom:1px solid #E2E8F0; color:#334155;">9:16 Short Video / Reel + companion Stories — Submit <strong>2 files:</strong> (1) Fully Edited Video + (2) Clean RAW Footage (no text/filters)</td></tr>' +
-      '<tr style="background:#FFFFFF;"><td style="padding:8px 12px; border-bottom:1px solid #E2E8F0; font-weight:800; color:#0F172A;">Draft &amp; Go-Live Dates</td><td style="padding:8px 12px; border-bottom:1px solid #E2E8F0; color:#334155;">Draft Submission: <strong>' + sub + '</strong> &nbsp;|&nbsp; Scheduled Go-Live: <strong>' + live + '</strong><br><span style="color:#B91C1C; font-weight:700; font-size:11.8px;">Explicit written approval on draft &amp; caption is strictly required prior to posting.</span></td></tr>' +
-      '<tr style="background:#F8FAFC;"><td style="padding:8px 12px; border-bottom:1px solid #E2E8F0; font-weight:800; color:#0F172A;">Tag &amp; Collab Invites</td><td style="padding:8px 12px; border-bottom:1px solid #E2E8F0; color:#334155;">Mandatory Collab invite to: <strong style="color:#0369A1;">' + tInfo.tag + '</strong> + <strong style="color:#0369A1;">@noon</strong> + <strong style="color:#0369A1;">@noon_uae</strong></td></tr>' +
-      '<tr style="background:#FFFFFF;"><td style="padding:8px 12px; border-bottom:1px solid #E2E8F0; font-weight:800; color:#0F172A;">Phase Hashtags</td><td style="padding:8px 12px; border-bottom:1px solid #E2E8F0; color:#0284C7; font-weight:700;">' + hashtags + '</td></tr>' +
-      '<tr style="background:#F8FAFC;"><td style="padding:8px 12px; font-weight:800; color:#0F172A;">Brand Compliance</td><td style="padding:8px 12px; color:#334155;">Official noon logo strictly at <strong>00:03–00:04 for 5 seconds only</strong> (<a href="' + logoUrl + '" target="_blank" style="color:#0284C7; font-weight:700;">Official Logos</a>), and always spell <strong>noon</strong> in lowercase.</td></tr>' +
-    '</table>' +
-    '<div style="background:#EFF6FF; border:1px solid #BFDBFE; ' + edge + ':4px solid #0284C7; border-radius:8px; padding:12px 15px; margin:14px 0;">' +
-      '<div style="font-size:12px; font-weight:800; color:#0369A1; text-transform:uppercase; margin-bottom:6px;">Full Campaign Brief (PDF) &amp; Creative Guide</div>' +
-      '<div style="font-size:12.6px; line-height:1.9;">' +
-        '• <strong>English Brief (PDF):</strong> <a href="' + briefEn + '" target="_blank" style="color:#0284C7; font-weight:700; text-decoration:none; border-bottom:1px solid #7DD3FC;">Open English Brief (Google Drive)</a><br>' +
-        '• <strong>Arabic Brief (PDF):</strong> <a href="' + briefAr + '" target="_blank" style="color:#0284C7; font-weight:700; text-decoration:none; border-bottom:1px solid #7DD3FC;">Open Arabic Brief (Google Drive)</a><br>' +
-        '• <strong>Creative Do\'s &amp; Don\'ts Guide:</strong> <a href="' + guideUrl + '" target="_blank" style="color:#0284C7; font-weight:700; text-decoration:none; border-bottom:1px solid #7DD3FC;">Watch Creative Reference Guide</a>' +
-      '</div>' +
-    '</div>' +
-    '<div style="background:#F0FDF4; border:1px solid #BBF7D0; ' + edge + ':4px solid #16A34A; border-radius:8px; padding:13px 15px; margin:14px 0;">' +
-      '<div style="font-size:12px; font-weight:800; color:#15803D; text-transform:uppercase; margin-bottom:5px;">Commercial Terms, Payment &amp; KPIs</div>' +
-      '<div style="font-size:12.8px; color:#0F172A; margin-bottom:6px;"><strong>Agreed Campaign Fee:</strong> ' + fee + '</div>' +
-      '<div style="font-size:12.4px; color:#166534; margin-bottom:8px;">The payment will be transferred to your bank account within <strong>1 to 1.5 months maximum</strong> (30–45 days max) after the campaign ends (post January 31, 2027) via the <a href="' + portalLink + '" target="_blank" style="color:#15803D; font-weight:800; text-decoration:none; border-bottom:1px solid #86EFAC;">noon Invoice Portal (January)</a>.</div>' +
-      '<div style="font-size:12px; color:#334155; border-top:1px solid #BBF7D0; padding-top:8px;">' + kpiHtml + '</div>' +
-    '</div>' +
-    '<div style="margin-top:16px;">Please reply to confirm your availability and agreement to the terms and timeline above, and we’ll share your assigned SKU list right away.<br><br>Best regards,<br><strong>' + I.sender + '</strong><br><span style="color:#64748B;">Influencer Marketing Team — noon ROGCC</span></div>' +
+    optDiscountHtml +
+    collabAndHashtagsBox(c, I, l) +
+    decBrandGuidelinesBox(c, I, l) +
+    '<strong>Content Guidelines &amp; Mandatory Elements</strong><br>' + guidelinesEn.map(function (b) { return '• ' + b; }).join('<br>') + '<br><br>' +
+    '<strong>Deliverables</strong><br>' +
+    '• <strong>Short Videos / Reels</strong> (Primary Format — Agreed Platform: <strong>' + esc(I.platform || 'Instagram Reels / TikTok') + '</strong>)<br>' +
+    '• Companion Stories supporting each Reel<br>' +
+    '• Submit <strong>2 files for the video:</strong> (1) Fully Edited Video (music, text, effects) + (2) RAW Footage (unedited, no filters, no text)<br>' +
+    '• Official noon Logo (5-second rule at 00:03–00:04 then hide): <a href="' + logoUrl + '" target="_blank" style="color:#0284c7; font-weight:bold;">Download Official noon Logos</a><br><br>' +
+    '<strong>Submission, Timeline &amp; Pre-Approval</strong><br>' +
+    'We need your draft video and caption for review by <strong>' + sub + '</strong> at the latest, with scheduled Go Live on <strong>' + live + '</strong> (strictly within your assigned January 1 – 31, 2027 phase window).<br>' +
+    '<strong>Explicit written approval is strictly required before posting.</strong><br><br>' +
+    '<div style="background-color: #f8fafc; padding: 12px; ' + rtl + ': 3px solid #64748b; border-radius: 6px; margin: 12px 0;"><strong>🎬 Creative Reference Guide (Do\'s &amp; Don\'ts):</strong><br>👉 <a href="' + guideUrl + '" target="_blank" style="color: #0284c7; text-decoration: none; font-weight: 600; border-bottom: 1px solid #7dd3fc;">Click Here to Watch the Creative Guide</a></div>' +
+    briefBlock +
+    '<strong>Payment Details</strong><br>Campaign fee: <strong>' + fee + '</strong><br><br>' +
+    'The payment will be transferred to your bank account within <strong>1 to 1.5 months maximum</strong> (30–45 days max) after the campaign ends (post January 31, 2027).<br><br>' +
+    '<div style="background-color: #f0fdf4; padding: 12px; ' + rtl + ': 3px solid #22c55e; border-radius: 6px; margin: 16px 0;"><strong>🧾 Invoice Submission:</strong><br>Please generate your invoice through our portal below — your PDF is created and delivered to our team automatically, and you keep a copy:<br>🔗 <a href="' + portalLink + '" target="_blank" style="color: #166534; text-decoration: none; font-weight: bold; border-bottom: 1px solid #86efac;">noon Invoice Portal (January)</a></div><br>' +
+    '<strong>Notes &amp; KPIs</strong><br>' + kpiBlockEn + '<br><br>' +
+    '<strong>Next Steps</strong><br>Please confirm your availability and interest in participating in this campaign.<br><br>If you have any questions, feel free to reach out — we\'d love to see your creative take on the January campaign!<br><br>Best regards,<br><strong>' + I.sender + '</strong><br>noon Marketing Team' +
   '</div>';
 }
 
@@ -3577,11 +3619,8 @@ function buildJan2027Brief(c, I, phase, dis, l, STATIC) {
 
   if (l === 'ar') {
     return '<div style="font-family:Cairo,Segoe UI,Arial,sans-serif; color:#334155; font-size:13px; line-height:1.7; direction:rtl; text-align:right;">' +
-      '<div style="background:#FEEE00; padding:16px 18px; border-radius:10px; border-bottom:4px solid #141416; margin-bottom:16px; text-align:center;">' +
-        '<div style="font-size:10.5px; font-weight:800; color:#27272A;">بريف المؤثرين الرسمي — شركة نون (noon ROGCC)</div>' +
-        '<div style="font-size:18.5px; font-weight:900; color:#0F172A; margin:2px 0;">حملة نون لدول الخليج — يناير 2027</div>' +
-        '<div style="font-size:11px; font-weight:700; color:#27272A;">' + tInfo.ar + ' &nbsp;•&nbsp; 1 – 31 يناير 2027 &nbsp;•&nbsp; كود الخصم: ' + displayCode + '</div>' +
-      '</div>' +
+      '<div style="font-size:15px; font-weight:800; color:#0F172A; margin-bottom:2px;">' + c.nameAr + '</div>' +
+      '<div style="font-size:12px; font-weight:600; color:#64748B; margin-bottom:16px;">بريف المؤثر — حملة يناير لدول الخليج (ROGCC)</div>' +
       jan2027SectionBar('01', 'نظرة عامة والفئات الثمان المميزة', '#141416', l) +
       '<div style="font-size:12.6px; margin-bottom:8px;">تهدف حملة يناير 2027 في دول الخليج (ROGCC) إلى زيادة تنزيلات تطبيق noon، وتعزيز استكشاف الفئات الموسمية الكبرى، وتحفيز المشتريات عبر محتوى واقعي يبرز الـ SKUs المحددة وكود <strong>' + displayCode + '</strong>.</div>' +
       '<table style="width:100%; border-collapse:collapse; font-size:12px;">' +
@@ -3651,11 +3690,8 @@ function buildJan2027Brief(c, I, phase, dis, l, STATIC) {
   }
 
   return '<div style="font-family:Cairo,Segoe UI,Arial,sans-serif; color:#334155; font-size:13px; line-height:1.68; direction:ltr; text-align:left;">' +
-    '<div style="background:#FEEE00; padding:16px 18px; border-radius:10px; border-bottom:4px solid #141416; margin-bottom:16px; text-align:center;">' +
-      '<div style="font-size:10px; font-weight:800; color:#27272A; text-transform:uppercase; letter-spacing:0.6px;">Official Influencer Campaign Brief — <span style="text-transform:none;">noon</span> ROGCC</div>' +
-      '<div style="font-size:18.5px; font-weight:900; color:#0F172A; margin:2px 0;">noon ROGCC January Campaign 2027</div>' +
-      '<div style="font-size:11px; font-weight:700; color:#27272A;">' + tInfo.en + ' &nbsp;•&nbsp; Jan 1 – Jan 31, 2027 &nbsp;•&nbsp; Active Code: ' + displayCode + '</div>' +
-    '</div>' +
+    '<div style="font-size:15px; font-weight:800; color:#0F172A; margin-bottom:2px;">' + c.nameEn + '</div>' +
+    '<div style="font-size:12px; font-weight:600; color:#64748B; margin-bottom:16px; text-transform:uppercase; letter-spacing:0.8px;">Influencer Brief — ROGCC January Campaign</div>' +
     jan2027SectionBar('01', 'Campaign Overview & 8 Featured Categories', '#141416', l) +
     '<div style="font-size:12.4px; margin-bottom:8px;">This January 2027 ROGCC campaign drives noon app installs, seasonal category exploration, and hero SKU purchases through authentic creator content featuring code <strong>' + displayCode + '</strong>.</div>' +
     '<table style="width:100%; border-collapse:collapse; font-size:12px;">' +
@@ -4146,7 +4182,8 @@ function decDiscountBox(dis, code, l, st) {
 
 function decBrandGuidelinesBox(c, I, l) {
   var rtl = l === 'ar' ? 'border-right' : 'border-left';
-  var isDecBox = !!(c && (c.brandProfile === 'noon_dec' || c.id === 'dec2026'));
+  var isJanBox = !!(c && (c.brandProfile === 'noon_jan2027' || c.id === 'jan2027'));
+  var isDecBox = !!(c && (c.brandProfile === 'noon_dec' || c.id === 'dec2026')) || isJanBox;
   var fallbackBoxCode = (isDecBox && !c.optionalPromo) ? defaultCodeFor(I && I.country, c, I && I.phaseIx) : '';
   var effectiveBoxCode = hasCustomPromoInput(I && I.code) ? String(I.code).trim() : fallbackBoxCode;
   var hasCode = !!effectiveBoxCode;
@@ -4156,7 +4193,7 @@ function decBrandGuidelinesBox(c, I, l) {
   if (l === 'ar') {
     return '<div style="background-color: #fffdf0; ' + rtl + ': 4px solid #d97706; padding: 16px; border-radius: 8px; margin: 18px 0;">' +
       '<div style="color: #b45309; font-size: 14.5px; font-weight: 800; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">' +
-      '<span>🎬</span> القواعد الإرشادية لهوية نون وتصوير الفيديو (ROGCC — ديسمبر 2026)' +
+      '<span>🎬</span> القواعد الإرشادية لهوية نون وتصوير الفيديو (' + (isJanBox ? 'ROGCC — يناير 2027' : 'ROGCC — ديسمبر 2026') + ')' +
       '</div>' +
       '<div style="font-size: 13.5px; color: #78350f; line-height: 1.7; margin-bottom: 12px;">' +
       '<strong>🚨 شروط إلزامية لاعتماد الفيديو:</strong><br>' +
@@ -4592,7 +4629,7 @@ function collabAndHashtagsBox(c, I, l) {
     return dubaiMallCollabBox(c, I, l);
   }
   var rtl = l === 'ar' ? 'border-right' : 'border-left';
-  var isDec = !!(c && (c.brandProfile === 'noon_dec' || c.id === 'dec2026'));
+  var isDec = !!(c && (c.brandProfile === 'noon_dec' || c.id === 'dec2026' || c.brandProfile === 'noon_jan2027' || c.id === 'jan2027'));
   var countryTagMap = isDec
     ? { QA: '@noon_Qar', KW: '@noon_kuwt', BH: '@noon_bahr', OM: '@noon_Omn', AE: '@noon_uae', SA: '@noon_ksa' }
     : { QA: '@noon_qar', KW: '@noon_kuwt', BH: '@noon.bahr', OM: '@noon_omn', AE: '@noon_uae', SA: '@noon_ksa' };
@@ -7124,13 +7161,13 @@ if (typeof window !== 'undefined' && ((__BOOT && __BOOT.openAdmin) || (window.lo
   var running = true;
   var rafId = null;
   var pulseBoost = 0;
-  var targetAccentHex = 0xfeee00;
   var mouseX = 0;
   var mouseY = 0;
+  var smoothMX = 0;
+  var smoothMY = 0;
 
-  window.__noon3dPulse = function (hex) {
+  window.__noon3dPulse = function () {
     pulseBoost = 1.0;
-    if (typeof hex === 'number') targetAccentHex = hex;
   };
 
   function updateToggleBtn() {
@@ -7149,224 +7186,283 @@ if (typeof window !== 'undefined' && ((__BOOT && __BOOT.openAdmin) || (window.lo
     }
   };
 
-  function initFallback2D(canvas, stage) {
+  /* Magnetic 3D logo tilt + subtle panel specular light tracking */
+  function initMicroInteractions() {
+    var logo = document.getElementById('noonLogo');
+    if (logo) {
+      logo.addEventListener('pointermove', function (e) {
+        var r = logo.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        var px = (e.clientX - r.left) / r.width - 0.5;
+        var py = (e.clientY - r.top) / r.height - 0.5;
+        logo.style.transform = 'perspective(420px) rotateX(' + (-py * 18).toFixed(2) + 'deg) rotateY(' + (px * 18).toFixed(2) + 'deg) scale(1.06)';
+      }, { passive: true });
+      logo.addEventListener('pointerleave', function () {
+        logo.style.transform = 'perspective(420px) rotateX(0deg) rotateY(0deg) scale(1)';
+      }, { passive: true });
+    }
+
+    var glassTargets = document.querySelectorAll('.app-header, .card');
+    glassTargets.forEach(function (el) {
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        el.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+        el.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+      }, { passive: true });
+    });
+  }
+
+  /* Calm 2D Canvas silk-gradient fallback if WebGL is unavailable */
+  function initFallback2D(canvas) {
     var ctx = null;
     try { ctx = canvas.getContext('2d'); } catch (e) { return; }
     if (!ctx) return;
     var t = 0;
+
     function resize() {
-      var rect = stage.getBoundingClientRect();
-      canvas.width = Math.max(1, Math.floor(rect.width));
-      canvas.height = Math.max(1, Math.floor(rect.height));
+      canvas.width = Math.max(1, window.innerWidth);
+      canvas.height = Math.max(1, window.innerHeight);
     }
     resize();
     window.addEventListener('resize', resize);
 
-    function drawFrame() {
+    function draw() {
       rafId = null;
       if (!running || document.hidden) return;
-      t += 0.012 + pulseBoost * 0.04;
-      pulseBoost *= 0.94;
+      t += 0.004 + pulseBoost * 0.012;
+      pulseBoost *= 0.95;
+      smoothMX += (mouseX - smoothMX) * 0.03;
+      smoothMY += (mouseY - smoothMY) * 0.03;
+
       var w = canvas.width, h = canvas.height;
-      ctx.clearRect(0, 0, w, h);
-      var centers = [[w * 0.09, h * 0.52], [w * 0.91, h * 0.48]];
-      for (var i = 0; i < centers.length; i++) {
-        var cx = centers[i][0] + mouseX * (i === 0 ? 12 : -12);
-        var cy = centers[i][1] + mouseY * 8;
-        ctx.save();
-        ctx.translate(cx, cy);
-        ctx.rotate(t * (i === 0 ? 0.55 : -0.45));
-        ctx.strokeStyle = i === 0 ? 'rgba(254, 238, 0, 0.24)' : 'rgba(56, 189, 248, 0.24)';
-        ctx.lineWidth = 1.4;
+      ctx.fillStyle = '#05070B';
+      ctx.fillRect(0, 0, w, h);
+
+      for (var layer = 0; layer < 4; layer++) {
         ctx.beginPath();
-        ctx.ellipse(0, 0, 68, 26, 0.35, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.strokeStyle = 'rgba(254, 238, 0, 0.16)';
-        ctx.beginPath();
-        ctx.ellipse(0, 0, 44, 44, 0, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.restore();
+        var baseY = h * (0.42 + layer * 0.13) + smoothMY * (14 + layer * 6);
+        ctx.moveTo(0, h);
+        for (var x = 0; x <= w; x += 28) {
+          var nx = x / w;
+          var y = baseY +
+            Math.sin(nx * 4.2 + t * (1.2 + layer * 0.25) + layer * 1.1) * (28 + layer * 6) +
+            Math.cos(nx * 2.5 - t * 0.8 + smoothMX * 1.5) * 18;
+          ctx.lineTo(x, y);
+        }
+        ctx.lineTo(w, h);
+        ctx.closePath();
+        var alpha = 0.04 + layer * 0.018;
+        ctx.fillStyle = layer === 1
+          ? 'rgba(217, 197, 90, ' + (0.035 + pulseBoost * 0.025) + ')'
+          : 'rgba(28, 37, 56, ' + (alpha + 0.14) + ')';
+        ctx.fill();
       }
-      rafId = requestAnimationFrame(drawFrame);
+      rafId = requestAnimationFrame(draw);
     }
 
-    window.__noon3dResume = function () { if (rafId === null && running && !document.hidden) drawFrame(); };
+    window.__noon3dResume = function () { if (rafId === null && running && !document.hidden) draw(); };
     document.addEventListener('visibilitychange', function () {
-      if (!document.hidden && running && rafId === null) drawFrame();
+      if (!document.hidden && running && rafId === null) draw();
     });
-    drawFrame();
+    draw();
+  }
+
+  /* Create soft Gaussian bokeh orb texture (zero harsh square dots) */
+  function createSoftOrbTexture(THREE) {
+    var size = 64;
+    var c = document.createElement('canvas');
+    c.width = size;
+    c.height = size;
+    var ctx = c.getContext('2d');
+    var g = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+    g.addColorStop(0, 'rgba(255, 249, 214, 0.95)');
+    g.addColorStop(0.28, 'rgba(232, 212, 108, 0.45)');
+    g.addColorStop(0.65, 'rgba(217, 197, 90, 0.08)');
+    g.addColorStop(1, 'rgba(217, 197, 90, 0.0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, size, size);
+    var tex = new THREE.CanvasTexture(c);
+    tex.needsUpdate = true;
+    return tex;
   }
 
   function initThree() {
-    var stage = document.getElementById('noon3dStage');
-    var canvas = document.getElementById('noon3dCanvas');
-    if (!stage || !canvas) return;
+    initMicroInteractions();
+    var canvas = document.getElementById('noon3dBg');
+    if (!canvas) return;
+
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       running = false;
       updateToggleBtn();
     }
 
-    stage.addEventListener('pointermove', function (e) {
-      var r = stage.getBoundingClientRect();
-      if (!r.width || !r.height) return;
-      mouseX = ((e.clientX - r.left) / r.width) * 2 - 1;
-      mouseY = ((e.clientY - r.top) / r.height) * 2 - 1;
+    window.addEventListener('pointermove', function (e) {
+      var w = Math.max(1, window.innerWidth);
+      var h = Math.max(1, window.innerHeight);
+      mouseX = (e.clientX / w) * 2 - 1;
+      mouseY = (e.clientY / h) * 2 - 1;
     }, { passive: true });
 
     var gl = null;
     try {
-      var opts = { canvas: canvas, alpha: true, antialias: true, powerPreference: 'low-power' };
+      var opts = { canvas: canvas, alpha: false, antialias: true, powerPreference: 'low-power' };
       gl = canvas.getContext('webgl2', opts) || canvas.getContext('webgl', opts);
     } catch (e) {
       gl = null;
     }
 
     if (!window.THREE || !gl) {
-      initFallback2D(canvas, stage);
+      initFallback2D(canvas);
       return;
     }
 
     var THREE = window.THREE;
     var renderer;
     try {
-      renderer = new THREE.WebGLRenderer({ canvas: canvas, context: gl, alpha: true, antialias: true });
+      renderer = new THREE.WebGLRenderer({ canvas: canvas, context: gl, alpha: false, antialias: true });
     } catch (e) {
-      initFallback2D(canvas, stage);
+      initFallback2D(canvas);
       return;
     }
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+    renderer.setClearColor(0x05070b, 1);
 
     var scene = new THREE.Scene();
-    var camera = new THREE.PerspectiveCamera(42, 4, 0.1, 100);
-    camera.position.set(0, 0, 9.5);
+    var camera = new THREE.PerspectiveCamera(45, 16 / 9, 0.1, 80);
+    camera.position.set(0, 5.4, 13.5);
+    camera.lookAt(0, -1.1, 0);
 
-    var amb = new THREE.AmbientLight(0xffffff, 0.55);
-    scene.add(amb);
-    var pYellow = new THREE.PointLight(0xfeee00, 1.8, 25);
-    pYellow.position.set(-4.5, 2.5, 5);
-    scene.add(pYellow);
-    var pBlue = new THREE.PointLight(0x38bdf8, 1.5, 25);
-    pBlue.position.set(4.5, -1.8, 5);
-    scene.add(pBlue);
+    var uniforms = {
+      uTime: { value: 0 },
+      uPulse: { value: 0 },
+      uMouse: { value: new THREE.Vector2(0, 0) }
+    };
 
-    function createCluster(xPos, scale) {
-      var group = new THREE.Group();
-      var coreGeo = new THREE.IcosahedronGeometry(1.05 * scale, 0);
-      var coreMat = new THREE.MeshStandardMaterial({
-        color: 0x182235,
-        metalness: 0.72,
-        roughness: 0.28,
-        flatShading: true
-      });
-      var core = new THREE.Mesh(coreGeo, coreMat);
-      group.add(core);
+    var vertexShader = [
+      'uniform float uTime;',
+      'uniform float uPulse;',
+      'uniform vec2 uMouse;',
+      'varying vec2 vUv;',
+      'varying float vHeight;',
+      'varying float vSlope;',
+      'float waveHeight(vec2 p, float t) {',
+      '  float w1 = sin(p.x * 0.24 + t * 0.55) * cos(p.y * 0.20 + t * 0.38) * 1.15;',
+      '  float w2 = sin(p.x * 0.46 - p.y * 0.32 + t * 0.42) * 0.48;',
+      '  float w3 = cos(p.x * 0.13 + p.y * 0.29 - t * 0.28) * 0.72;',
+      '  float distM = length(p - vec2(uMouse.x * 8.0, -uMouse.y * 5.0));',
+      '  float ripple = sin(distM * 0.9 - t * 1.8) * exp(-distM * 0.14) * (0.28 + uPulse * 0.38);',
+      '  return w1 + w2 + w3 + ripple;',
+      '}',
+      'void main() {',
+      '  vUv = uv;',
+      '  vec3 pos = position;',
+      '  float h = waveHeight(pos.xy, uTime);',
+      '  float hx = waveHeight(pos.xy + vec2(0.18, 0.0), uTime);',
+      '  float hy = waveHeight(pos.xy + vec2(0.0, 0.18), uTime);',
+      '  pos.z += h;',
+      '  vHeight = h;',
+      '  vSlope = clamp(length(vec2(hx - h, hy - h)) * 3.8, 0.0, 1.0);',
+      '  gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);',
+      '}'
+    ].join('\n');
 
-      var wireMat = new THREE.MeshBasicMaterial({
-        color: 0xfeee00,
-        wireframe: true,
-        transparent: true,
-        opacity: 0.38
-      });
-      var wire = new THREE.Mesh(new THREE.IcosahedronGeometry(1.18 * scale, 0), wireMat);
-      group.add(wire);
+    var fragmentShader = [
+      'uniform float uTime;',
+      'uniform float uPulse;',
+      'uniform vec2 uMouse;',
+      'varying vec2 vUv;',
+      'varying float vHeight;',
+      'varying float vSlope;',
+      'void main() {',
+      '  float hNorm = clamp((vHeight + 2.2) / 4.4, 0.0, 1.0);',
+      '  vec3 obsidian = vec3(0.020, 0.027, 0.043);',
+      '  vec3 slate = vec3(0.068, 0.092, 0.142);',
+      '  vec3 mistBlue = vec3(0.12, 0.16, 0.25);',
+      '  vec3 champagne = vec3(0.85, 0.77, 0.35);',
+      '  vec3 col = mix(obsidian, slate, smoothstep(0.12, 0.85, hNorm));',
+      '  col = mix(col, mistBlue, smoothstep(0.55, 1.0, vSlope) * 0.45);',
+      '  float ridge = smoothstep(0.62, 0.96, hNorm) * smoothstep(0.18, 0.85, vSlope);',
+      '  float contour = smoothstep(0.955, 0.992, abs(sin(vHeight * 4.2)));',
+      '  float mGlow = exp(-length((vUv - vec2(0.5 + uMouse.x * 0.22, 0.5 - uMouse.y * 0.22)) * vec2(1.9, 1.4)) * 2.1);',
+      '  col += champagne * (ridge * (0.14 + uPulse * 0.10) + contour * 0.075 + mGlow * (0.045 + uPulse * 0.05));',
+      '  float edgeFade = smoothstep(0.0, 0.22, vUv.x) * smoothstep(1.0, 0.78, vUv.x) * smoothstep(0.0, 0.28, vUv.y) * smoothstep(1.0, 0.65, vUv.y);',
+      '  col = mix(obsidian, col, edgeFade);',
+      '  gl_FragColor = vec4(col, 1.0);',
+      '}'
+    ].join('\n');
 
-      var ringGeo = new THREE.TorusGeometry(1.62 * scale, 0.032 * scale, 10, 64);
-      var ringMat = new THREE.MeshStandardMaterial({
-        color: 0xfeee00,
-        emissive: 0x6b6000,
-        metalness: 0.85,
-        roughness: 0.22
-      });
-      var ring = new THREE.Mesh(ringGeo, ringMat);
-      ring.rotation.x = Math.PI * 0.36;
-      ring.rotation.y = 0.35;
-      group.add(ring);
+    var planeGeo = new THREE.PlaneGeometry(46, 28, 128, 72);
+    var planeMat = new THREE.ShaderMaterial({
+      uniforms: uniforms,
+      vertexShader: vertexShader,
+      fragmentShader: fragmentShader,
+      side: THREE.FrontSide
+    });
+    var silkMesh = new THREE.Mesh(planeGeo, planeMat);
+    silkMesh.rotation.x = -Math.PI * 0.36;
+    silkMesh.position.set(0, -1.8, -2.5);
+    scene.add(silkMesh);
 
-      var ring2 = new THREE.Mesh(
-        new THREE.TorusGeometry(1.98 * scale, 0.018 * scale, 8, 64),
-        new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.36 })
-      );
-      ring2.rotation.x = -Math.PI * 0.32;
-      ring2.rotation.z = 0.55;
-      group.add(ring2);
-
-      group.position.set(xPos, 0, -0.5);
-      return { group: group, core: core, wire: wire, ring: ring, ring2: ring2, wireMat: wireMat };
-    }
-
-    var leftCluster = createCluster(-14.5, 1.15);
-    var rightCluster = createCluster(14.5, 1.05);
-    scene.add(leftCluster.group);
-    scene.add(rightCluster.group);
-
-    var count = 90;
-    var pos = new Float32Array(count * 3);
-    for (var i = 0; i < count; i++) {
-      var side = i % 2 === 0 ? -1 : 1;
-      pos[i * 3] = side * (7.5 + Math.random() * 14.5);
-      pos[i * 3 + 1] = (Math.random() - 0.5) * 4.8;
-      pos[i * 3 + 2] = (Math.random() - 0.5) * 4.5 - 1.5;
+    /* Delicate floating bokeh dust motes */
+    var orbTex = createSoftOrbTexture(THREE);
+    var pCount = 86;
+    var pPos = new Float32Array(pCount * 3);
+    var pSpeed = new Float32Array(pCount);
+    for (var i = 0; i < pCount; i++) {
+      pPos[i * 3] = (Math.random() - 0.5) * 32;
+      pPos[i * 3 + 1] = (Math.random() - 0.5) * 14 + 0.5;
+      pPos[i * 3 + 2] = (Math.random() - 0.5) * 14 - 3;
+      pSpeed[i] = 0.25 + Math.random() * 0.55;
     }
     var pGeo = new THREE.BufferGeometry();
-    pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-    var pMat = new THREE.PointsMaterial({ color: 0xfeee00, size: 0.06, transparent: true, opacity: 0.42 });
-    var particles = new THREE.Points(pGeo, pMat);
-    scene.add(particles);
+    pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+    var pMat = new THREE.PointsMaterial({
+      map: orbTex,
+      size: 0.32,
+      transparent: true,
+      opacity: 0.28,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending
+    });
+    var motes = new THREE.Points(pGeo, pMat);
+    scene.add(motes);
 
     function resize() {
-      var rect = stage.getBoundingClientRect();
-      var w = Math.max(1, Math.floor(rect.width));
-      var h = Math.max(1, Math.floor(rect.height));
+      var w = Math.max(1, window.innerWidth);
+      var h = Math.max(1, window.innerHeight);
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
-      var vFovRad = (camera.fov * Math.PI) / 180;
-      var dist = camera.position.z - (-0.5);
-      var visibleHalfH = Math.tan(vFovRad / 2) * dist;
-      var visibleHalfW = visibleHalfH * camera.aspect;
-      var spread = w < 640 ? Math.max(3.6, visibleHalfW * 0.68) : Math.max(10.5, visibleHalfW * 0.74);
-      var wingScale = w < 640 ? 0.62 : Math.min(1.32, Math.max(0.95, visibleHalfH * 0.36));
-      leftCluster.group.position.x = -spread;
-      rightCluster.group.position.x = spread;
-      leftCluster.group.scale.setScalar(wingScale);
-      rightCluster.group.scale.setScalar(wingScale * 0.92);
     }
     resize();
     window.addEventListener('resize', resize);
 
-    var curColor = new THREE.Color(0xfeee00);
-    var dstColor = new THREE.Color(0xfeee00);
     var clock = 0;
-
     function animate() {
       rafId = null;
       if (!running || document.hidden) return;
-      clock += 0.008;
+      clock += 0.011;
       pulseBoost *= 0.94;
-      dstColor.setHex(targetAccentHex);
-      curColor.lerp(dstColor, 0.06);
-      pYellow.color.copy(curColor);
-      leftCluster.wireMat.color.copy(curColor);
-      rightCluster.wireMat.color.copy(curColor);
+      smoothMX += (mouseX - smoothMX) * 0.035;
+      smoothMY += (mouseY - smoothMY) * 0.035;
 
-      var speed = 1 + pulseBoost * 3.2;
-      leftCluster.core.rotation.y += 0.004 * speed;
-      leftCluster.core.rotation.x += 0.002 * speed;
-      leftCluster.wire.rotation.y -= 0.003 * speed;
-      leftCluster.ring.rotation.z += 0.005 * speed;
-      leftCluster.ring2.rotation.z -= 0.004 * speed;
+      uniforms.uTime.value = clock;
+      uniforms.uPulse.value = pulseBoost;
+      uniforms.uMouse.value.set(smoothMX, smoothMY);
 
-      rightCluster.core.rotation.y -= 0.004 * speed;
-      rightCluster.core.rotation.x += 0.003 * speed;
-      rightCluster.wire.rotation.y += 0.003 * speed;
-      rightCluster.ring.rotation.z -= 0.005 * speed;
-      rightCluster.ring2.rotation.z += 0.004 * speed;
+      camera.position.x = smoothMX * 0.9;
+      camera.position.y = 5.4 - smoothMY * 0.45;
+      camera.lookAt(0, -1.1, 0);
 
-      leftCluster.group.position.y = Math.sin(clock * 1.4) * 0.22 + mouseY * 0.24;
-      rightCluster.group.position.y = Math.cos(clock * 1.3) * 0.22 - mouseY * 0.20;
-      camera.position.x += (mouseX * 0.55 - camera.position.x) * 0.04;
-      camera.lookAt(0, 0, -0.5);
-      particles.rotation.y = Math.sin(clock * 0.4) * 0.06;
+      var arr = pGeo.attributes.position.array;
+      for (var i = 0; i < pCount; i++) {
+        arr[i * 3 + 1] += 0.0022 * pSpeed[i];
+        arr[i * 3] += Math.sin(clock * 0.35 + i) * 0.0012;
+        if (arr[i * 3 + 1] > 7.5) arr[i * 3 + 1] = -6.0;
+      }
+      pGeo.attributes.position.needsUpdate = true;
+      pMat.opacity = 0.24 + pulseBoost * 0.14;
 
       renderer.render(scene, camera);
       rafId = requestAnimationFrame(animate);
@@ -7381,9 +7477,9 @@ if (typeof window !== 'undefined' && ((__BOOT && __BOOT.openAdmin) || (window.lo
   }
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () { setTimeout(initThree, 60); });
+    document.addEventListener('DOMContentLoaded', function () { setTimeout(initThree, 40); });
   } else {
-    setTimeout(initThree, 60);
+    setTimeout(initThree, 40);
   }
 })();
 </script>

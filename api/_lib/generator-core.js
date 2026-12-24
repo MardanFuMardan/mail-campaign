@@ -95,118 +95,122 @@ function jan2027SectionBar(num, title, accentHex, l) {
 }
 
 function buildJan2027Email(c, I, phase, dis, l, STATIC) {
-  var resolvedPhase = resolvePhaseForCountry(phase, I && I.country);
-  var p = (resolvedPhase && resolvedPhase[l]) || {};
+  var st = STATIC || {};
   var inf = I.name || (l === 'ar' ? '[الاسم]' : '[Name]');
   var sub = dateStr(I.subDay, I.subMonth, l);
   var live = dateStr(I.liveDay, I.liveMonth, l);
-  var fee = I.fee ? (I.fee + ' AED') : (l === 'ar' ? '[المبلغ] AED' : '[Fee] AED');
-  var edge = l === 'ar' ? 'border-right' : 'border-left';
-  var align = l === 'ar' ? 'right' : 'left';
-  var tInfo = jan2027TagInfo(I && I.country);
+  var fee = I.fee ? I.fee + ' AED' : (l === 'ar' ? '[المبلغ] AED' : '[Fee] AED');
+  var rtl = l === 'ar' ? 'border-right' : 'border-left';
+  var resolvedPhase = resolvePhaseForCountry(phase, I && I.country);
+  var p = (resolvedPhase && resolvedPhase[l]) || {};
   var defCode = defaultCodeFor(I && I.country, c, I && I.phaseIx);
   var displayCode = hasCustomPromoInput(I && I.code) ? String(I.code).trim() : (defCode || 'PROMO15');
-  var offerText = ((dis && dis[l]) ? dis[l] : (l === 'ar' ? '<strong>استخدم كود ({CODE})</strong> — ' + tInfo.capAr : '<strong>Use code ({CODE})</strong> — ' + tInfo.capEn)).replace(/\{CODE\}/g, displayCode);
-  var hashtags = (resolvedPhase && resolvedPhase.countryHashtags && resolvedPhase.countryHashtags[I && I.country]) || (resolvedPhase && resolvedPhase.hashtags) || (c && c.hashtags) || '#noon #noonDeals';
-  var briefAr = (c && c.briefUrlAr) || 'https://drive.google.com/file/d/1uDuBzP_am3QjJN-gzPkbv3ksoe-wqKWH/view?usp=drive_link';
-  var briefEn = (c && c.briefUrlEn) || 'https://drive.google.com/file/d/17AlOSQJHdgnLQQU0rQKJoKVqbEvLgYsE/view?usp=drive_link';
-  var guideUrl = (c && c.guideUrl) || 'https://drive.google.com/file/d/1P90keB5KUI1Why8l2_FqvuzxPBJ5mAK9/view';
-  var logoUrl = (c && c.logoUrl) || 'https://drive.google.com/drive/folders/17Mp6al1btsHeSDRo19z6J0DLT4177JAS';
+  var hasCode = !!displayCode;
+  var actionHtml = String(p.action || '').replace(/\{CODE\}/g, displayCode).replace(/\s+•\s+/g, '<br>• ');
+  if (hasCode) {
+    actionHtml += (l === 'ar'
+      ? '<br>• الترويج لكود الخصم الخاص بالحملة (<strong>' + displayCode + '</strong>) عبر الفيديو وعلى الشاشة وفي الكابشن والستوري.'
+      : '<br>• Promote campaign promo code (<strong>' + displayCode + '</strong>) in spoken audio, on-screen text, caption &amp; Stories.');
+  }
   var portalLink = ((c && c.portalUrl) || 'https://noon-invoice.vercel.app/') + (((c && c.portalUrl) || '').indexOf('?') === -1 ? '?' : '&') + 'month=January';
-  var kpiHtml = activeKpiTermsBlock(I.kpi, l, 'noon', 'فريق نون', false);
+  var logoUrl = (c && c.logoUrl) || 'https://drive.google.com/drive/folders/17Mp6al1btsHeSDRo19z6J0DLT4177JAS';
+  var guideUrl = (c && c.guideUrl) || 'https://drive.google.com/file/d/1P90keB5KUI1Why8l2_FqvuzxPBJ5mAK9/view';
+  var briefBlock = decOptionalBriefBlock(c, l, rtl, false);
+  var optDiscountHtml = hasCode ? (decDiscountBox(dis, displayCode, l, st) + '<br>') : '';
 
   if (l === 'ar') {
-    return '<div style="font-family:Cairo,Segoe UI,Arial,sans-serif; color:#334155; font-size:13.5px; line-height:1.75; direction:rtl; text-align:right;">' +
-      '<div style="background:#FEEE00; padding:16px 20px; border-radius:10px; border-bottom:4px solid #141416; margin-bottom:18px; text-align:center;">' +
-        '<div style="font-size:11px; font-weight:800; color:#27272A; letter-spacing:0.3px;">تأكيد تعاون رسمي — شركة نون (noon ROGCC)</div>' +
-        '<div style="font-size:19px; font-weight:900; color:#0F172A; margin:3px 0;">حملة نون لدول الخليج — يناير 2027</div>' +
-        '<div style="font-size:11.5px; font-weight:700; color:#27272A;">' + tInfo.ar + ' &nbsp;•&nbsp; فترة الحملة: 1 – 31 يناير 2027</div>' +
-      '</div>' +
+    var objectivesAr = [
+      'زيادة تنزيلات تطبيق نون في أسواق الخليج (ROGCC).',
+      'توجيه الزيارات إلى صفحات الفئات عبر اللافتات (Banners) المخصصة داخل التطبيق.',
+      'الترويج للمنتجات المحددة (SKUs) من نون في جميع تنسيقات الفيديو.'
+    ];
+    if (hasCode) {
+      objectivesAr.push('الترويج لكود الخصم الخاص بالحملة (<strong>' + displayCode + '</strong>) عبر جميع تنسيقات المحتوى.');
+    }
+    var guidelinesAr = [
+      '<strong>الرسائل الأساسية:</strong> التسوق مباشرة عبر تطبيق نون، تحميل التطبيق لاستكشاف العروض عبر البانر المخصص داخل التطبيق' + (hasCode ? '، واستخدام كود الخصم (<strong>' + displayCode + '</strong>).' : '.'),
+      '<strong>الأسلوب والتنفيذ:</strong> فيديوهات قصيرة / ريلز سريعة الإيقاع مع خطّاف (Hook) قوي في أول 3 ثوانٍ ودمج طبيعي لنمط الحياة.',
+      '<strong>يجب إظهار/ذكر التالي بوضوح:</strong><br>&nbsp;&nbsp;1. تسجيل شاشة واضح لتطبيق نون يظهر بنر المرحلة المخصصة<br>&nbsp;&nbsp;2. وضوح وتجربة المنتجات المحددة (SKUs) داخل الفيديو<br>&nbsp;&nbsp;3. دعوة واضحة للمشاهدين (تحميل التطبيق، الضغط على البانر، استكشاف الفئة' + (hasCode ? '، استخدام كود ' + displayCode : '') + ')<br>&nbsp;&nbsp;4. كتابة كلمة <strong>noon</strong> بحروف صغيرة دائماً (noon وليس NOON أو Noon)'
+    ];
+    var kpiBlockAr = activeKpiTermsBlock(I.kpi, l, 'noon', 'فريق نون', false);
+
+    return '<div style="color:#1E293B; line-height:1.75; direction:rtl; text-align:right;">' +
       'مرحباً <strong>' + inf + '</strong>،<br><br>' +
-      'يسعدنا التعاون معك في <strong>' + c.nameAr + '</strong> داخل <strong>' + tInfo.ar + '</strong>. يلخّص هذا الإيميل شروط التعاقد والمخرجات والجدول الزمني والدفعات، بينما تجد كافة التفاصيل الإبداعية الكاملة في ملفات البريف المرفقة أدناه.<br>' +
-      '<div style="background:#F8FAFC; border:1px solid #E2E8F0; ' + edge + ':4px solid #0284C7; border-radius:8px; padding:13px 15px; margin:16px 0;">' +
-        '<div style="font-size:11.5px; font-weight:800; color:#0369A1; margin-bottom:3px;">المرحلة المخصصة لك</div>' +
-        '<div style="font-size:14.5px; font-weight:800; color:#0F172A;">' + (p.title || '') + ' &nbsp;<span style="color:#C2410C; font-size:12.5px;">(' + (p.date || '') + ')</span></div>' +
-        '<div style="font-size:12.8px; color:#334155; margin-top:4px;"><strong>الفئات:</strong> ' + (p.categories || '') + '</div>' +
-        '<div style="font-size:12.5px; color:#475569; margin-top:4px;"><strong>التركيز الأساسي:</strong> تحميل تطبيق noon، تسجيل شاشة مباشر لبنر المرحلة، تجربة الـ SKUs المحددة، وذكر كود <strong>' + displayCode + '</strong>.</div>' +
+      'نأمل أن تكون بخير ✨<br><br>' +
+      'يسعدنا التعاون معك في <strong>' + c.nameAr + '</strong> في دول الخليج (قطر، الكويت، البحرين، وعُمان).<br><br>' +
+      'تهدف هذه الحملة إلى زيادة عمليات تثبيت تطبيق نون، واستكشاف الفئات، والمشتريات في أسواق الخليج (ROGCC) عبر محتوى صانعي المحتوى خلال الفترة من 1 إلى 31 يناير 2027 وفق جدول المراحل المعتمد، مع الترويج لفئات المنتجات والمنتجات المختارة (SKUs) وتوجيه الجمهور للبانرات المخصصة داخل التطبيق.<br><br>' +
+      '<strong>أهداف الحملة</strong><br>' + objectivesAr.map(function (b) { return '• ' + b; }).join('<br>') + '<br><br>' +
+      '<strong>مرحلة الحملة المخصصة لك</strong><br>' + phaseBox(resolvedPhase, l) +
+      '<div style="background-color: #f0f9ff; padding: 12px 14px; ' + rtl + ': 3px solid #38bdf8; border-radius: 6px; margin: 10px 0 16px 0; font-size: 13.5px; color: #0f172a; line-height: 1.65;">' +
+      '<strong style="color: #0369a1;">🎬 متطلبات المحتوى والتفاصيل المقترحة للمرحلة:</strong><br>• ' + actionHtml +
       '</div>' +
-      '<div style="background:#FFFBEB; border:1px solid #FDE68A; ' + edge + ':4px solid #D97706; border-radius:8px; padding:13px 15px; margin:14px 0;">' +
-        '<div style="font-size:11.5px; font-weight:800; color:#B45309; margin-bottom:5px;">كود الخصم الفعّال (جميع الفئات والمستخدمين)</div>' +
-        '<div style="display:inline-block; background:#FFFFFF; border:1.5px dashed #D97706; color:#B45309; font-size:16px; font-weight:900; letter-spacing:1.2px; padding:2px 12px; border-radius:6px; margin-bottom:6px;">' + displayCode + '</div>' +
-        '<div style="font-size:13px; color:#78350F;">' + offerText + '</div>' +
-        '<div style="font-size:11.8px; color:#92400E; border-top:1px solid #FDE68A; margin-top:8px; padding-top:6px;"><strong>القاعدة الذهبية:</strong> يظهر الكود في 4 مواضع معاً (منطوقاً في الفيديو، نصاً على الشاشة 3+ ثوانٍ، أول سطرين في الكابشن، وستوري برابط مباشر).</div>' +
-      '</div>' +
-      '<table style="width:100%; border-collapse:collapse; margin:16px 0; font-size:12.8px; border:1px solid #E2E8F0; border-radius:8px; overflow:hidden;">' +
-        '<tr style="background:#141416;"><th colspan="2" style="padding:8px 12px; color:#FEEE00; text-align:' + align + '; font-size:12.5px;">ملخص المخرجات والجدول الزمني والتعاقد</th></tr>' +
-        '<tr style="background:#FFFFFF;"><td style="width:34%; padding:8px 12px; border-bottom:1px solid #E2E8F0; font-weight:800; color:#0F172A;">المنصة المتفق عليها</td><td style="padding:8px 12px; border-bottom:1px solid #E2E8F0; color:#334155;">' + esc(I.platform || 'Instagram Reels / TikTok') + '</td></tr>' +
-        '<tr style="background:#F8FAFC;"><td style="padding:8px 12px; border-bottom:1px solid #E2E8F0; font-weight:800; color:#0F172A;">المخرجات (ملفان)</td><td style="padding:8px 12px; border-bottom:1px solid #E2E8F0; color:#334155;">ريلز / فيديو قصير (9:16) + ستوري داعمة — تسليم <strong>نسختين:</strong> (1) الفيديو المعدل بالكامل + (2) النسخة الخام (RAW) بدون نصوص أو فلاتر</td></tr>' +
-        '<tr style="background:#FFFFFF;"><td style="padding:8px 12px; border-bottom:1px solid #E2E8F0; font-weight:800; color:#0F172A;">تسليم المسودة والنشر</td><td style="padding:8px 12px; border-bottom:1px solid #E2E8F0; color:#334155;">تسليم المسودة: <strong>' + sub + '</strong> &nbsp;|&nbsp; النشر (Go Live): <strong>' + live + '</strong><br><span style="color:#B91C1C; font-weight:700; font-size:12px;">يُمنع النشر قبل استلام الموافقة الخطية الصريحة على الفيديو والكابشن.</span></td></tr>' +
-        '<tr style="background:#F8FAFC;"><td style="padding:8px 12px; border-bottom:1px solid #E2E8F0; font-weight:800; color:#0F172A;">التاج ودعوات Collab</td><td style="padding:8px 12px; border-bottom:1px solid #E2E8F0; color:#334155;">إرسال دعوة تعاون إلزامية إلى: <strong style="color:#0369A1;">' + tInfo.tag + '</strong> + <strong style="color:#0369A1;">@noon</strong> + <strong style="color:#0369A1;">@noon_uae</strong></td></tr>' +
-        '<tr style="background:#FFFFFF;"><td style="padding:8px 12px; border-bottom:1px solid #E2E8F0; font-weight:800; color:#0F172A;">هاشتاجات المرحلة</td><td style="padding:8px 12px; border-bottom:1px solid #E2E8F0; color:#0284C7; font-weight:700; direction:ltr; text-align:' + align + ';">' + hashtags + '</td></tr>' +
-        '<tr style="background:#F8FAFC;"><td style="padding:8px 12px; font-weight:800; color:#0F172A;">التزام الهوية</td><td style="padding:8px 12px; color:#334155;">ظهور شعار noon الرسمي عند <strong>00:03–00:04 لمدة 5 ثوانٍ فقط ثم يختفي</strong> (<a href="' + logoUrl + '" target="_blank" style="color:#0284C7; font-weight:700;">تحميل الشعار الرسمي</a>) وكتابة <strong>noon</strong> بحروف صغيرة دائماً.</td></tr>' +
-      '</table>' +
-      '<div style="background:#EFF6FF; border:1px solid #BFDBFE; ' + edge + ':4px solid #0284C7; border-radius:8px; padding:12px 15px; margin:14px 0;">' +
-        '<div style="font-size:12.5px; font-weight:800; color:#0369A1; margin-bottom:6px;">البريف الرسمي المفصل (PDF) ودليل التصوير</div>' +
-        '<div style="font-size:12.8px; line-height:1.9;">' +
-          '• <strong>البريف بالعربية (PDF):</strong> <a href="' + briefAr + '" target="_blank" style="color:#0284C7; font-weight:700; text-decoration:none; border-bottom:1px solid #7DD3FC;">اضغط هنا لفتح البريف العربي</a><br>' +
-          '• <strong>البريف بالإنجليزية (PDF):</strong> <a href="' + briefEn + '" target="_blank" style="color:#0284C7; font-weight:700; text-decoration:none; border-bottom:1px solid #7DD3FC;">اضغط هنا لفتح البريف الإنجليزي</a><br>' +
-          '• <strong>الدليل الإبداعي (افعل ولا تفعل):</strong> <a href="' + guideUrl + '" target="_blank" style="color:#0284C7; font-weight:700; text-decoration:none; border-bottom:1px solid #7DD3FC;">اضغط هنا لمشاهدة دليل التصوير</a>' +
-        '</div>' +
-      '</div>' +
-      '<div style="background:#F0FDF4; border:1px solid #BBF7D0; ' + edge + ':4px solid #16A34A; border-radius:8px; padding:13px 15px; margin:14px 0;">' +
-        '<div style="font-size:12.5px; font-weight:800; color:#15803D; margin-bottom:5px;">الشروط التجارية والدفع ومؤشر المشاهدات (KPI)</div>' +
-        '<div style="font-size:13px; color:#0F172A; margin-bottom:6px;"><strong>قيمة الحملة المتفق عليها:</strong> ' + fee + '</div>' +
-        '<div style="font-size:12.6px; color:#166534; margin-bottom:8px;">سيتم تحويل المبلغ إلى حسابك البنكي خلال مدة تتراوح بين <strong>شهر إلى شهر ونصف بحد أقصى</strong> (30 – 45 يوماً) من انتهاء الحملة (بعد 31 يناير 2027) عبر <a href="' + portalLink + '" target="_blank" style="color:#15803D; font-weight:800; text-decoration:none; border-bottom:1px solid #86EFAC;">بورتال فواتير noon (شهر يناير)</a>.</div>' +
-        '<div style="font-size:12.2px; color:#334155; border-top:1px solid #BBF7D0; padding-top:8px;">' + kpiHtml + '</div>' +
-      '</div>' +
-      '<div style="margin-top:16px;">يُرجى الرد لتأكيد توفرك وموافقتك على الشروط والجدول الزمني أعلاه، وسنرسل لك قائمة الـ SKUs المخصصة فوراً.<br><br>مع خالص التحيات،<br><strong>' + I.sender + '</strong><br><span style="color:#64748B;">فريق تسويق المؤثرين — noon ROGCC</span></div>' +
+      optDiscountHtml +
+      collabAndHashtagsBox(c, I, l) +
+      decBrandGuidelinesBox(c, I, l) +
+      '<strong>إرشادات المحتوى والعناصر الإلزامية</strong><br>' + guidelinesAr.map(function (b) { return '• ' + b; }).join('<br>') + '<br><br>' +
+      '<strong>المخرجات المطلوبة (Deliverables)</strong><br>' +
+      '• <strong>ريلز / فيديوهات قصيرة (Short Videos / Reels)</strong> — المنصة المتفق عليها: <strong>' + esc(I.platform || 'Instagram Reels / TikTok') + '</strong><br>' +
+      '• ستوري داعمة لكل فيديو برابط مباشر للتطبيق<br>' +
+      '• تسليم <strong>ملفين للفيديو:</strong> (1) الفيديو المعدل بالكامل (موسيقى، نصوص، مؤثرات) + (2) النسخة الخام (RAW) بدون نصوص أو فلاتر<br>' +
+      '• تحميل الشعار الرسمي (يلتزم بقاعدة الـ 5 ثوانٍ في الثانية 3–4 ثم يختفي): <a href="' + logoUrl + '" target="_blank" style="color:#0284c7; font-weight:bold;">ملف شعارات نون الرسمية</a><br><br>' +
+      '<strong>التسليم والجدول الزمني والموافقة المسبقة</strong><br>' +
+      'نحتاج إلى استلام مسودة الفيديو والكابشن للمراجعة بحلول <strong>' + sub + '</strong> كحد أقصى، حيث سيتم النشر المباشر في <strong>' + live + '</strong> (ضمن نافذة المرحلة المعتمدة بين 1 و 31 يناير 2027).<br>' +
+      '<strong>الموافقة الخطية المسبقة مطلوبة قبل النشر نهائياً — يُمنع النشر قبل اعتماد المسودة.</strong><br><br>' +
+      '<div style="background-color: #f8fafc; padding: 12px; ' + rtl + ': 3px solid #64748b; border-radius: 6px; margin: 12px 0;"><strong>🎬 الدليل الإبداعي المرجعي (افعل ولا تفعل):</strong><br>👉 <a href="' + guideUrl + '" target="_blank" style="color: #0284c7; text-decoration: none; font-weight: 600; border-bottom: 1px solid #7dd3fc;">اضغط هنا لمشاهدة دليل التصوير الإبداعي</a></div>' +
+      briefBlock +
+      '<strong>تفاصيل الدفع</strong><br>قيمة الحملة: <strong>' + fee + '</strong><br><br>' +
+      'سيتم تحويل المبلغ إلى حسابك البنكي خلال مدة تتراوح بين <strong>شهر إلى شهر ونصف بحد أقصى</strong> (30 – 45 يوماً) من انتهاء الحملة (بعد 31 يناير 2027).<br><br>' +
+      '<div style="background-color: #f0fdf4; padding: 12px; ' + rtl + ': 3px solid #22c55e; border-radius: 6px; margin: 16px 0;"><strong>🧾 الفاتورة المطلوبة:</strong><br>يُرجى إصدار فاتورتك عبر البورتال أدناه — سيتم توليد ملف الـ PDF وتسليمه لفريقنا تلقائياً، ويمكنك الاحتفاظ بنسخة من الفاتورة:<br>🔗 <a href="' + portalLink + '" target="_blank" style="color: #166534; text-decoration: none; font-weight: bold; border-bottom: 1px solid #86efac;">بورتال فواتير نون (شهر يناير)</a></div><br>' +
+      '<strong>ملاحظات هامة ومؤشرات الأداء (KPIs)</strong><br>' + kpiBlockAr + '<br><br>' +
+      '<strong>الخطوات التالية</strong><br>يُرجى تأكيد مدى توفرك وموافقتك على المشاركة في هذه الحملة.<br><br>إذا كان لديك أي استفسار، لا تتردد في التواصل معنا، متحمسون لرؤية إبداعك في حملة يناير!<br><br>' +
+      'مع خالص التحيات،<br><strong>' + I.sender + '</strong><br>فريق تسويق نون' +
     '</div>';
   }
 
-  return '<div style="font-family:Cairo,Segoe UI,Arial,sans-serif; color:#334155; font-size:13.5px; line-height:1.7; direction:ltr; text-align:left;">' +
-    '<div style="background:#FEEE00; padding:16px 20px; border-radius:10px; border-bottom:4px solid #141416; margin-bottom:18px; text-align:center;">' +
-      '<div style="font-size:10.5px; font-weight:800; color:#27272A; letter-spacing:0.6px; text-transform:uppercase;">Official Collaboration Terms — <span style="text-transform:none;">noon</span> ROGCC</div>' +
-      '<div style="font-size:19px; font-weight:900; color:#0F172A; margin:3px 0;">noon ROGCC January Campaign 2027</div>' +
-      '<div style="font-size:11.5px; font-weight:700; color:#27272A;">' + tInfo.en + ' &nbsp;•&nbsp; Campaign Window: January 1 – January 31, 2027</div>' +
-    '</div>' +
+  var objectivesEn = [
+    'Increase noon app downloads across ROGCC markets.',
+    'Drive traffic to category pages via dedicated in-app banners.',
+    'Promote specific SKUs provided by noon across all video formats.'
+  ];
+  if (hasCode) {
+    objectivesEn.push('Promote campaign promo code (<strong>' + displayCode + '</strong>) across all content formats.');
+  }
+  var guidelinesEn = [
+    '<strong>Key Messaging:</strong> Shop directly through the noon app, download the app for exclusive offers, and explore deals through the dedicated in-app banner' + (hasCode ? ' using code (<strong>' + displayCode + '</strong>).' : '.'),
+    '<strong>Style &amp; Format:</strong> Short Videos / Reels — fast-paced, trend-driven, strong 3-second hook with authentic lifestyle integration over hard selling.',
+    '<strong>Must clearly show/mention:</strong><br>&nbsp;&nbsp;1. Native screen recording of the noon app &amp; the dedicated phase banner<br>&nbsp;&nbsp;2. Clear visibility and demonstration of assigned SKUs<br>&nbsp;&nbsp;3. Clear CTA (Download the noon app, click the banner, explore the category' + (hasCode ? ', use code ' + displayCode : '') + ')<br>&nbsp;&nbsp;4. Always spell <strong>"noon"</strong> strictly in lowercase everywhere'
+  ];
+  var kpiBlockEn = activeKpiTermsBlock(I.kpi, l, 'noon', 'فريق نون', false);
+
+  return '<div style="color:#1E293B; line-height:1.75; direction:ltr; text-align:left;">' +
     'Hi <strong>' + inf + '</strong>,<br><br>' +
-    'We’re excited to collaborate with you on the <strong>' + c.nameEn + '</strong> in <strong>' + tInfo.en + '</strong>. This email outlines your commercial terms, deliverables, timeline, and compliance requirements — full creative direction is linked in the official PDF briefs below.<br>' +
-    '<div style="background:#F8FAFC; border:1px solid #E2E8F0; ' + edge + ':4px solid #0284C7; border-radius:8px; padding:13px 15px; margin:16px 0;">' +
-      '<div style="font-size:11px; font-weight:800; color:#0369A1; text-transform:uppercase; margin-bottom:3px;">Assigned Campaign Phase</div>' +
-      '<div style="font-size:14.5px; font-weight:800; color:#0F172A;">' + (p.title || '') + ' &nbsp;<span style="color:#C2410C; font-size:12.5px;">(' + (p.date || '') + ')</span></div>' +
-      '<div style="font-size:12.6px; color:#334155; margin-top:4px;"><strong>Categories:</strong> ' + (p.categories || '') + '</div>' +
-      '<div style="font-size:12.3px; color:#475569; margin-top:4px;"><strong>Core Action:</strong> Drive noon app downloads, include a native screen recording of your phase banner, demonstrate assigned SKUs &amp; promote code <strong>' + displayCode + '</strong>.</div>' +
+    'We hope you’re doing well ✨<br><br>' +
+    'We’re excited to collaborate with you on the <strong>' + c.nameEn + '</strong> across Qatar, Kuwait, Bahrain, and Oman (ROGCC).<br><br>' +
+    'This campaign aims to drive noon app installs, category exploration, and purchases across ROGCC markets between January 1 and January 31, 2027 according to the phased schedule. You will feature specific product categories and assigned SKUs while directing audiences to dedicated in-app banners.<br><br>' +
+    '<strong>Campaign Objectives</strong><br>' + objectivesEn.map(function (b) { return '• ' + b; }).join('<br>') + '<br><br>' +
+    '<strong>Assigned Campaign Phase</strong><br>' + phaseBox(resolvedPhase, l) +
+    '<div style="background-color: #f0f9ff; padding: 12px 14px; ' + rtl + ': 3px solid #38bdf8; border-radius: 6px; margin: 10px 0 16px 0; font-size: 13.5px; color: #0f172a; line-height: 1.65;">' +
+    '<strong style="color: #0369a1;">🎬 Phase Content Requirements &amp; Creative Focus:</strong><br>• ' + actionHtml +
     '</div>' +
-    '<div style="background:#FFFBEB; border:1px solid #FDE68A; ' + edge + ':4px solid #D97706; border-radius:8px; padding:13px 15px; margin:14px 0;">' +
-      '<div style="font-size:11px; font-weight:800; color:#B45309; text-transform:uppercase; margin-bottom:5px;">Active Promo Code (All Categories &amp; All Users)</div>' +
-      '<div style="display:inline-block; background:#FFFFFF; border:1.5px dashed #D97706; color:#B45309; font-size:16px; font-weight:900; letter-spacing:1.2px; padding:2px 12px; border-radius:6px; margin-bottom:6px;">' + displayCode + '</div>' +
-      '<div style="font-size:12.8px; color:#78350F;">' + offerText + '</div>' +
-      '<div style="font-size:11.6px; color:#92400E; border-top:1px solid #FDE68A; margin-top:8px; padding-top:6px;"><strong>Golden Rule:</strong> Feature code ' + displayCode + ' across all 4 touchpoints (spoken aloud, 3+s on-screen text, top 2 caption lines, &amp; Story link sticker).</div>' +
-    '</div>' +
-    '<table style="width:100%; border-collapse:collapse; margin:16px 0; font-size:12.6px; border:1px solid #E2E8F0; border-radius:8px; overflow:hidden;">' +
-      '<tr style="background:#141416;"><th colspan="2" style="padding:8px 12px; color:#FEEE00; text-align:left; font-size:12px; text-transform:uppercase;">Deliverables, Timeline &amp; Compliance Summary</th></tr>' +
-      '<tr style="background:#FFFFFF;"><td style="width:32%; padding:8px 12px; border-bottom:1px solid #E2E8F0; font-weight:800; color:#0F172A;">Agreed Platform</td><td style="padding:8px 12px; border-bottom:1px solid #E2E8F0; color:#334155;">' + esc(I.platform || 'Instagram Reels / TikTok') + '</td></tr>' +
-      '<tr style="background:#F8FAFC;"><td style="padding:8px 12px; border-bottom:1px solid #E2E8F0; font-weight:800; color:#0F172A;">Deliverables (2 Files)</td><td style="padding:8px 12px; border-bottom:1px solid #E2E8F0; color:#334155;">9:16 Short Video / Reel + companion Stories — Submit <strong>2 files:</strong> (1) Fully Edited Video + (2) Clean RAW Footage (no text/filters)</td></tr>' +
-      '<tr style="background:#FFFFFF;"><td style="padding:8px 12px; border-bottom:1px solid #E2E8F0; font-weight:800; color:#0F172A;">Draft &amp; Go-Live Dates</td><td style="padding:8px 12px; border-bottom:1px solid #E2E8F0; color:#334155;">Draft Submission: <strong>' + sub + '</strong> &nbsp;|&nbsp; Scheduled Go-Live: <strong>' + live + '</strong><br><span style="color:#B91C1C; font-weight:700; font-size:11.8px;">Explicit written approval on draft &amp; caption is strictly required prior to posting.</span></td></tr>' +
-      '<tr style="background:#F8FAFC;"><td style="padding:8px 12px; border-bottom:1px solid #E2E8F0; font-weight:800; color:#0F172A;">Tag &amp; Collab Invites</td><td style="padding:8px 12px; border-bottom:1px solid #E2E8F0; color:#334155;">Mandatory Collab invite to: <strong style="color:#0369A1;">' + tInfo.tag + '</strong> + <strong style="color:#0369A1;">@noon</strong> + <strong style="color:#0369A1;">@noon_uae</strong></td></tr>' +
-      '<tr style="background:#FFFFFF;"><td style="padding:8px 12px; border-bottom:1px solid #E2E8F0; font-weight:800; color:#0F172A;">Phase Hashtags</td><td style="padding:8px 12px; border-bottom:1px solid #E2E8F0; color:#0284C7; font-weight:700;">' + hashtags + '</td></tr>' +
-      '<tr style="background:#F8FAFC;"><td style="padding:8px 12px; font-weight:800; color:#0F172A;">Brand Compliance</td><td style="padding:8px 12px; color:#334155;">Official noon logo strictly at <strong>00:03–00:04 for 5 seconds only</strong> (<a href="' + logoUrl + '" target="_blank" style="color:#0284C7; font-weight:700;">Official Logos</a>), and always spell <strong>noon</strong> in lowercase.</td></tr>' +
-    '</table>' +
-    '<div style="background:#EFF6FF; border:1px solid #BFDBFE; ' + edge + ':4px solid #0284C7; border-radius:8px; padding:12px 15px; margin:14px 0;">' +
-      '<div style="font-size:12px; font-weight:800; color:#0369A1; text-transform:uppercase; margin-bottom:6px;">Full Campaign Brief (PDF) &amp; Creative Guide</div>' +
-      '<div style="font-size:12.6px; line-height:1.9;">' +
-        '• <strong>English Brief (PDF):</strong> <a href="' + briefEn + '" target="_blank" style="color:#0284C7; font-weight:700; text-decoration:none; border-bottom:1px solid #7DD3FC;">Open English Brief (Google Drive)</a><br>' +
-        '• <strong>Arabic Brief (PDF):</strong> <a href="' + briefAr + '" target="_blank" style="color:#0284C7; font-weight:700; text-decoration:none; border-bottom:1px solid #7DD3FC;">Open Arabic Brief (Google Drive)</a><br>' +
-        '• <strong>Creative Do\'s &amp; Don\'ts Guide:</strong> <a href="' + guideUrl + '" target="_blank" style="color:#0284C7; font-weight:700; text-decoration:none; border-bottom:1px solid #7DD3FC;">Watch Creative Reference Guide</a>' +
-      '</div>' +
-    '</div>' +
-    '<div style="background:#F0FDF4; border:1px solid #BBF7D0; ' + edge + ':4px solid #16A34A; border-radius:8px; padding:13px 15px; margin:14px 0;">' +
-      '<div style="font-size:12px; font-weight:800; color:#15803D; text-transform:uppercase; margin-bottom:5px;">Commercial Terms, Payment &amp; KPIs</div>' +
-      '<div style="font-size:12.8px; color:#0F172A; margin-bottom:6px;"><strong>Agreed Campaign Fee:</strong> ' + fee + '</div>' +
-      '<div style="font-size:12.4px; color:#166534; margin-bottom:8px;">The payment will be transferred to your bank account within <strong>1 to 1.5 months maximum</strong> (30–45 days max) after the campaign ends (post January 31, 2027) via the <a href="' + portalLink + '" target="_blank" style="color:#15803D; font-weight:800; text-decoration:none; border-bottom:1px solid #86EFAC;">noon Invoice Portal (January)</a>.</div>' +
-      '<div style="font-size:12px; color:#334155; border-top:1px solid #BBF7D0; padding-top:8px;">' + kpiHtml + '</div>' +
-    '</div>' +
-    '<div style="margin-top:16px;">Please reply to confirm your availability and agreement to the terms and timeline above, and we’ll share your assigned SKU list right away.<br><br>Best regards,<br><strong>' + I.sender + '</strong><br><span style="color:#64748B;">Influencer Marketing Team — noon ROGCC</span></div>' +
+    optDiscountHtml +
+    collabAndHashtagsBox(c, I, l) +
+    decBrandGuidelinesBox(c, I, l) +
+    '<strong>Content Guidelines &amp; Mandatory Elements</strong><br>' + guidelinesEn.map(function (b) { return '• ' + b; }).join('<br>') + '<br><br>' +
+    '<strong>Deliverables</strong><br>' +
+    '• <strong>Short Videos / Reels</strong> (Primary Format — Agreed Platform: <strong>' + esc(I.platform || 'Instagram Reels / TikTok') + '</strong>)<br>' +
+    '• Companion Stories supporting each Reel<br>' +
+    '• Submit <strong>2 files for the video:</strong> (1) Fully Edited Video (music, text, effects) + (2) RAW Footage (unedited, no filters, no text)<br>' +
+    '• Official noon Logo (5-second rule at 00:03–00:04 then hide): <a href="' + logoUrl + '" target="_blank" style="color:#0284c7; font-weight:bold;">Download Official noon Logos</a><br><br>' +
+    '<strong>Submission, Timeline &amp; Pre-Approval</strong><br>' +
+    'We need your draft video and caption for review by <strong>' + sub + '</strong> at the latest, with scheduled Go Live on <strong>' + live + '</strong> (strictly within your assigned January 1 – 31, 2027 phase window).<br>' +
+    '<strong>Explicit written approval is strictly required before posting.</strong><br><br>' +
+    '<div style="background-color: #f8fafc; padding: 12px; ' + rtl + ': 3px solid #64748b; border-radius: 6px; margin: 12px 0;"><strong>🎬 Creative Reference Guide (Do\'s &amp; Don\'ts):</strong><br>👉 <a href="' + guideUrl + '" target="_blank" style="color: #0284c7; text-decoration: none; font-weight: 600; border-bottom: 1px solid #7dd3fc;">Click Here to Watch the Creative Guide</a></div>' +
+    briefBlock +
+    '<strong>Payment Details</strong><br>Campaign fee: <strong>' + fee + '</strong><br><br>' +
+    'The payment will be transferred to your bank account within <strong>1 to 1.5 months maximum</strong> (30–45 days max) after the campaign ends (post January 31, 2027).<br><br>' +
+    '<div style="background-color: #f0fdf4; padding: 12px; ' + rtl + ': 3px solid #22c55e; border-radius: 6px; margin: 16px 0;"><strong>🧾 Invoice Submission:</strong><br>Please generate your invoice through our portal below — your PDF is created and delivered to our team automatically, and you keep a copy:<br>🔗 <a href="' + portalLink + '" target="_blank" style="color: #166534; text-decoration: none; font-weight: bold; border-bottom: 1px solid #86efac;">noon Invoice Portal (January)</a></div><br>' +
+    '<strong>Notes &amp; KPIs</strong><br>' + kpiBlockEn + '<br><br>' +
+    '<strong>Next Steps</strong><br>Please confirm your availability and interest in participating in this campaign.<br><br>If you have any questions, feel free to reach out — we\'d love to see your creative take on the January campaign!<br><br>Best regards,<br><strong>' + I.sender + '</strong><br>noon Marketing Team' +
   '</div>';
 }
 
@@ -233,11 +237,8 @@ function buildJan2027Brief(c, I, phase, dis, l, STATIC) {
 
   if (l === 'ar') {
     return '<div style="font-family:Cairo,Segoe UI,Arial,sans-serif; color:#334155; font-size:13px; line-height:1.7; direction:rtl; text-align:right;">' +
-      '<div style="background:#FEEE00; padding:16px 18px; border-radius:10px; border-bottom:4px solid #141416; margin-bottom:16px; text-align:center;">' +
-        '<div style="font-size:10.5px; font-weight:800; color:#27272A;">بريف المؤثرين الرسمي — شركة نون (noon ROGCC)</div>' +
-        '<div style="font-size:18.5px; font-weight:900; color:#0F172A; margin:2px 0;">حملة نون لدول الخليج — يناير 2027</div>' +
-        '<div style="font-size:11px; font-weight:700; color:#27272A;">' + tInfo.ar + ' &nbsp;•&nbsp; 1 – 31 يناير 2027 &nbsp;•&nbsp; كود الخصم: ' + displayCode + '</div>' +
-      '</div>' +
+      '<div style="font-size:15px; font-weight:800; color:#0F172A; margin-bottom:2px;">' + c.nameAr + '</div>' +
+      '<div style="font-size:12px; font-weight:600; color:#64748B; margin-bottom:16px;">بريف المؤثر — حملة يناير لدول الخليج (ROGCC)</div>' +
       jan2027SectionBar('01', 'نظرة عامة والفئات الثمان المميزة', '#141416', l) +
       '<div style="font-size:12.6px; margin-bottom:8px;">تهدف حملة يناير 2027 في دول الخليج (ROGCC) إلى زيادة تنزيلات تطبيق noon، وتعزيز استكشاف الفئات الموسمية الكبرى، وتحفيز المشتريات عبر محتوى واقعي يبرز الـ SKUs المحددة وكود <strong>' + displayCode + '</strong>.</div>' +
       '<table style="width:100%; border-collapse:collapse; font-size:12px;">' +
@@ -307,11 +308,8 @@ function buildJan2027Brief(c, I, phase, dis, l, STATIC) {
   }
 
   return '<div style="font-family:Cairo,Segoe UI,Arial,sans-serif; color:#334155; font-size:13px; line-height:1.68; direction:ltr; text-align:left;">' +
-    '<div style="background:#FEEE00; padding:16px 18px; border-radius:10px; border-bottom:4px solid #141416; margin-bottom:16px; text-align:center;">' +
-      '<div style="font-size:10px; font-weight:800; color:#27272A; text-transform:uppercase; letter-spacing:0.6px;">Official Influencer Campaign Brief — <span style="text-transform:none;">noon</span> ROGCC</div>' +
-      '<div style="font-size:18.5px; font-weight:900; color:#0F172A; margin:2px 0;">noon ROGCC January Campaign 2027</div>' +
-      '<div style="font-size:11px; font-weight:700; color:#27272A;">' + tInfo.en + ' &nbsp;•&nbsp; Jan 1 – Jan 31, 2027 &nbsp;•&nbsp; Active Code: ' + displayCode + '</div>' +
-    '</div>' +
+    '<div style="font-size:15px; font-weight:800; color:#0F172A; margin-bottom:2px;">' + c.nameEn + '</div>' +
+    '<div style="font-size:12px; font-weight:600; color:#64748B; margin-bottom:16px; text-transform:uppercase; letter-spacing:0.8px;">Influencer Brief — ROGCC January Campaign</div>' +
     jan2027SectionBar('01', 'Campaign Overview & 8 Featured Categories', '#141416', l) +
     '<div style="font-size:12.4px; margin-bottom:8px;">This January 2027 ROGCC campaign drives noon app installs, seasonal category exploration, and hero SKU purchases through authentic creator content featuring code <strong>' + displayCode + '</strong>.</div>' +
     '<table style="width:100%; border-collapse:collapse; font-size:12px;">' +
@@ -800,7 +798,8 @@ function decDiscountBox(dis, code, l, st) {
 
 function decBrandGuidelinesBox(c, I, l) {
   var rtl = l === 'ar' ? 'border-right' : 'border-left';
-  var isDecBox = !!(c && (c.brandProfile === 'noon_dec' || c.id === 'dec2026'));
+  var isJanBox = !!(c && (c.brandProfile === 'noon_jan2027' || c.id === 'jan2027'));
+  var isDecBox = !!(c && (c.brandProfile === 'noon_dec' || c.id === 'dec2026')) || isJanBox;
   var fallbackBoxCode = (isDecBox && !c.optionalPromo) ? defaultCodeFor(I && I.country, c, I && I.phaseIx) : '';
   var effectiveBoxCode = hasCustomPromoInput(I && I.code) ? String(I.code).trim() : fallbackBoxCode;
   var hasCode = !!effectiveBoxCode;
@@ -810,7 +809,7 @@ function decBrandGuidelinesBox(c, I, l) {
   if (l === 'ar') {
     return '<div style="background-color: #fffdf0; ' + rtl + ': 4px solid #d97706; padding: 16px; border-radius: 8px; margin: 18px 0;">' +
       '<div style="color: #b45309; font-size: 14.5px; font-weight: 800; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">' +
-      '<span>🎬</span> القواعد الإرشادية لهوية نون وتصوير الفيديو (ROGCC — ديسمبر 2026)' +
+      '<span>🎬</span> القواعد الإرشادية لهوية نون وتصوير الفيديو (' + (isJanBox ? 'ROGCC — يناير 2027' : 'ROGCC — ديسمبر 2026') + ')' +
       '</div>' +
       '<div style="font-size: 13.5px; color: #78350f; line-height: 1.7; margin-bottom: 12px;">' +
       '<strong>🚨 شروط إلزامية لاعتماد الفيديو:</strong><br>' +
@@ -1246,7 +1245,7 @@ function collabAndHashtagsBox(c, I, l) {
     return cutebeeCollabBox(c, I, l);
   }
   var rtl = l === 'ar' ? 'border-right' : 'border-left';
-  var isDec = !!(c && (c.brandProfile === 'noon_dec' || c.id === 'dec2026'));
+  var isDec = !!(c && (c.brandProfile === 'noon_dec' || c.id === 'dec2026' || c.brandProfile === 'noon_jan2027' || c.id === 'jan2027'));
   var countryTagMap = isDec
     ? { QA: '@noon_Qar', KW: '@noon_kuwt', BH: '@noon_bahr', OM: '@noon_Omn', AE: '@noon_uae', SA: '@noon_ksa' }
     : { QA: '@noon_qar', KW: '@noon_kuwt', BH: '@noon.bahr', OM: '@noon_omn', AE: '@noon_uae', SA: '@noon_ksa' };
